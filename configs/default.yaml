@@ -1,18 +1,6 @@
-project:
-  name: semantica-edge
-  version: 0.1.0
-
-pipeline:
-  chunk_size: 1200
-  overlap: 150
-  max_units_per_document: 256
-
-backends:
-  default: gpt
-  gpt:
-    model: gpt-placeholder
-  qwen:
-    model: qwen-placeholder
-
-outputs:
-  root: outputs
+backend: qwen
+model_name: qwen-max
+temperature: 0.0
+max_retries: 2
+output_root: outputs
+data_root: data/raw/samples

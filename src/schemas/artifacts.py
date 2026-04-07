@@ -27,6 +27,22 @@ class LinkRecord(BaseModel):
     evidence: str = Field(min_length=1)
 
 
+class ExtractionResultRecord(BaseModel):
+    """Validated semantic-unit extraction output."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    units: list[SemanticUnitRecord] = Field(default_factory=list)
+
+
+class LinkInferenceResultRecord(BaseModel):
+    """Validated typed-link inference output."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    links: list[LinkRecord] = Field(default_factory=list)
+
+
 class DocumentRecord(BaseModel):
     """Validated extraction result for one source document."""
 

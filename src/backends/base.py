@@ -7,6 +7,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from src.schemas import ExtractionResultRecord, LinkInferenceResultRecord, SemanticUnitRecord
+
 
 @dataclass(slots=True)
 class BackendResult:
@@ -31,4 +33,25 @@ class LLMBackend(ABC):
 
     @abstractmethod
     def generate(self, prompt: str, *, output_dir: Path) -> BackendResult:
-        """Run inference for a prompt and persist backend-specific artifacts."""
+        """Run a generic prompt and persist backend-specific artifacts."""
+
+    @abstractmethod
+    def extract_semantic_units(
+        self,
+        source_text: str,
+        *,
+        prompt: str,
+        output_dir: Path,
+    ) -> ExtractionResultRecord:
+        """Extract validated semantic units from a source text."""
+
+    @abstractmethod
+    def infer_typed_links(
+        self,
+        source_text: str,
+        units: list[SemanticUnitRecord],
+        *,
+        prompt: str,
+        output_dir: Path,
+    ) -> LinkInferenceResultRecord:
+        """Infer validated typed links between semantic units."""

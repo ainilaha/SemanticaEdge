@@ -6,4 +6,6 @@ Extract atomic semantic units from the provided document.
 - preserve source fidelity
 - avoid duplicates
 - keep units concise and self-contained
-- emit structured content compatible with the extraction schema
+- return JSON only
+- emit a top-level `units` array compatible with the extraction schema
+- every unit must include `unit_id`, `label`, `description`, and `source_span`

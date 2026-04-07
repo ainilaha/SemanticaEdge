@@ -5,11 +5,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from src.schemas import ExtractionResultRecord, LinkInferenceResultRecord, SemanticUnitRecord
+
 from .base import BackendResult, LLMBackend
 
 
 class GPTBackend(LLMBackend):
-    """Placeholder GPT backend implementation."""
+    """Placeholder GPT backend implementation used for tests and scaffolding."""
 
     @property
     def name(self) -> str:
@@ -28,3 +30,26 @@ class GPTBackend(LLMBackend):
             encoding="utf-8",
         )
         return result
+
+    def extract_semantic_units(
+        self,
+        source_text: str,
+        *,
+        prompt: str,
+        output_dir: Path,
+    ) -> ExtractionResultRecord:
+        """Return an empty validated extraction result for placeholder flows."""
+        self.generate(prompt=prompt, output_dir=output_dir)
+        return ExtractionResultRecord(units=[])
+
+    def infer_typed_links(
+        self,
+        source_text: str,
+        units: list[SemanticUnitRecord],
+        *,
+        prompt: str,
+        output_dir: Path,
+    ) -> LinkInferenceResultRecord:
+        """Return an empty validated link result for placeholder flows."""
+        self.generate(prompt=prompt, output_dir=output_dir)
+        return LinkInferenceResultRecord(links=[])
