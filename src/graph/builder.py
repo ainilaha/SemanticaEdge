@@ -1,0 +1,25 @@
+"""Graph construction from semantic units and links."""
+
+from __future__ import annotations
+
+import networkx as nx
+
+from src.schemas import DocumentRecord
+
+
+def build_semantic_graph(document: DocumentRecord) -> nx.DiGraph:
+    """Build a directed semantic graph from a validated document record."""
+    graph = nx.DiGraph(document_id=document.document_id, title=document.title)
+
+    for unit in document.units:
+        graph.add_node(unit.unit_id, label=unit.label, description=unit.description)
+
+    for link in document.links:
+        graph.add_edge(
+            link.source_unit_id,
+            link.target_unit_id,
+            relation_type=link.relation_type,
+            evidence=link.evidence,
+        )
+
+    return graph
