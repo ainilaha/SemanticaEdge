@@ -44,7 +44,7 @@ def main() -> int:
         backend = GPTBackend(model_name=config.model_name)
 
     runner = PipelineRunner(backend=backend, prompt_root=config.prompt_root)
-    runner.run_path(
+    result = runner.run_path(
         input_path=args.input,
         output_root=output_root,
         config_snapshot={
@@ -58,6 +58,10 @@ def main() -> int:
             "config_path": str(args.config),
         },
     )
+    print(f"units: {result.unit_count}")
+    print(f"links: {result.link_count}")
+    print(f"graph_validation_passed: {result.graph_validation_passed}")
+    print(f"output_dir: {result.output_dir}")
     return 0
 
 

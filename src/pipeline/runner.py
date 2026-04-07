@@ -8,11 +8,21 @@ from pathlib import Path
 from networkx.readwrite import json_graph
 
 from src.backends.base import LLMBackend
-from src.graph import build_semantic_graph
+from src.graph import build_semantic_graph, validate_document_graph
 from src.ingest import read_text_document
 from src.schemas import DocumentRecord
 from src.utils.files import ensure_directory, write_json
 from src.utils.prompts import load_prompt
+
+
+@dataclass(slots=True)
+class PipelineRunResult:
+    """Summary of one completed pipeline run."""
+
+    output_dir: Path
+    unit_count: int
+    link_count: int
+    graph_validation_passed: bool
 
 
 @dataclass(slots=True)
@@ -22,7 +32,13 @@ class PipelineRunner:
     backend: LLMBackend
     prompt_root: Path
 
-    def run_path(self, input_path: Path, output_root: Path, *, config_snapshot: dict[str, object] | None = None) -> Path:
+    def run_path(
+        self,
+        input_path: Path,
+        output_root: Path,
+        *,
+        config_snapshot: dict[str, object] | None = None,
+    ) -> PipelineRunResult:
         """Run extraction, link inference, and graph construction for one text document."""
         source_text = read_text_document(input_path)
         document_id = input_path.stem
@@ -49,6 +65,7 @@ class PipelineRunner:
             units=units_result.units,
             links=links_result.links,
         )
+        validate_document_graph(document)
         graph = build_semantic_graph(document)
 
         write_json(backend_dir / "units.json", units_result.model_dump())
@@ -57,4 +74,9 @@ class PipelineRunner:
         write_json(backend_dir / "graph.json", json_graph.node_link_data(graph))
         if config_snapshot is not None:
             write_json(backend_dir / "config_snapshot.json", config_snapshot)
-        return backend_dir
+        return PipelineRunResult(
+            output_dir=backend_dir,
+            unit_count=len(document.units),
+            link_count=len(document.links),
+            graph_validation_passed=True,
+        )

@@ -13,16 +13,22 @@ The pipeline is backend-agnostic. Backend-specific logic stays in `src/backends/
 - Outputs are saved per backend for reproducibility
 
 ## Repository Structure
-- `configs/`: runtime configuration
-- `data/raw/`: source documents
-- `src/backends/`: backend adapters
-- `src/prompts/`: markdown prompts
-- `src/schemas/`: strict Pydantic schemas
-- `src/pipeline/`: extraction and link orchestration
-- `src/graph/`: graph construction
-- `src/evaluation/`: backend comparison logic
-- `scripts/`: CLI entrypoints
-- `outputs/`: saved run artifacts
+```text
+semantica-edge/
+├── configs/        # experiment configuration
+├── data/           # input and benchmark data
+├── src/
+│   ├── backends/   # Qwen, GPT adapters
+│   ├── prompts/    # LLM prompts (markdown)
+│   ├── schemas/    # strict data models
+│   ├── pipeline/   # extraction + linking logic
+│   ├── graph/      # graph construction + metrics
+│   └── evaluation/ # comparison tools
+├── outputs/        # experiment results (per backend)
+├── scripts/        # entrypoints
+├── workspace/      # intermediate artifacts
+└── AGENTS.md       # Codex / agent rules
+```
 
 ## Configuration
 Default configuration lives in [configs/default.yaml](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/configs/default.yaml):
