@@ -1,0 +1,51 @@
+{
+  "unit_id_mapping": {
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "semantic unit describes concept, observation, method, or causal claim",
+      "original_canonical_text": "semantic unit describes concept, observation, method, or causal claim",
+      "reason": "unique_unit",
+      "unit_id": "2"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "low-temperature extraction improves determinism",
+      "original_canonical_text": "low-temperature extraction improves determinism",
+      "reason": "unique_unit",
+      "unit_id": "4"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
+      "original_canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
+      "reason": "unique_unit",
+      "unit_id": "1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "strict JSON outputs reduce downstream parsing errors",
+      "original_canonical_text": "strict JSON outputs reduce downstream parsing errors",
+      "reason": "unique_unit",
+      "unit_id": "5"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "link units with explicit relation types supports retrieval, auditing, and incremental wiki construction",
+      "original_canonical_text": "link units with explicit relation types supports retrieval, auditing, and incremental wiki construction",
+      "reason": "unique_unit",
+      "unit_id": "3"
+    }
+  ]
+}

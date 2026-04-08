@@ -1,0 +1,24 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing",
+      "original_canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "validation fails fast when link points to missing unit identifier",
+      "original_canonical_text": "validation fails fast when link points to missing unit identifier",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    }
+  ]
+}

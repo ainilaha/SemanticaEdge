@@ -1,0 +1,10 @@
+{
+  "links": [
+    {
+      "evidence": "A canonical text field helps normalize semantically equivalent mentions. This improves stable graph nodes even when the source document uses varied wording for the same concept.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "sample5",
+    "title": "sample5"
+  },
+  "links": [
+    {
+      "evidence": "Validation should fail fast when a link points to a missing unit identifier. Stable graph construction depends on unique unit identifiers and consistent relation typing.",
+      "relation_type": "supports",
+      "source": "u1",
+      "target": "u2"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing",
+      "description": "Stable graph construction relies on the uniqueness of unit identifiers and the consistency in relation typing.",
+      "id": "u2",
+      "label": "Requirements for stable graph construction",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "validation fails fast when link points to missing unit identifier",
+      "description": "Validation should quickly fail if a link points to a non-existent unit identifier.",
+      "id": "u1",
+      "label": "Fast validation on missing unit identifier",
+      "unit_type": "claim"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "typed edges distinguish causal relations from descriptive relations",
+      "original_canonical_text": "typed edges distinguish causal relations from descriptive relations",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "method enables observation",
+      "original_canonical_text": "method enables observation",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "result graph supports better downstream interpretation",
+      "original_canonical_text": "result graph supports better downstream interpretation",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    }
+  ]
+}

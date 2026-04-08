@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-090a7246-9f0f-900c-97c2-0d25eb0841c0",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units\",\n      \"label\": \"Decomposition of Scientific Claims\",\n      \"description\": \"Semantic knowledge systems benefit from breaking down scientific claims into smaller, typed semantic units.\",\n      \"source_span\": \"Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units.\"\n    },\n    {\n      \"unit_id\": \"2\",\n      \"unit_type\": \"concept\",\n      \"canonical_text\": \"semantic unit describes concept, observation, method, or causal claim\",\n      \"label\": \"Definition of Semantic Unit\",\n      \"description\": \"A semantic unit can describe a concept, an observation, a method, or a causal claim.\",\n      \"source_span\": \"A semantic unit may describe a concept, an observation, a method, or a causal claim.\"\n    },\n    {\n      \"unit_id\": \"3\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"linking units with explicit relation types supports retrieval, auditing, and incremental wiki construction\",\n      \"label\": \"Linking Units with Relations\",\n      \"description\": \"When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.\",\n      \"source_span\": \"When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.\"\n    },\n    {\n      \"unit_id\": \"4\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"low-temperature extraction improves determinism\",\n      \"label\": \"Effect of Low-Temperature Extraction\",\n      \"description\": \"Low-temperature extraction improves determinism.\",\n      \"source_span\": \"Low-temperature extraction improves determinism\"\n    },\n    {\n      \"unit_id\": \"5\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"strict JSON outputs reduce downstream parsing errors\",\n      \"label\": \"Effect of Strict JSON Outputs\",\n      \"description\": \"Strict JSON outputs reduce downstream parsing errors.\",\n      \"source_span\": \"strict JSON outputs reduce downstream parsing errors\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1775661966,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 457,
+    "prompt_tokens": 1404,
+    "total_tokens": 1861,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 1024
+    }
+  }
+}

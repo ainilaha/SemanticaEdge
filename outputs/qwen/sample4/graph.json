@@ -1,0 +1,32 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "sample4",
+    "title": "sample4"
+  },
+  "links": [
+    {
+      "evidence": "A canonical text field helps normalize semantically equivalent mentions. This improves stable graph nodes even when the source document uses varied wording for the same concept.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "canonical text field normalizes semantically equivalent mentions",
+      "description": "A canonical text field is used to normalize semantically equivalent mentions, ensuring that different wordings for the same concept are treated uniformly.",
+      "id": "u1",
+      "label": "Canonical Text Field Normalization",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "normalization improves stable graph nodes",
+      "description": "The normalization of semantically equivalent mentions through a canonical text field leads to improved stability in graph nodes, even with varied wording in the source document.",
+      "id": "u2",
+      "label": "Normalization Improves Graph Stability",
+      "unit_type": "observation"
+    }
+  ]
+}

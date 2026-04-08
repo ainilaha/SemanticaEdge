@@ -1,5 +1,7 @@
 *.pyc
 __pycache__/
+.DS_Store
 outputs/*/*
 !outputs/gpt/.gitkeep
-!outputs/qwen/.gitkeep
+!outputs/qwen/
+!outputs/qwen/**

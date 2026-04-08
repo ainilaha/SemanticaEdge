@@ -1,0 +1,16 @@
+{
+  "units": [
+    {
+      "canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing",
+      "matched_global_node_id": "g15",
+      "node_action": "reused",
+      "normalized_canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing"
+    },
+    {
+      "canonical_text": "validation fails fast when link points to missing unit identifier",
+      "matched_global_node_id": "g41",
+      "node_action": "reused",
+      "normalized_canonical_text": "validation fails fast when link points to missing unit identifier"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-8ada9664-21af-9e4b-a7a6-d914c96fc84f",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"concept\",\n      \"canonical_text\": \"validation\",\n      \"label\": \"Validation\",\n      \"description\": \"The process of checking the correctness or validity of something.\",\n      \"source_span\": \"0-10\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"fail fast when a link points to a missing unit identifier\",\n      \"label\": \"Fail Fast on Missing Identifier\",\n      \"description\": \"A validation strategy that quickly identifies and halts on errors related to missing identifiers in links.\",\n      \"source_span\": \"11-58\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"concept\",\n      \"canonical_text\": \"stable graph construction\",\n      \"label\": \"Stable Graph Construction\",\n      \"description\": \"The process of building a graph structure that remains consistent and unaltered over time.\",\n      \"source_span\": \"67-92\"\n    },\n    {\n      \"unit_id\": \"u4\",\n      \"unit_type\": \"requirement\",\n      \"canonical_text\": \"depends on unique unit identifiers and consistent relation typing\",\n      \"label\": \"Unique Identifiers and Consistent Typing Requirement\",\n      \"description\": \"A requirement for stable graph construction, emphasizing the need for unique identifiers and consistent relation types.\",\n      \"source_span\": \"93-146\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1775646062,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 321,
+    "prompt_tokens": 424,
+    "total_tokens": 745,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}

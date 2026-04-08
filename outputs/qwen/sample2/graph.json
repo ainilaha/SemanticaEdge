@@ -1,0 +1,39 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "sample2",
+    "title": "sample2"
+  },
+  "links": [
+    {
+      "evidence": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
+      "relation_type": "enables",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "typed edges distinguish causal relations from descriptive relations",
+      "description": "A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations.",
+      "id": "u1",
+      "label": "Typed Edges in Semantic Graphs",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "method enables observation",
+      "description": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
+      "id": "u2",
+      "label": "Method Enables Observation",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "result graph supports better downstream interpretation",
+      "description": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
+      "id": "u3",
+      "label": "Graph Supports Interpretation",
+      "unit_type": "claim"
+    }
+  ]
+}

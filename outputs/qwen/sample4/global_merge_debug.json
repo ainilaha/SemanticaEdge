@@ -1,0 +1,16 @@
+{
+  "units": [
+    {
+      "canonical_text": "canonical text field normalizes semantically equivalent mentions",
+      "matched_global_node_id": "g61",
+      "node_action": "reused",
+      "normalized_canonical_text": "canonical text field normalizes semantically equivalent mentions"
+    },
+    {
+      "canonical_text": "normalization improves stable graph nodes",
+      "matched_global_node_id": "g62",
+      "node_action": "reused",
+      "normalized_canonical_text": "normalization improves stable graph nodes"
+    }
+  ]
+}

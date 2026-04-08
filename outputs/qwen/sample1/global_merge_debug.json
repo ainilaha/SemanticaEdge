@@ -1,0 +1,34 @@
+{
+  "units": [
+    {
+      "canonical_text": "semantic unit describes concept, observation, method, or causal claim",
+      "matched_global_node_id": "g33",
+      "node_action": "reused",
+      "normalized_canonical_text": "semantic unit describes concept, observation, method, or causal claim"
+    },
+    {
+      "canonical_text": "low-temperature extraction improves determinism",
+      "matched_global_node_id": "g5",
+      "node_action": "reused",
+      "normalized_canonical_text": "low-temperature extraction improves determinism"
+    },
+    {
+      "canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
+      "matched_global_node_id": "g42",
+      "node_action": "reused",
+      "normalized_canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units"
+    },
+    {
+      "canonical_text": "strict JSON outputs reduce downstream parsing errors",
+      "matched_global_node_id": "g6",
+      "node_action": "reused",
+      "normalized_canonical_text": "strict json outputs reduce downstream parsing errors"
+    },
+    {
+      "canonical_text": "link units with explicit relation types supports retrieval, auditing, and incremental wiki construction",
+      "matched_global_node_id": "g34",
+      "node_action": "reused",
+      "normalized_canonical_text": "link units with explicit relation types supports retrieval, auditing, and incremental wiki construction"
+    }
+  ]
+}

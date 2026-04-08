@@ -1,0 +1,16 @@
+{
+  "units": [
+    {
+      "canonical_text": "controlled ontologies reduce ambiguity in relation assignment",
+      "matched_global_node_id": "g10",
+      "node_action": "reused",
+      "normalized_canonical_text": "controlled ontologies reduce ambiguity in relation assignment"
+    },
+    {
+      "canonical_text": "contradiction between extracted units should be explicit",
+      "matched_global_node_id": "g38",
+      "node_action": "reused",
+      "normalized_canonical_text": "contradiction between extracted units should be explicit"
+    }
+  ]
+}

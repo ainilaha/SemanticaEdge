@@ -1,0 +1,10 @@
+{
+  "links": [
+    {
+      "evidence": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
+      "relation_type": "enables",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

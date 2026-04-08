@@ -1,0 +1,22 @@
+{
+  "units": [
+    {
+      "canonical_text": "typed edges distinguish causal relations from descriptive relations",
+      "matched_global_node_id": "g51",
+      "node_action": "reused",
+      "normalized_canonical_text": "typed edges distinguish causal relations from descriptive relations"
+    },
+    {
+      "canonical_text": "method enables observation",
+      "matched_global_node_id": "g36",
+      "node_action": "reused",
+      "normalized_canonical_text": "method enables observation"
+    },
+    {
+      "canonical_text": "result graph supports better downstream interpretation",
+      "matched_global_node_id": "g59",
+      "node_action": "reused",
+      "normalized_canonical_text": "result graph supports better downstream interpretation"
+    }
+  ]
+}

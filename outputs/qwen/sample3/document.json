@@ -1,0 +1,30 @@
+{
+  "document_id": "sample3",
+  "links": [
+    {
+      "evidence": "Controlled ontologies reduce ambiguity in relation assignment. If two extracted units contradict each other, the contradiction should be explicit rather than hidden in free text.",
+      "relation_type": "supports",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    }
+  ],
+  "title": "sample3",
+  "units": [
+    {
+      "canonical_text": "controlled ontologies reduce ambiguity in relation assignment",
+      "description": "Controlled ontologies help in reducing the ambiguity when assigning relations.",
+      "label": "Controlled Ontologies and Ambiguity Reduction",
+      "source_span": "0-46",
+      "unit_id": "u1",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "contradiction between extracted units should be explicit",
+      "description": "If there is a contradiction between two extracted units, it should be made explicit rather than being hidden in free text.",
+      "label": "Explicit Contradictions",
+      "source_span": "50-108",
+      "unit_id": "u2",
+      "unit_type": "claim"
+    }
+  ]
+}
