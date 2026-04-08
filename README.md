@@ -15,20 +15,41 @@ The pipeline is backend-agnostic. Backend-specific logic stays in `src/backends/
 ## Repository Structure
 ```text
 semantica-edge/
-├── configs/        # experiment configuration
-├── data/           # input and benchmark data
+├── configs/             # experiment configuration
+├── data/                # input and benchmark data
+├── docs/                # architecture and artifact docs
+├── outputs/             # experiment results (per backend)
+├── scripts/             # CLI entrypoints
 ├── src/
-│   ├── backends/   # Qwen, GPT adapters
-│   ├── prompts/    # LLM prompts (markdown)
-│   ├── schemas/    # strict data models
-│   ├── pipeline/   # extraction + linking logic
-│   ├── graph/      # graph construction + metrics
-│   └── evaluation/ # comparison tools
-├── outputs/        # experiment results (per backend)
-├── scripts/        # entrypoints
-├── workspace/      # intermediate artifacts
-└── AGENTS.md       # Codex / agent rules
+│   ├── backends/        # provider-specific adapters
+│   ├── extraction/      # extraction stage orchestration
+│   ├── linking/         # link inference stage orchestration
+│   ├── document_graph/  # per-document graph build and export
+│   ├── global_merge/    # backend-specific global graph merge
+│   ├── provenance/      # edge evidence helpers
+│   ├── prompts/         # LLM prompts (markdown)
+│   ├── schemas/         # strict data models
+│   ├── graph/           # graph compatibility wrappers and validation
+│   ├── pipeline/        # top-level pipeline runner
+│   ├── ingest/          # document loading
+│   ├── evaluation/      # comparison tools
+│   └── utils/           # config and filesystem helpers
+├── tests/               # local test suite
+├── workspace/           # intermediate artifacts
+├── AGENTS.md            # Codex / agent rules
+├── README.md
+└── requirements.txt
 ```
+
+Pipeline flow:
+
+```text
+document -> extraction -> linking -> document graph -> global merge
+```
+
+Architecture details:
+- [docs/architecture.md](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/docs/architecture.md)
+- [docs/output_format.md](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/docs/output_format.md)
 
 ## Configuration
 Default configuration lives in [configs/default.yaml](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/configs/default.yaml):
@@ -53,6 +74,7 @@ The Qwen backend uses the official OpenAI-compatible DashScope client pattern.
 Environment variables:
 - `DASHSCOPE_API_KEY`: required
 - `DASHSCOPE_BASE_URL`: optional region override
+- `DASHSCOPE_TIMEOUT_SECONDS`: optional request timeout override
 
 Default region:
 - Beijing: `https://dashscope.aliyuncs.com/compatible-mode/v1`
@@ -80,28 +102,60 @@ Set your API key:
 export DASHSCOPE_API_KEY="your-key"
 ```
 
-Run the pipeline:
-
-```bash
-python3 scripts/run_experiment.py --backend qwen --input data/raw/samples/sample1.txt
-```
-
 If your key belongs to another region, override the endpoint first:
 
 ```bash
 export DASHSCOPE_BASE_URL="https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
 ```
 
+## Run Commands
+Run one sample:
+
+```bash
+python3 scripts/run_experiment.py --backend qwen --input data/raw/samples/sample1.txt
+```
+
+Run all sample documents:
+
+```bash
+python3 scripts/run_experiment.py --backend qwen --all-samples
+```
+
+Run repeated stability passes on the same sample set:
+
+```bash
+python3 scripts/run_experiment.py --backend qwen --all-samples --repeat 2
+```
+
+Use a longer timeout for batch runs if needed:
+
+```bash
+export DASHSCOPE_TIMEOUT_SECONDS=300
+python3 scripts/run_experiment.py --backend qwen --all-samples --repeat 2
+```
+
+Use a custom config or output root:
+
+```bash
+python3 scripts/run_experiment.py --config configs/default.yaml --output-root outputs --backend qwen --all-samples
+```
+
 ## Output Layout
 A Qwen run writes artifacts under `outputs/qwen/<document_id>/`:
+- `document.json`: combined document-level artifact
+- `extract_units_raw.json`: raw backend response for extraction
+- `infer_links_raw.json`: raw backend response for link inference
 - `units.json`: validated semantic units
 - `links.json`: validated typed links
 - `graph.json`: serialized graph artifact
-- `document.json`: combined document-level artifact
 - `config_snapshot.json`: saved run configuration
-- `extract_units_raw.json`: raw backend response for extraction
-- `infer_links_raw.json`: raw backend response for link inference
+- `extraction_consistency_debug.json`: within-document deduplication and enumeration-collapse diagnostics
+- `global_merge_debug.json`: global node-reuse diagnostics
 - `units_repaired_raw.json` or `links_repaired_raw.json`: repair-call outputs when needed
+
+Batch and global artifacts:
+- `outputs/qwen/summary.json`: combined batch summary
+- `outputs/qwen/global_graph.json`: backend-specific global graph
 
 ## Design Constraints
 - Backend-specific code stays in `src/backends/`
@@ -111,8 +165,14 @@ A Qwen run writes artifacts under `outputs/qwen/<document_id>/`:
 - Backend outputs are stored separately for reproducibility
 
 ## Testing
-Run local tests with:
+Run the focused local test suite with:
 
 ```bash
-python3 -m pytest tests/test_qwen_backend.py tests/test_graph_builder.py
+python3 -m pytest tests/test_extraction_consistency.py tests/test_qwen_backend.py tests/test_graph_validation.py tests/test_graph_builder.py tests/test_global_graph.py
+```
+
+Or run all tests:
+
+```bash
+python3 -m pytest tests
 ```

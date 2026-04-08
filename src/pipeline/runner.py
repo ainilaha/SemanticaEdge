@@ -5,13 +5,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from networkx.readwrite import json_graph
-
 from src.backends.base import LLMBackend
-from src.graph import build_semantic_graph, merge_into_global_graph, validate_document_graph
+from src.document_graph import build_document_graph_stage, export_document_artifacts
+from src.extraction import run_extraction_stage
+from src.global_merge import export_global_merge_debug, merge_into_global_graph
 from src.ingest import read_text_document
-from src.schemas import DocumentRecord, SemanticUnitRecord
-from src.utils.files import ensure_directory, write_json
+from src.linking import run_linking_stage
+from src.schemas import SemanticUnitRecord
+from src.utils.files import ensure_directory
 from src.utils.prompts import load_prompt
 
 GENERIC_CATEGORY_WORDS = {
@@ -62,7 +63,7 @@ class PipelineRunner:
         *,
         config_snapshot: dict[str, object] | None = None,
     ) -> PipelineRunResult:
-        """Run extraction, link inference, and graph construction for one text document."""
+        """Run extraction, linking, document-graph build, and global merge for one document."""
         source_text = read_text_document(input_path)
         document_id = input_path.stem
         backend_dir = ensure_directory(output_root / self.backend.name / document_id)
@@ -70,49 +71,51 @@ class PipelineRunner:
         units_prompt = load_prompt(self.prompt_root / "extract_units.md")
         links_prompt = load_prompt(self.prompt_root / "infer_links.md")
 
-        units_result = self.backend.extract_semantic_units(
-            source_text,
+        extraction_stage = run_extraction_stage(
+            self.backend,
+            source_text=source_text,
             prompt=units_prompt,
             output_dir=backend_dir,
         )
-        links_result = self.backend.infer_typed_links(
-            source_text,
-            units_result.units,
+        linking_stage = run_linking_stage(
+            self.backend,
+            source_text=source_text,
+            units=extraction_stage.extraction.units,
             prompt=links_prompt,
             output_dir=backend_dir,
+            unit_id_mapping=extraction_stage.unit_id_mapping,
         )
-
-        document = DocumentRecord(
+        document_stage = build_document_graph_stage(
             document_id=document_id,
             title=input_path.stem,
-            units=units_result.units,
-            links=links_result.links,
+            extraction=extraction_stage.extraction,
+            links=linking_stage.links,
         )
-        validation_report = validate_document_graph(document)
-        graph = build_semantic_graph(document)
-        heuristic_warning = _generic_category_warning(document.units)
-
-        write_json(backend_dir / "units.json", units_result.model_dump())
-        write_json(backend_dir / "links.json", links_result.model_dump())
-        write_json(backend_dir / "document.json", document.model_dump())
-        write_json(backend_dir / "graph.json", json_graph.node_link_data(graph))
-        if config_snapshot is not None:
-            write_json(backend_dir / "config_snapshot.json", config_snapshot)
+        heuristic_warning = _generic_category_warning(document_stage.document.units)
+        export_document_artifacts(
+            backend_dir,
+            extraction=extraction_stage.extraction,
+            links=linking_stage.links,
+            document=document_stage.document,
+            graph=document_stage.graph,
+            config_snapshot=config_snapshot,
+        )
 
         global_merge = None
         if self.backend.name == "qwen":
-            global_merge = merge_into_global_graph(output_root, self.backend.name, graph)
+            global_merge = merge_into_global_graph(output_root, self.backend.name, document_stage.graph)
+            export_global_merge_debug(backend_dir, global_merge)
 
         return PipelineRunResult(
             document_id=document_id,
             output_dir=backend_dir,
-            unit_count=validation_report.unit_count,
-            link_count=validation_report.link_count,
-            node_count=validation_report.node_count,
-            edge_count=validation_report.edge_count,
-            relation_distribution=validation_report.relation_distribution,
-            unit_type_distribution=validation_report.unit_type_distribution,
-            graph_validation_passed=validation_report.graph_validation_passed,
+            unit_count=document_stage.validation_report.unit_count,
+            link_count=document_stage.validation_report.link_count,
+            node_count=document_stage.validation_report.node_count,
+            edge_count=document_stage.validation_report.edge_count,
+            relation_distribution=document_stage.validation_report.relation_distribution,
+            unit_type_distribution=document_stage.validation_report.unit_type_distribution,
+            graph_validation_passed=document_stage.validation_report.graph_validation_passed,
             heuristic_warning=heuristic_warning,
             global_new_nodes_added=None if global_merge is None else global_merge.new_nodes_added,
             global_reused_nodes=None if global_merge is None else global_merge.reused_nodes,

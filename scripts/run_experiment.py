@@ -23,6 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--backend", choices=["gpt", "qwen"], default=None)
     parser.add_argument("--input", type=Path, help="Path to a raw text document.")
     parser.add_argument("--all-samples", action="store_true", help="Run all sample documents under the configured data root.")
+    parser.add_argument("--repeat", type=int, default=1, help="Repeat the same input set multiple times.")
     parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     parser.add_argument("--output-root", type=Path, default=None)
     return parser
@@ -35,6 +36,8 @@ def main() -> int:
     backend_name = args.backend or config.backend
     output_root = args.output_root or config.output_root
 
+    if args.repeat < 1:
+        raise SystemExit("--repeat must be at least 1.")
     if not args.all_samples and args.input is None:
         raise SystemExit("Provide --input or use --all-samples.")
 
@@ -51,44 +54,67 @@ def main() -> int:
         backend = GPTBackend(model_name=config.model_name)
 
     runner = PipelineRunner(backend=backend, prompt_root=config.prompt_root)
-    input_paths = _resolve_input_paths(args.input, config.data_root, args.all_samples)
+    base_input_paths = _resolve_input_paths(args.input, config.data_root, args.all_samples)
 
     results: list[dict[str, object]] = []
     had_failures = False
-    for input_path in input_paths:
-        try:
-            result = runner.run_path(
-                input_path=input_path,
-                output_root=output_root,
-                config_snapshot={
-                    "backend": backend_name,
-                    "model_name": config.model_name,
-                    "temperature": config.temperature,
-                    "max_retries": config.max_retries,
-                    "timeout_seconds": config.timeout_seconds,
-                    "output_root": str(output_root),
-                    "data_root": str(config.data_root),
-                    "input": str(input_path),
-                    "config_path": str(args.config),
-                },
-            )
-            result_dict = _result_to_dict(result)
-            _print_result(result_dict)
-        except Exception as exc:
-            had_failures = True
-            result_dict = _failure_result(input_path, output_root / backend_name / input_path.stem, str(exc))
-            _print_result(result_dict)
-        results.append(result_dict)
+    total_reused_nodes = 0
+    total_new_nodes = 0
+    total_new_edges = 0
+
+    for repeat_index in range(1, args.repeat + 1):
+        for input_path in base_input_paths:
+            try:
+                result = runner.run_path(
+                    input_path=input_path,
+                    output_root=output_root,
+                    config_snapshot={
+                        "backend": backend_name,
+                        "model_name": config.model_name,
+                        "temperature": config.temperature,
+                        "max_retries": config.max_retries,
+                        "timeout_seconds": config.timeout_seconds,
+                        "repeat": args.repeat,
+                        "repeat_index": repeat_index,
+                        "output_root": str(output_root),
+                        "data_root": str(config.data_root),
+                        "input": str(input_path),
+                        "config_path": str(args.config),
+                    },
+                )
+                result_dict = _result_to_dict(result, repeat_index)
+                _print_result(result_dict)
+                total_reused_nodes += result.global_reused_nodes or 0
+                total_new_nodes += result.global_new_nodes_added or 0
+                total_new_edges += result.global_new_edges_added or 0
+            except Exception as exc:
+                had_failures = True
+                result_dict = _failure_result(input_path, output_root / backend_name / input_path.stem, str(exc), repeat_index)
+                _print_result(result_dict)
+            results.append(result_dict)
 
     summary = {
         "backend": backend_name,
         "model_name": config.model_name,
         "document_count": len(results),
+        "repeat": args.repeat,
+        "repeat_command": _repeat_command(backend_name, args.repeat),
         "timeout_seconds": config.timeout_seconds,
+        "batch_totals": {
+            "total_reused_nodes": total_reused_nodes,
+            "total_new_nodes": total_new_nodes,
+            "total_new_edges": total_new_edges,
+        },
         "documents": results,
     }
     summary_path = ensure_directory(output_root / backend_name) / "summary.json"
     write_json(summary_path, summary)
+    if backend_name == "qwen":
+        print(f"batch_total_reused_nodes: {total_reused_nodes}")
+        print(f"batch_total_new_nodes: {total_new_nodes}")
+        print(f"batch_total_new_edges: {total_new_edges}")
+        if args.all_samples:
+            print(f"repeat_command: {_repeat_command(backend_name, args.repeat)}")
     print(f"summary_json: {summary_path}")
     return 1 if had_failures else 0
 
@@ -105,6 +131,7 @@ def _resolve_input_paths(input_path: Path | None, data_root: Path, all_samples: 
 def _print_result(result: dict[str, object]) -> None:
     """Print a stable per-document summary."""
     print(f"document_id: {result['document_id']}")
+    print(f"repeat_index: {result['repeat_index']}")
     print(f"units: {result['units']}")
     print(f"links: {result['links']}")
     print(f"nodes: {result['nodes']}")
@@ -125,10 +152,19 @@ def _print_result(result: dict[str, object]) -> None:
     print(f"output_dir: {result['output_dir']}")
 
 
-def _result_to_dict(result: PipelineRunResult) -> dict[str, object]:
+def _repeat_command(backend_name: str, repeat_count: int) -> str:
+    """Build a stable CLI example for repeated sample-set runs."""
+    return (
+        f"python scripts/run_experiment.py --backend {backend_name} "
+        f"--all-samples --repeat {repeat_count}"
+    )
+
+
+def _result_to_dict(result: PipelineRunResult, repeat_index: int) -> dict[str, object]:
     """Convert a run result to a JSON-serializable dictionary."""
     return {
         "document_id": result.document_id,
+        "repeat_index": repeat_index,
         "units": result.unit_count,
         "links": result.link_count,
         "nodes": result.node_count,
@@ -147,10 +183,11 @@ def _result_to_dict(result: PipelineRunResult) -> dict[str, object]:
     }
 
 
-def _failure_result(input_path: Path, output_dir: Path, error: str) -> dict[str, object]:
+def _failure_result(input_path: Path, output_dir: Path, error: str, repeat_index: int) -> dict[str, object]:
     """Create a summary entry for a failed document run."""
     return {
         "document_id": input_path.stem,
+        "repeat_index": repeat_index,
         "units": 0,
         "links": 0,
         "nodes": 0,

@@ -61,6 +61,21 @@ def test_validate_model_output_normalizes_near_schema_labels(tmp_path: Path) -> 
     assert result.links[0].relation_type == "enables"
 
 
+def test_validate_model_output_normalizes_canonical_text(tmp_path: Path) -> None:
+    backend = QwenBackend(model_name="qwen-test")
+    result = backend._validate_model_output(
+        (
+            '{"units": [{"unit_id": "u1", "unit_type": "claim", '
+            '"canonical_text": "when a method enabling an observation", "label": "Claim", '
+            '"description": "A test unit", "source_span": "span"}]}'
+        ),
+        ExtractionResultRecord,
+        repair_output_path=None,
+        normalized_output_path=tmp_path / "normalized.json",
+    )
+    assert result.units[0].canonical_text == "method enables observation"
+
+
 def test_validate_model_output_repairs_invalid_fields_once(tmp_path: Path) -> None:
     backend = RepairingQwenBackend(model_name="qwen-test")
     result = backend._validate_model_output(
