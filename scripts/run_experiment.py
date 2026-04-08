@@ -112,6 +112,14 @@ def _print_result(result: dict[str, object]) -> None:
     print(f"relation_distribution: {json.dumps(result['relation_distribution'], sort_keys=True)}")
     print(f"unit_type_distribution: {json.dumps(result['unit_type_distribution'], sort_keys=True)}")
     print(f"graph_validation_passed: {result['graph_validation_passed']}")
+    if result.get('heuristic_warning'):
+        print(f"heuristic_warning: {result['heuristic_warning']}")
+    if result.get('global_new_nodes_added') is not None:
+        print(f"new_nodes_added: {result['global_new_nodes_added']}")
+        print(f"reused_nodes: {result['global_reused_nodes']}")
+        print(f"new_edges_added: {result['global_new_edges_added']}")
+        print(f"total_nodes: {result['global_total_nodes']}")
+        print(f"total_edges: {result['global_total_edges']}")
     if result.get('error'):
         print(f"error: {result['error']}")
     print(f"output_dir: {result['output_dir']}")
@@ -128,6 +136,12 @@ def _result_to_dict(result: PipelineRunResult) -> dict[str, object]:
         "relation_distribution": result.relation_distribution,
         "unit_type_distribution": result.unit_type_distribution,
         "graph_validation_passed": result.graph_validation_passed,
+        "heuristic_warning": result.heuristic_warning,
+        "global_new_nodes_added": result.global_new_nodes_added,
+        "global_reused_nodes": result.global_reused_nodes,
+        "global_new_edges_added": result.global_new_edges_added,
+        "global_total_nodes": result.global_total_nodes,
+        "global_total_edges": result.global_total_edges,
         "error": None,
         "output_dir": str(result.output_dir),
     }
@@ -144,6 +158,12 @@ def _failure_result(input_path: Path, output_dir: Path, error: str) -> dict[str,
         "relation_distribution": {},
         "unit_type_distribution": {},
         "graph_validation_passed": False,
+        "heuristic_warning": None,
+        "global_new_nodes_added": None,
+        "global_reused_nodes": None,
+        "global_new_edges_added": None,
+        "global_total_nodes": None,
+        "global_total_edges": None,
         "error": error,
         "output_dir": str(output_dir),
     }
