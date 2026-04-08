@@ -16,6 +16,9 @@ GROUPED_BAR_HATCHES = {
     "New Nodes": "//",
     "Reused Nodes": "\\\\",
 }
+AXIS_LABEL_SIZE = 11
+TICK_LABEL_SIZE = 9
+LEGEND_SIZE = 8
 
 
 def main() -> int:
@@ -27,12 +30,13 @@ def main() -> int:
         raise SystemExit(f"No documents found in {SUMMARY_PATH}")
 
     PLOTS_DIR.mkdir(parents=True, exist_ok=True)
-    labels = [_document_run_label(document) for document in documents]
+    labels = [str(index) for index in range(1, len(documents) + 1)]
+    repeat_boundaries = _repeat_boundaries(documents)
     saved_paths = [
-        _plot_new_vs_reused_nodes(documents, labels),
-        _plot_global_graph_growth(documents),
-        _plot_relation_distribution(documents, labels),
-        _plot_unit_type_distribution(documents, labels),
+        _plot_new_vs_reused_nodes(documents, labels, repeat_boundaries),
+        _plot_global_graph_growth(documents, repeat_boundaries),
+        _plot_relation_distribution(documents, labels, repeat_boundaries),
+        _plot_unit_type_distribution(documents, labels, repeat_boundaries),
     ]
 
     for path in saved_paths:
@@ -47,16 +51,11 @@ def _load_summary(path: Path) -> dict[str, object]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _document_run_label(document: dict[str, object]) -> str:
-    """Build a compact x-axis label for one document run."""
-    document_id = str(document.get("document_id", "unknown"))
-    repeat_index = document.get("repeat_index")
-    if repeat_index is None:
-        return document_id
-    return f"{document_id}-r{repeat_index}"
-
-
-def _plot_new_vs_reused_nodes(documents: list[dict[str, object]], labels: list[str]) -> Path:
+def _plot_new_vs_reused_nodes(
+    documents: list[dict[str, object]],
+    labels: list[str],
+    repeat_boundaries: list[float],
+) -> Path:
     """Plot grouped bars for new versus reused global nodes."""
     positions = list(range(len(documents)))
     width = 0.4
@@ -82,12 +81,12 @@ def _plot_new_vs_reused_nodes(documents: list[dict[str, object]], labels: list[s
         edgecolor="black",
         linewidth=0.8,
     )
-    axis.set_xlabel("Document Run")
-    axis.set_ylabel("Count")
+    axis.set_xlabel("Run Index", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel("Count", fontsize=AXIS_LABEL_SIZE)
     axis.set_xticks(positions)
-    axis.set_xticklabels(labels, rotation=45, ha="right")
-    axis.legend()
-    _style_axis(axis)
+    axis.set_xticklabels(labels)
+    axis.legend(fontsize=LEGEND_SIZE)
+    _style_axis(axis, repeat_boundaries)
     figure.tight_layout()
 
     output_path = PLOTS_DIR / "new_vs_reused_nodes.pdf"
@@ -96,7 +95,7 @@ def _plot_new_vs_reused_nodes(documents: list[dict[str, object]], labels: list[s
     return output_path
 
 
-def _plot_global_graph_growth(documents: list[dict[str, object]]) -> Path:
+def _plot_global_graph_growth(documents: list[dict[str, object]], repeat_boundaries: list[float]) -> Path:
     """Plot global graph growth across processing steps."""
     steps = list(range(1, len(documents) + 1))
     total_nodes = [int(document.get("global_total_nodes") or 0) for document in documents]
@@ -105,10 +104,10 @@ def _plot_global_graph_growth(documents: list[dict[str, object]]) -> Path:
     figure, axis = plt.subplots(figsize=FIGURE_SIZE)
     axis.plot(steps, total_nodes, marker="o", linewidth=1.5, label="Global Nodes")
     axis.plot(steps, total_edges, marker="s", linewidth=1.5, label="Global Edges")
-    axis.set_xlabel("Processing Step")
-    axis.set_ylabel("Count")
-    axis.legend()
-    _style_axis(axis)
+    axis.set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel("Count", fontsize=AXIS_LABEL_SIZE)
+    axis.legend(fontsize=LEGEND_SIZE)
+    _style_axis(axis, repeat_boundaries)
     figure.tight_layout()
 
     output_path = PLOTS_DIR / "global_graph_growth.pdf"
@@ -117,7 +116,11 @@ def _plot_global_graph_growth(documents: list[dict[str, object]]) -> Path:
     return output_path
 
 
-def _plot_relation_distribution(documents: list[dict[str, object]], labels: list[str]) -> Path:
+def _plot_relation_distribution(
+    documents: list[dict[str, object]],
+    labels: list[str],
+    repeat_boundaries: list[float],
+) -> Path:
     """Plot stacked relation counts per document run."""
     categories = _ordered_keys(documents, "relation_distribution")
     positions = list(range(len(documents)))
@@ -138,13 +141,13 @@ def _plot_relation_distribution(documents: list[dict[str, object]], labels: list
         )
         baseline = [current + value for current, value in zip(baseline, values)]
 
-    axis.set_xlabel("Document Run")
-    axis.set_ylabel("Number of Links")
+    axis.set_xlabel("Run Index", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel("Number of Links", fontsize=AXIS_LABEL_SIZE)
     axis.set_xticks(positions)
-    axis.set_xticklabels(labels, rotation=45, ha="right")
+    axis.set_xticklabels(labels)
     if categories:
-        axis.legend()
-    _style_axis(axis)
+        axis.legend(fontsize=LEGEND_SIZE)
+    _style_axis(axis, repeat_boundaries)
     figure.tight_layout()
 
     output_path = PLOTS_DIR / "relation_distribution.pdf"
@@ -153,7 +156,11 @@ def _plot_relation_distribution(documents: list[dict[str, object]], labels: list
     return output_path
 
 
-def _plot_unit_type_distribution(documents: list[dict[str, object]], labels: list[str]) -> Path:
+def _plot_unit_type_distribution(
+    documents: list[dict[str, object]],
+    labels: list[str],
+    repeat_boundaries: list[float],
+) -> Path:
     """Plot stacked unit-type counts per document run."""
     categories = _ordered_keys(documents, "unit_type_distribution")
     positions = list(range(len(documents)))
@@ -174,13 +181,13 @@ def _plot_unit_type_distribution(documents: list[dict[str, object]], labels: lis
         )
         baseline = [current + value for current, value in zip(baseline, values)]
 
-    axis.set_xlabel("Document Run")
-    axis.set_ylabel("Number of Units")
+    axis.set_xlabel("Run Index", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel("Number of Units", fontsize=AXIS_LABEL_SIZE)
     axis.set_xticks(positions)
-    axis.set_xticklabels(labels, rotation=45, ha="right")
+    axis.set_xticklabels(labels)
     if categories:
-        axis.legend()
-    _style_axis(axis)
+        axis.legend(fontsize=LEGEND_SIZE)
+    _style_axis(axis, repeat_boundaries)
     figure.tight_layout()
 
     output_path = PLOTS_DIR / "unit_type_distribution.pdf"
@@ -191,17 +198,14 @@ def _plot_unit_type_distribution(documents: list[dict[str, object]], labels: lis
 
 def _ordered_keys(documents: list[dict[str, object]], field_name: str) -> list[str]:
     """Collect distribution keys in first-seen order from the summary."""
-    ordered_keys: list[str] = []
     seen: set[str] = set()
     for document in documents:
         distribution = document.get(field_name, {})
         if not isinstance(distribution, dict):
             continue
         for key in distribution:
-            if key not in seen:
-                seen.add(key)
-                ordered_keys.append(str(key))
-    return ordered_keys
+            seen.add(str(key))
+    return sorted(seen)
 
 
 def _distribution_value(document: dict[str, object], field_name: str, key: str) -> int:
@@ -220,11 +224,30 @@ def _category_hatch_map(categories: list[str]) -> dict[str, str]:
     }
 
 
-def _style_axis(axis: plt.Axes) -> None:
+def _repeat_boundaries(documents: list[dict[str, object]]) -> list[float]:
+    """Compute subtle separator locations between repeat blocks."""
+    if len(documents) >= 10:
+        return [5.5]
+
+    boundaries: list[float] = []
+    previous_repeat = None
+    for index, document in enumerate(documents):
+        repeat_index = document.get("repeat_index")
+        if previous_repeat is not None and repeat_index != previous_repeat:
+            boundaries.append(index - 0.5)
+        previous_repeat = repeat_index
+    return boundaries
+
+
+def _style_axis(axis: plt.Axes, repeat_boundaries: list[float]) -> None:
     """Apply publication-oriented axis styling without altering data logic."""
-    axis.grid(True, linestyle="--", linewidth=0.5, alpha=0.5)
+    axis.grid(True, linestyle="--", linewidth=0.5, alpha=0.25)
     axis.spines["top"].set_visible(False)
     axis.spines["right"].set_visible(False)
+    axis.tick_params(axis="both", labelsize=TICK_LABEL_SIZE)
+    axis.set_axisbelow(True)
+    for boundary in repeat_boundaries:
+        axis.axvline(boundary, color="0.7", linewidth=0.8, linestyle=":")
 
 
 if __name__ == "__main__":
