@@ -22,31 +22,31 @@
   "nodes": [
     {
       "canonical_text": "semantic graph benefits from typed edges",
-      "description": "A semantic graph gains advantages by using typed edges to differentiate between various types of relationships.",
+      "description": "A semantic graph benefits from having typed edges that can distinguish between different types of relations.",
       "id": "u1",
       "label": "Semantic Graph with Typed Edges",
-      "unit_type": "concept"
-    },
-    {
-      "canonical_text": "result graph supports better downstream interpretation",
-      "description": "The resulting graph, when a method enables an observation, supports better downstream interpretation.",
-      "id": "u4",
-      "label": "Graph Supports Interpretation",
       "unit_type": "observation"
     },
     {
-      "canonical_text": "typed edges distinguish causal relations from descriptive relations",
-      "description": "Typed edges in a semantic graph help to differentiate between causal and descriptive relations.",
-      "id": "u2",
-      "label": "Typed Edges Distinguish Relations",
-      "unit_type": "concept"
-    },
-    {
       "canonical_text": "method enables observation",
-      "description": "A method can facilitate or enable an observation.",
+      "description": "A method can enable an observation, which is then represented in the semantic graph.",
       "id": "u3",
       "label": "Method Enables Observation",
       "unit_type": "method"
+    },
+    {
+      "canonical_text": "graph supports better downstream interpretation",
+      "description": "The resulting semantic graph, with its typed edges and enabled observations, supports better downstream interpretation.",
+      "id": "u4",
+      "label": "Graph Supports Interpretation",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "typed edges distinguish causal relations from descriptive relations",
+      "description": "The typed edges in a semantic graph help to differentiate between causal and descriptive relations.",
+      "id": "u2",
+      "label": "Typed Edges Distinguish Relations",
+      "unit_type": "claim"
     }
   ]
 }

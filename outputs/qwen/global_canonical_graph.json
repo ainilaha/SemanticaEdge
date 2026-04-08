@@ -9,16 +9,64 @@
       "target": "g3"
     },
     {
+      "key": "supports",
+      "relation_type": "supports",
+      "source": "g2",
+      "target": "g17"
+    },
+    {
       "key": "describes",
       "relation_type": "describes",
       "source": "g3",
       "target": "g1"
     },
     {
+      "key": "defines",
+      "relation_type": "defines",
+      "source": "g3",
+      "target": "g16"
+    },
+    {
+      "key": "describes",
+      "relation_type": "describes",
+      "source": "g3",
+      "target": "g16"
+    },
+    {
+      "key": "supports",
+      "relation_type": "supports",
+      "source": "g3",
+      "target": "g18"
+    },
+    {
+      "key": "enables",
+      "relation_type": "enables",
+      "source": "g3",
+      "target": "g2"
+    },
+    {
+      "key": "enables",
+      "relation_type": "enables",
+      "source": "g3",
+      "target": "g4"
+    },
+    {
+      "key": "enables",
+      "relation_type": "enables",
+      "source": "g3",
+      "target": "g21"
+    },
+    {
       "key": "supports",
       "relation_type": "supports",
       "source": "g4",
       "target": "g3"
+    },
+    {
+      "key": "supports",
+      "relation_type": "supports",
+      "source": "g4",
+      "target": "g17"
     },
     {
       "key": "supports",
@@ -35,14 +83,68 @@
     {
       "key": "enables",
       "relation_type": "enables",
+      "source": "g8",
+      "target": "g9"
+    },
+    {
+      "key": "enables",
+      "relation_type": "enables",
       "source": "g9",
       "target": "g7"
     },
     {
       "key": "supports",
       "relation_type": "supports",
+      "source": "g9",
+      "target": "g19"
+    },
+    {
+      "key": "enables",
+      "relation_type": "enables",
+      "source": "g9",
+      "target": "g19"
+    },
+    {
+      "key": "supports",
+      "relation_type": "supports",
       "source": "g10",
-      "target": "g11"
+      "target": "g20"
+    },
+    {
+      "key": "enables",
+      "relation_type": "enables",
+      "source": "g12",
+      "target": "g13"
+    },
+    {
+      "key": "enables",
+      "relation_type": "enables",
+      "source": "g14",
+      "target": "g15"
+    },
+    {
+      "key": "supports",
+      "relation_type": "supports",
+      "source": "g14",
+      "target": "g15"
+    },
+    {
+      "key": "describes",
+      "relation_type": "describes",
+      "source": "g17",
+      "target": "g16"
+    },
+    {
+      "key": "enables",
+      "relation_type": "enables",
+      "source": "g17",
+      "target": "g18"
+    },
+    {
+      "key": "supports",
+      "relation_type": "supports",
+      "source": "g18",
+      "target": "g17"
     }
   ],
   "multigraph": true,
@@ -131,9 +233,82 @@
       "canonical_key": "contradiction between extracted units should be explicit",
       "canonical_text": "contradiction between extracted units should be explicit",
       "description": "If there is a contradiction between two extracted units, it should be made explicit rather than hidden in free text.",
-      "id": "g11",
+      "id": "g20",
       "label": "Explicit Contradiction in Extracted Units",
       "unit_type": "claim"
+    },
+    {
+      "canonical_key": "canonical text field normalizes semantically equivalent mentions",
+      "canonical_text": "canonical text field normalizes semantically equivalent mentions",
+      "description": "A canonical text field is used to standardize different wordings that refer to the same concept.",
+      "id": "g12",
+      "label": "Canonical Text Field Normalization",
+      "unit_type": "method"
+    },
+    {
+      "canonical_key": "normalization improves stable graph nodes",
+      "canonical_text": "normalization improves stable graph nodes",
+      "description": "The normalization of semantically equivalent mentions leads to more stable graph nodes, even with varied wording in the source document.",
+      "id": "g13",
+      "label": "Normalization Improves Graph Stability",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_key": "validation fails fast when link points to missing unit identifier",
+      "canonical_text": "validation fails fast when link points to missing unit identifier",
+      "description": "Validation should fail fast when a link points on a missing unit identifier.",
+      "id": "g14",
+      "label": "Fast Validation Failure",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_key": "stable graph construction depends on unique unit identifiers and consistent relation typing",
+      "canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing",
+      "description": "Stable graph construction depends on unique unit identifiers and consistent relation typing.",
+      "id": "g15",
+      "label": "Stable Graph Construction Requirements",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_key": "semantic unit describes concept, observation, method, or causal claim",
+      "canonical_text": "semantic unit describes concept, observation, method, or causal claim",
+      "description": "A semantic unit can represent a concept, an observation, a method, or a causal claim.",
+      "id": "g16",
+      "label": "Semantic Unit Types",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_key": "decompos scientific claims into small typed semantic units benefits semantic knowledge systems",
+      "canonical_text": "decompos scientific claims into small typed semantic units benefits semantic knowledge systems",
+      "description": "The process of breaking down scientific claims into smaller, categorized semantic units enhances the functionality of semantic knowledge systems.",
+      "id": "g17",
+      "label": "Decomposition of Claims",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_key": "linked units with explicit relation types support retrieval, auditing, and incremental wiki construction",
+      "canonical_text": "linked units with explicit relation types support retrieval, auditing, and incremental wiki construction",
+      "description": "When semantic units are connected with specific relation types, they facilitate retrieval, auditing, and the gradual building of a wiki.",
+      "id": "g18",
+      "label": "Linked Units Benefits",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_key": "graph supports interpretation",
+      "canonical_text": "graph supports interpretation",
+      "description": "The resulting graph supports better downstream interpretation when a method enables an observation.",
+      "id": "g19",
+      "label": "Graph Supports Interpretation",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_key": "link units with explicit relation types supports retrieval, auditing, and incremental wiki construction",
+      "canonical_substrate_key": "link units with explicit relation types supports retrieval auditing and incremental wiki construction",
+      "canonical_text": "link units with explicit relation types supports retrieval, auditing, and incremental wiki construction",
+      "description": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
+      "id": "g21",
+      "label": "Linking Units with Relation Types",
+      "unit_type": "method"
     }
   ]
 }

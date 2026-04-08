@@ -17,8 +17,16 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "result graph supports better downstream interpretation",
-      "original_canonical_text": "result graph supports better downstream interpretation",
+      "normalized_canonical_text": "method enables observation",
+      "original_canonical_text": "method enables observation",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "graph supports better downstream interpretation",
+      "original_canonical_text": "graph supports better downstream interpretation",
       "reason": "unique_unit",
       "unit_id": "u4"
     },
@@ -29,14 +37,6 @@
       "original_canonical_text": "typed edges distinguish causal relations from descriptive relations",
       "reason": "unique_unit",
       "unit_id": "u2"
-    },
-    {
-      "action": "kept",
-      "merged_into_unit_id": null,
-      "normalized_canonical_text": "method enables observation",
-      "original_canonical_text": "method enables observation",
-      "reason": "unique_unit",
-      "unit_id": "u3"
     }
   ]
 }

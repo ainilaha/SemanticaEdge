@@ -108,6 +108,13 @@
       "target": "g42"
     },
     {
+      "evidence": "Low-temperature extraction improves determinism. Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units.",
+      "key": 0,
+      "relation_type": "supports",
+      "source": "g5",
+      "target": "g67"
+    },
+    {
       "evidence": "Both u5 and u6 discuss methods that improve the process by reducing errors or improving determinism.",
       "key": 0,
       "relation_type": "related_to",
@@ -127,6 +134,13 @@
       "relation_type": "supports",
       "source": "g6",
       "target": "g42"
+    },
+    {
+      "evidence": "strict JSON outputs reduce downstream parsing errors. Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units.",
+      "key": 0,
+      "relation_type": "supports",
+      "source": "g6",
+      "target": "g67"
     },
     {
       "evidence": "A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations. When a method enables an observation, the resulting graph supports better downstream interpretation.",
@@ -248,6 +262,20 @@
       "target": "g38"
     },
     {
+      "evidence": "Controlled ontologies reduce ambiguity in relation assignment, which supports the idea that contradictions between extracted units should be explicit rather than hidden in free text.",
+      "key": 9,
+      "relation_type": "supports",
+      "source": "g10",
+      "target": "g38"
+    },
+    {
+      "evidence": "Controlled ontologies reduce ambiguity in relation assignment. If two extracted units contradict each other, the contradiction should be explicit rather than hidden in free text.",
+      "key": 10,
+      "relation_type": "supports",
+      "source": "g10",
+      "target": "g38"
+    },
+    {
       "evidence": "Controlled ontologies reduce ambiguity in relation assignment. If two extracted units contradict each other, the contradiction should be explicit rather than hidden in free text.",
       "key": 0,
       "relation_type": "supports",
@@ -257,6 +285,13 @@
     {
       "evidence": "Controlled ontologies reduce ambiguity in relation assignment, which supports the idea that contradictions between units should be made explicit rather than hidden.",
       "key": 1,
+      "relation_type": "supports",
+      "source": "g10",
+      "target": "g60"
+    },
+    {
+      "evidence": "Controlled ontologies reduce ambiguity in relation assignment, which aligns with the need for making contradictions explicit rather than hidden in free text.",
+      "key": 2,
       "relation_type": "supports",
       "source": "g10",
       "target": "g60"
@@ -584,6 +619,20 @@
       "target": "g51"
     },
     {
+      "evidence": "A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations.",
+      "key": 4,
+      "relation_type": "describes",
+      "source": "g35",
+      "target": "g51"
+    },
+    {
+      "evidence": "A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations.",
+      "key": 5,
+      "relation_type": "describes",
+      "source": "g35",
+      "target": "g51"
+    },
+    {
       "evidence": "A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations. When a method enables an observation, the resulting graph supports better downstream interpretation.",
       "key": 0,
       "relation_type": "supports",
@@ -627,6 +676,20 @@
     },
     {
       "evidence": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
+      "key": 5,
+      "relation_type": "enables",
+      "source": "g36",
+      "target": "g37"
+    },
+    {
+      "evidence": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
+      "key": 6,
+      "relation_type": "enables",
+      "source": "g36",
+      "target": "g37"
+    },
+    {
+      "evidence": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
       "key": 0,
       "relation_type": "enables",
       "source": "g36",
@@ -636,6 +699,13 @@
       "evidence": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
       "key": 1,
       "relation_type": "enables",
+      "source": "g36",
+      "target": "g56"
+    },
+    {
+      "evidence": "the resulting graph supports better downstream interpretation when a method enables an observation",
+      "key": 2,
+      "relation_type": "supports",
       "source": "g36",
       "target": "g56"
     },
@@ -759,6 +829,34 @@
       "target": "g15"
     },
     {
+      "evidence": "Validation should fail fast when a link points to a missing unit identifier. Stable graph construction depends on unique unit identifiers and consistent relation typing.",
+      "key": 10,
+      "relation_type": "enables",
+      "source": "g41",
+      "target": "g15"
+    },
+    {
+      "evidence": "The fast validation failure (u1) is a mechanism that supports the stable graph construction (u2) by ensuring that only valid, uniquely identified units are used.",
+      "key": 11,
+      "relation_type": "supports",
+      "source": "g41",
+      "target": "g15"
+    },
+    {
+      "evidence": "Validation failing fast when a link points to a missing unit identifier enables stable graph construction, as it ensures that only correctly referenced units are used in the graph.",
+      "key": 12,
+      "relation_type": "enables",
+      "source": "g41",
+      "target": "g15"
+    },
+    {
+      "evidence": "Validation should fail fast when a link points to a missing unit identifier. Stable graph construction depends on unique unit identifiers and consistent relation typing.",
+      "key": 13,
+      "relation_type": "supports",
+      "source": "g41",
+      "target": "g15"
+    },
+    {
       "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept.",
       "key": 0,
       "relation_type": "defines",
@@ -850,9 +948,30 @@
       "target": "g33"
     },
     {
+      "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept, an observation, a method, or a causal claim.",
+      "key": 5,
+      "relation_type": "defines",
+      "source": "g42",
+      "target": "g33"
+    },
+    {
+      "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept, an observation, a method, or a causal claim.",
+      "key": 6,
+      "relation_type": "describes",
+      "source": "g42",
+      "target": "g33"
+    },
+    {
       "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
       "key": 0,
       "relation_type": "enables",
+      "source": "g42",
+      "target": "g58"
+    },
+    {
+      "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
+      "key": 1,
+      "relation_type": "supports",
       "source": "g42",
       "target": "g58"
     },
@@ -879,6 +998,13 @@
     },
     {
       "evidence": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
+      "key": 3,
+      "relation_type": "enables",
+      "source": "g42",
+      "target": "g34"
+    },
+    {
+      "evidence": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
       "key": 0,
       "relation_type": "enables",
       "source": "g42",
@@ -890,6 +1016,20 @@
       "relation_type": "describes",
       "source": "g42",
       "target": "g65"
+    },
+    {
+      "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. Low-temperature extraction improves determinism.",
+      "key": 0,
+      "relation_type": "enables",
+      "source": "g42",
+      "target": "g5"
+    },
+    {
+      "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. strict JSON outputs reduce downstream parsing errors.",
+      "key": 0,
+      "relation_type": "enables",
+      "source": "g42",
+      "target": "g6"
     },
     {
       "evidence": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction. Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units.",
@@ -934,6 +1074,13 @@
       "target": "g56"
     },
     {
+      "evidence": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
+      "key": 0,
+      "relation_type": "enables",
+      "source": "g51",
+      "target": "g36"
+    },
+    {
       "evidence": "When units are linked with explicit relation types, a graph can support retrieval.",
       "key": 0,
       "relation_type": "supports",
@@ -953,6 +1100,13 @@
       "relation_type": "supports",
       "source": "g55",
       "target": "g42"
+    },
+    {
+      "evidence": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction. Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units.",
+      "key": 0,
+      "relation_type": "supports",
+      "source": "g58",
+      "target": "g67"
     },
     {
       "evidence": "A canonical text field helps normalize semantically equivalent mentions. This improves stable graph nodes even when the source document uses varied wording for the same concept.",
@@ -997,6 +1151,34 @@
       "target": "g62"
     },
     {
+      "evidence": "A canonical text field helps normalize semantically equivalent mentions. This improves stable graph nodes even when the source document uses varied wording for the same concept.",
+      "key": 6,
+      "relation_type": "enables",
+      "source": "g61",
+      "target": "g62"
+    },
+    {
+      "evidence": "A canonical text field helps normalize semantically equivalent mentions. This improves stable graph nodes even when the source document uses varied wording for the same concept.",
+      "key": 7,
+      "relation_type": "enables",
+      "source": "g61",
+      "target": "g62"
+    },
+    {
+      "evidence": "A canonical text field helps normalize semantically equivalent mentions. This improves stable graph nodes even when the source document uses varied wording for the same concept.",
+      "key": 8,
+      "relation_type": "enables",
+      "source": "g61",
+      "target": "g62"
+    },
+    {
+      "evidence": "A canonical text field helps normalize semantically equivalent mentions. This improves stable graph nodes even when the source document uses varied wording for the same concept.",
+      "key": 9,
+      "relation_type": "enables",
+      "source": "g61",
+      "target": "g62"
+    },
+    {
       "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept, an observation, a method, or a causal claim.",
       "key": 0,
       "relation_type": "defines",
@@ -1009,6 +1191,20 @@
       "relation_type": "supports",
       "source": "g66",
       "target": "g42"
+    },
+    {
+      "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept, an observation, a method, or a causal claim.",
+      "key": 0,
+      "relation_type": "describes",
+      "source": "g67",
+      "target": "g33"
+    },
+    {
+      "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
+      "key": 0,
+      "relation_type": "enables",
+      "source": "g67",
+      "target": "g58"
     }
   ],
   "multigraph": true,
@@ -1474,6 +1670,13 @@
       "id": "g66",
       "label": "Linking Units with Relations",
       "unit_type": "method"
+    },
+    {
+      "canonical_text": "decompos scientific claims into small typed semantic units benefits semantic knowledge systems",
+      "description": "The process of breaking down scientific claims into smaller, categorized semantic units enhances the functionality of semantic knowledge systems.",
+      "id": "g67",
+      "label": "Decomposition of Claims",
+      "unit_type": "claim"
     }
   ]
 }

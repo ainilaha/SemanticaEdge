@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-06f33354-81a1-9f8a-8356-3f065e0f299f",
+  "id": "chatcmpl-e8c36790-ba2e-9eac-81aa-27a06bb38f03",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"concept\",\n      \"canonical_text\": \"semantic graph benefits from typed edges\",\n      \"label\": \"Semantic Graph with Typed Edges\",\n      \"description\": \"A semantic graph gains advantages by using typed edges to differentiate between various types of relationships.\",\n      \"source_span\": \"A semantic graph benefits from typed edges\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"concept\",\n      \"canonical_text\": \"typed edges distinguish causal relations from descriptive relations\",\n      \"label\": \"Typed Edges Distinguish Relations\",\n      \"description\": \"Typed edges in a semantic graph help to differentiate between causal and descriptive relations.\",\n      \"source_span\": \"typed edges that distinguish causal relations from descriptive relations\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"method enables observation\",\n      \"label\": \"Method Enables Observation\",\n      \"description\": \"A method can facilitate or enable an observation.\",\n      \"source_span\": \"When a method enables an observation\"\n    },\n    {\n      \"unit_id\": \"u4\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"resulting graph supports better downstream interpretation\",\n      \"label\": \"Graph Supports Interpretation\",\n      \"description\": \"The resulting graph, when a method enables an observation, supports better downstream interpretation.\",\n      \"source_span\": \"the resulting graph supports better downstream interpretation\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"semantic graph benefits from typed edges\",\n      \"label\": \"Semantic Graph with Typed Edges\",\n      \"description\": \"A semantic graph benefits from having typed edges that can distinguish between different types of relations.\",\n      \"source_span\": \"0-43\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"typed edges distinguish causal relations from descriptive relations\",\n      \"label\": \"Typed Edges Distinguish Relations\",\n      \"description\": \"The typed edges in a semantic graph help to differentiate between causal and descriptive relations.\",\n      \"source_span\": \"44-97\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"method enables observation\",\n      \"label\": \"Method Enables Observation\",\n      \"description\": \"A method can enable an observation, which is then represented in the semantic graph.\",\n      \"source_span\": \"106-128\"\n    },\n    {\n      \"unit_id\": \"u4\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"graph supports better downstream interpretation\",\n      \"label\": \"Graph Supports Interpretation\",\n      \"description\": \"The resulting semantic graph, with its typed edges and enabled observations, supports better downstream interpretation.\",\n      \"source_span\": \"135-178\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1775665297,
+  "created": 1775666374,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 322,
+    "completion_tokens": 324,
     "prompt_tokens": 1360,
-    "total_tokens": 1682,
+    "total_tokens": 1684,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

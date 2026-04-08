@@ -4,39 +4,39 @@
       "canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
       "description": "Semantic knowledge systems benefit from breaking down scientific claims into smaller, typed semantic units.",
       "label": "Decomposition of Scientific Claims",
-      "source_span": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units.",
+      "source_span": "0-76",
       "unit_id": "u1",
       "unit_type": "claim"
     },
     {
-      "canonical_text": "semantic unit describes concept observation method causal claim",
+      "canonical_text": "semantic unit describes concept, observation, method, or causal claim",
       "description": "A semantic unit can describe a concept, an observation, a method, or a causal claim.",
-      "label": "Semantic Unit Types",
-      "source_span": "A semantic unit may describe a concept, an observation, a method, or a causal claim.",
+      "label": "Types of Semantic Units",
+      "source_span": "77-148",
       "unit_id": "u2",
       "unit_type": "concept"
     },
     {
-      "canonical_text": "link units with explicit relation types supports retrieval auditing incremental wiki construction",
+      "canonical_text": "link units with explicit relation types supports retrieval, auditing, and incremental wiki construction",
       "description": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
-      "label": "Linking Units with Relations",
-      "source_span": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
+      "label": "Linking Units with Relation Types",
+      "source_span": "149-250",
       "unit_id": "u3",
       "unit_type": "method"
     },
     {
       "canonical_text": "low-temperature extraction improves determinism",
-      "description": "Low-temperature extraction improves determinism in the process.",
-      "label": "Low-Temperature Extraction",
-      "source_span": "Low-temperature extraction improves determinism",
+      "description": "Low-temperature extraction improves determinism.",
+      "label": "Effect of Low-Temperature Extraction",
+      "source_span": "251-288",
       "unit_id": "u4",
       "unit_type": "observation"
     },
     {
       "canonical_text": "strict JSON outputs reduce downstream parsing errors",
-      "description": "Strict JSON outputs help reduce downstream parsing errors.",
-      "label": "Strict JSON Outputs",
-      "source_span": "strict JSON outputs reduce downstream parsing errors",
+      "description": "Strict JSON outputs reduce downstream parsing errors.",
+      "label": "Effect of Strict JSON Outputs",
+      "source_span": "293-339",
       "unit_id": "u5",
       "unit_type": "observation"
     }

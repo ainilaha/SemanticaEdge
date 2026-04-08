@@ -2,35 +2,35 @@
   "units": [
     {
       "canonical_text": "semantic graph benefits from typed edges",
-      "description": "A semantic graph gains advantages by using typed edges to differentiate between various types of relationships.",
+      "description": "A semantic graph benefits from having typed edges that can distinguish between different types of relations.",
       "label": "Semantic Graph with Typed Edges",
-      "source_span": "A semantic graph benefits from typed edges",
+      "source_span": "0-43",
       "unit_id": "u1",
-      "unit_type": "concept"
+      "unit_type": "observation"
     },
     {
       "canonical_text": "typed edges distinguish causal relations from descriptive relations",
-      "description": "Typed edges in a semantic graph help to differentiate between causal and descriptive relations.",
+      "description": "The typed edges in a semantic graph help to differentiate between causal and descriptive relations.",
       "label": "Typed Edges Distinguish Relations",
-      "source_span": "typed edges that distinguish causal relations from descriptive relations",
+      "source_span": "44-97",
       "unit_id": "u2",
-      "unit_type": "concept"
+      "unit_type": "claim"
     },
     {
       "canonical_text": "method enables observation",
-      "description": "A method can facilitate or enable an observation.",
+      "description": "A method can enable an observation, which is then represented in the semantic graph.",
       "label": "Method Enables Observation",
-      "source_span": "When a method enables an observation",
+      "source_span": "106-128",
       "unit_id": "u3",
       "unit_type": "method"
     },
     {
-      "canonical_text": "result graph supports better downstream interpretation",
-      "description": "The resulting graph, when a method enables an observation, supports better downstream interpretation.",
+      "canonical_text": "graph supports better downstream interpretation",
+      "description": "The resulting semantic graph, with its typed edges and enabled observations, supports better downstream interpretation.",
       "label": "Graph Supports Interpretation",
-      "source_span": "the resulting graph supports better downstream interpretation",
+      "source_span": "135-178",
       "unit_id": "u4",
-      "unit_type": "observation"
+      "unit_type": "claim"
     }
   ]
 }

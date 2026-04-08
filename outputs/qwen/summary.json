@@ -1,154 +1,195 @@
 {
   "backend": "qwen",
   "batch_totals": {
-    "total_new_edges": 15,
-    "total_new_nodes": 1,
-    "total_reused_nodes": 28
+    "total_canonical_new_edges": 7,
+    "total_canonical_new_nodes": 1,
+    "total_canonical_reused_nodes": 29,
+    "total_new_edges": 16,
+    "total_new_nodes": 0,
+    "total_new_provenance_records": 16,
+    "total_reused_nodes": 30
   },
   "document_count": 10,
   "documents": [
     {
-      "document_id": "sample1",
-      "edges": 2,
-      "error": null,
-      "global_new_edges_added": 2,
-      "global_new_nodes_added": 1,
-      "global_reused_nodes": 4,
-      "global_total_edges": 124,
-      "global_total_nodes": 64,
-      "graph_validation_passed": true,
-      "heuristic_warning": null,
-      "links": 2,
-      "nodes": 5,
-      "output_dir": "outputs/qwen/sample1",
-      "relation_distribution": {
-        "describes": 1,
-        "enables": 1
-      },
-      "repeat_index": 1,
-      "unit_type_distribution": {
-        "claim": 1,
-        "concept": 1,
-        "method": 1,
-        "observation": 2
-      },
-      "units": 5
-    },
-    {
-      "document_id": "sample2",
-      "edges": 2,
-      "error": null,
-      "global_new_edges_added": 2,
-      "global_new_nodes_added": 0,
-      "global_reused_nodes": 4,
-      "global_total_edges": 126,
-      "global_total_nodes": 64,
-      "graph_validation_passed": true,
-      "heuristic_warning": null,
-      "links": 2,
-      "nodes": 4,
-      "output_dir": "outputs/qwen/sample2",
-      "relation_distribution": {
-        "describes": 1,
-        "enables": 1
-      },
-      "repeat_index": 1,
-      "unit_type_distribution": {
-        "concept": 2,
-        "method": 1,
-        "observation": 1
-      },
-      "units": 4
-    },
-    {
-      "document_id": "sample3",
-      "edges": 1,
-      "error": null,
-      "global_new_edges_added": 1,
-      "global_new_nodes_added": 0,
-      "global_reused_nodes": 2,
-      "global_total_edges": 127,
-      "global_total_nodes": 64,
-      "graph_validation_passed": true,
-      "heuristic_warning": null,
-      "links": 1,
-      "nodes": 2,
-      "output_dir": "outputs/qwen/sample3",
-      "relation_distribution": {
-        "supports": 1
-      },
-      "repeat_index": 1,
-      "unit_type_distribution": {
-        "claim": 2
-      },
-      "units": 2
-    },
-    {
-      "document_id": "sample4",
-      "edges": 1,
-      "error": null,
-      "global_new_edges_added": 1,
-      "global_new_nodes_added": 0,
-      "global_reused_nodes": 2,
-      "global_total_edges": 128,
-      "global_total_nodes": 64,
-      "graph_validation_passed": true,
-      "heuristic_warning": null,
-      "links": 1,
-      "nodes": 2,
-      "output_dir": "outputs/qwen/sample4",
-      "relation_distribution": {
-        "enables": 1
-      },
-      "repeat_index": 1,
-      "unit_type_distribution": {
-        "method": 1,
-        "observation": 1
-      },
-      "units": 2
-    },
-    {
-      "document_id": "sample5",
-      "edges": 1,
-      "error": null,
-      "global_new_edges_added": 1,
-      "global_new_nodes_added": 0,
-      "global_reused_nodes": 2,
-      "global_total_edges": 129,
-      "global_total_nodes": 64,
-      "graph_validation_passed": true,
-      "heuristic_warning": null,
-      "links": 1,
-      "nodes": 2,
-      "output_dir": "outputs/qwen/sample5",
-      "relation_distribution": {
-        "supports": 1
-      },
-      "repeat_index": 1,
-      "unit_type_distribution": {
-        "claim": 1,
-        "observation": 1
-      },
-      "units": 2
-    },
-    {
+      "canonical_new_edges_added": 4,
+      "canonical_new_nodes_added": 0,
+      "canonical_reused_nodes": 5,
+      "canonical_total_edges": 21,
+      "canonical_total_nodes": 19,
       "document_id": "sample1",
       "edges": 4,
       "error": null,
       "global_new_edges_added": 4,
       "global_new_nodes_added": 0,
       "global_reused_nodes": 5,
-      "global_total_edges": 133,
-      "global_total_nodes": 64,
+      "global_total_edges": 160,
+      "global_total_nodes": 67,
       "graph_validation_passed": true,
       "heuristic_warning": null,
       "links": 4,
       "nodes": 5,
       "output_dir": "outputs/qwen/sample1",
+      "provenance_new_records": 4,
+      "relation_distribution": {
+        "defines": 1,
+        "enables": 2,
+        "supports": 1
+      },
+      "repeat_index": 1,
+      "unit_type_distribution": {
+        "claim": 1,
+        "concept": 1,
+        "method": 2,
+        "observation": 1
+      },
+      "units": 5
+    },
+    {
+      "canonical_new_edges_added": 1,
+      "canonical_new_nodes_added": 0,
+      "canonical_reused_nodes": 4,
+      "canonical_total_edges": 22,
+      "canonical_total_nodes": 19,
+      "document_id": "sample2",
+      "edges": 2,
+      "error": null,
+      "global_new_edges_added": 2,
+      "global_new_nodes_added": 0,
+      "global_reused_nodes": 4,
+      "global_total_edges": 162,
+      "global_total_nodes": 67,
+      "graph_validation_passed": true,
+      "heuristic_warning": null,
+      "links": 2,
+      "nodes": 4,
+      "output_dir": "outputs/qwen/sample2",
+      "provenance_new_records": 2,
       "relation_distribution": {
         "describes": 1,
-        "enables": 1,
-        "supports": 2
+        "enables": 1
+      },
+      "repeat_index": 1,
+      "unit_type_distribution": {
+        "claim": 1,
+        "method": 1,
+        "observation": 2
+      },
+      "units": 4
+    },
+    {
+      "canonical_new_edges_added": 0,
+      "canonical_new_nodes_added": 0,
+      "canonical_reused_nodes": 2,
+      "canonical_total_edges": 22,
+      "canonical_total_nodes": 19,
+      "document_id": "sample3",
+      "edges": 1,
+      "error": null,
+      "global_new_edges_added": 1,
+      "global_new_nodes_added": 0,
+      "global_reused_nodes": 2,
+      "global_total_edges": 163,
+      "global_total_nodes": 67,
+      "graph_validation_passed": true,
+      "heuristic_warning": null,
+      "links": 1,
+      "nodes": 2,
+      "output_dir": "outputs/qwen/sample3",
+      "provenance_new_records": 1,
+      "relation_distribution": {
+        "supports": 1
+      },
+      "repeat_index": 1,
+      "unit_type_distribution": {
+        "claim": 1,
+        "method": 1
+      },
+      "units": 2
+    },
+    {
+      "canonical_new_edges_added": 0,
+      "canonical_new_nodes_added": 0,
+      "canonical_reused_nodes": 2,
+      "canonical_total_edges": 22,
+      "canonical_total_nodes": 19,
+      "document_id": "sample4",
+      "edges": 1,
+      "error": null,
+      "global_new_edges_added": 1,
+      "global_new_nodes_added": 0,
+      "global_reused_nodes": 2,
+      "global_total_edges": 164,
+      "global_total_nodes": 67,
+      "graph_validation_passed": true,
+      "heuristic_warning": null,
+      "links": 1,
+      "nodes": 2,
+      "output_dir": "outputs/qwen/sample4",
+      "provenance_new_records": 1,
+      "relation_distribution": {
+        "enables": 1
+      },
+      "repeat_index": 1,
+      "unit_type_distribution": {
+        "method": 1,
+        "observation": 1
+      },
+      "units": 2
+    },
+    {
+      "canonical_new_edges_added": 0,
+      "canonical_new_nodes_added": 0,
+      "canonical_reused_nodes": 2,
+      "canonical_total_edges": 22,
+      "canonical_total_nodes": 19,
+      "document_id": "sample5",
+      "edges": 1,
+      "error": null,
+      "global_new_edges_added": 1,
+      "global_new_nodes_added": 0,
+      "global_reused_nodes": 2,
+      "global_total_edges": 165,
+      "global_total_nodes": 67,
+      "graph_validation_passed": true,
+      "heuristic_warning": null,
+      "links": 1,
+      "nodes": 2,
+      "output_dir": "outputs/qwen/sample5",
+      "provenance_new_records": 1,
+      "relation_distribution": {
+        "enables": 1
+      },
+      "repeat_index": 1,
+      "unit_type_distribution": {
+        "claim": 1,
+        "observation": 1
+      },
+      "units": 2
+    },
+    {
+      "canonical_new_edges_added": 2,
+      "canonical_new_nodes_added": 1,
+      "canonical_reused_nodes": 4,
+      "canonical_total_edges": 24,
+      "canonical_total_nodes": 20,
+      "document_id": "sample1",
+      "edges": 2,
+      "error": null,
+      "global_new_edges_added": 2,
+      "global_new_nodes_added": 0,
+      "global_reused_nodes": 5,
+      "global_total_edges": 167,
+      "global_total_nodes": 67,
+      "graph_validation_passed": true,
+      "heuristic_warning": null,
+      "links": 2,
+      "nodes": 5,
+      "output_dir": "outputs/qwen/sample1",
+      "provenance_new_records": 2,
+      "relation_distribution": {
+        "describes": 1,
+        "enables": 1
       },
       "repeat_index": 2,
       "unit_type_distribution": {
@@ -160,44 +201,57 @@
       "units": 5
     },
     {
+      "canonical_new_edges_added": 0,
+      "canonical_new_nodes_added": 0,
+      "canonical_reused_nodes": 4,
+      "canonical_total_edges": 24,
+      "canonical_total_nodes": 20,
       "document_id": "sample2",
-      "edges": 1,
+      "edges": 2,
       "error": null,
-      "global_new_edges_added": 1,
+      "global_new_edges_added": 2,
       "global_new_nodes_added": 0,
-      "global_reused_nodes": 3,
-      "global_total_edges": 134,
-      "global_total_nodes": 64,
+      "global_reused_nodes": 4,
+      "global_total_edges": 169,
+      "global_total_nodes": 67,
       "graph_validation_passed": true,
       "heuristic_warning": null,
-      "links": 1,
-      "nodes": 3,
+      "links": 2,
+      "nodes": 4,
       "output_dir": "outputs/qwen/sample2",
+      "provenance_new_records": 2,
       "relation_distribution": {
+        "describes": 1,
         "enables": 1
       },
       "repeat_index": 2,
       "unit_type_distribution": {
-        "claim": 1,
+        "claim": 2,
         "method": 1,
         "observation": 1
       },
-      "units": 3
+      "units": 4
     },
     {
+      "canonical_new_edges_added": 0,
+      "canonical_new_nodes_added": 0,
+      "canonical_reused_nodes": 2,
+      "canonical_total_edges": 24,
+      "canonical_total_nodes": 20,
       "document_id": "sample3",
       "edges": 1,
       "error": null,
       "global_new_edges_added": 1,
       "global_new_nodes_added": 0,
       "global_reused_nodes": 2,
-      "global_total_edges": 135,
-      "global_total_nodes": 64,
+      "global_total_edges": 170,
+      "global_total_nodes": 67,
       "graph_validation_passed": true,
       "heuristic_warning": null,
       "links": 1,
       "nodes": 2,
       "output_dir": "outputs/qwen/sample3",
+      "provenance_new_records": 1,
       "relation_distribution": {
         "supports": 1
       },
@@ -208,19 +262,25 @@
       "units": 2
     },
     {
+      "canonical_new_edges_added": 0,
+      "canonical_new_nodes_added": 0,
+      "canonical_reused_nodes": 2,
+      "canonical_total_edges": 24,
+      "canonical_total_nodes": 20,
       "document_id": "sample4",
       "edges": 1,
       "error": null,
       "global_new_edges_added": 1,
       "global_new_nodes_added": 0,
       "global_reused_nodes": 2,
-      "global_total_edges": 136,
-      "global_total_nodes": 64,
+      "global_total_edges": 171,
+      "global_total_nodes": 67,
       "graph_validation_passed": true,
       "heuristic_warning": null,
       "links": 1,
       "nodes": 2,
       "output_dir": "outputs/qwen/sample4",
+      "provenance_new_records": 1,
       "relation_distribution": {
         "enables": 1
       },
@@ -232,19 +292,25 @@
       "units": 2
     },
     {
+      "canonical_new_edges_added": 0,
+      "canonical_new_nodes_added": 0,
+      "canonical_reused_nodes": 2,
+      "canonical_total_edges": 24,
+      "canonical_total_nodes": 20,
       "document_id": "sample5",
       "edges": 1,
       "error": null,
       "global_new_edges_added": 1,
       "global_new_nodes_added": 0,
       "global_reused_nodes": 2,
-      "global_total_edges": 137,
-      "global_total_nodes": 64,
+      "global_total_edges": 172,
+      "global_total_nodes": 67,
       "graph_validation_passed": true,
       "heuristic_warning": null,
       "links": 1,
       "nodes": 2,
       "output_dir": "outputs/qwen/sample5",
+      "provenance_new_records": 1,
       "relation_distribution": {
         "supports": 1
       },

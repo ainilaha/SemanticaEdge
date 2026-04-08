@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-ef7c00dc-6d9c-9eb5-a512-92223ce158a7",
+  "id": "chatcmpl-8bbe16a4-5841-9726-84d6-de3dc8f492db",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"validation fails fast when link points to missing unit identifier\",\n      \"label\": \"Fast validation on missing unit identifier\",\n      \"description\": \"Validation should quickly fail if a link points to a non-existent unit identifier.\",\n      \"source_span\": \"Validation should fail fast when a link points to a missing unit identifier.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"stable graph construction depends on unique unit identifiers and consistent relation typing\",\n      \"label\": \"Requirements for stable graph construction\",\n      \"description\": \"Stable graph construction relies on the uniqueness of unit identifiers and the consistency in relation typing.\",\n      \"source_span\": \"Stable graph construction depends on unique unit identifiers and consistent relation typing.\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"validation fails fast when link points to missing unit identifier\",\n      \"label\": \"Fast Validation on Missing Unit Identifier\",\n      \"description\": \"Validation should quickly fail if a link points to a missing unit identifier.\",\n      \"source_span\": \"Validation should fail fast when a link points on a missing unit identifier.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"stable graph construction depends on unique unit identifiers and consistent relation typing\",\n      \"label\": \"Stable Graph Construction Requirements\",\n      \"description\": \"Stable graph construction relies on having unique unit identifiers and consistent relation types.\",\n      \"source_span\": \"Stable graph construction depends on unique unit identifiers and consistent relation typing.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1775662048,
+  "created": 1775666479,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 193,
+    "completion_tokens": 189,
     "prompt_tokens": 1357,
-    "total_tokens": 1550,
+    "total_tokens": 1546,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

@@ -2,17 +2,17 @@
   "units": [
     {
       "canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing",
-      "description": "Stable graph construction relies on the uniqueness of unit identifiers and the consistency in relation typing.",
-      "label": "Requirements for stable graph construction",
+      "description": "Stable graph construction relies on having unique unit identifiers and consistent relation types.",
+      "label": "Stable Graph Construction Requirements",
       "source_span": "Stable graph construction depends on unique unit identifiers and consistent relation typing.",
       "unit_id": "u2",
       "unit_type": "observation"
     },
     {
       "canonical_text": "validation fails fast when link points to missing unit identifier",
-      "description": "Validation should quickly fail if a link points to a non-existent unit identifier.",
-      "label": "Fast validation on missing unit identifier",
-      "source_span": "Validation should fail fast when a link points to a missing unit identifier.",
+      "description": "Validation should quickly fail if a link points to a missing unit identifier.",
+      "label": "Fast Validation on Missing Unit Identifier",
+      "source_span": "Validation should fail fast when a link points on a missing unit identifier.",
       "unit_id": "u1",
       "unit_type": "claim"
     }

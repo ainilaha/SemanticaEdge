@@ -3,8 +3,8 @@
     {
       "canonical_text": "controlled ontologies reduce ambiguity in relation assignment",
       "description": "Controlled ontologies help in reducing the ambiguity when assigning relations.",
-      "label": "Controlled Ontologies and Ambiguity Reduction",
-      "source_span": "0-46",
+      "label": "Controlled Ontologies and Ambiguity",
+      "source_span": "0-48",
       "unit_id": "u1",
       "unit_type": "claim"
     },
@@ -12,7 +12,7 @@
       "canonical_text": "contradiction between extracted units should be explicit",
       "description": "If there is a contradiction between two extracted units, it should be made explicit rather than being hidden in free text.",
       "label": "Explicit Contradictions",
-      "source_span": "50-108",
+      "source_span": "50-106",
       "unit_id": "u2",
       "unit_type": "claim"
     }

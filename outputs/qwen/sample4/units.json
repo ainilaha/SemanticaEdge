@@ -2,17 +2,17 @@
   "units": [
     {
       "canonical_text": "canonical text field normalizes semantically equivalent mentions",
-      "description": "A canonical text field is used to normalize semantically equivalent mentions, ensuring that different wordings for the same concept are treated uniformly.",
+      "description": "A canonical text field is used to normalize different mentions that refer to the same concept, making them consistent.",
       "label": "Canonical Text Field Normalization",
-      "source_span": "A canonical text field helps normalize semantically equivalent mentions. This improves stable graph nodes even when the source document uses varied wording for the same concept.",
+      "source_span": "A canonical text field helps normalize semantically equivalent mentions",
       "unit_id": "u1",
       "unit_type": "method"
     },
     {
       "canonical_text": "normalization improves stable graph nodes",
-      "description": "The normalization of semantically equivalent mentions through a canonical text field leads to improved stability in graph nodes, even with varied wording in the source document.",
-      "label": "Normalization Improves Graph Stability",
-      "source_span": "This improves stable graph nodes even when the source document uses varied wording for the same concept.",
+      "description": "The normalization of semantically equivalent mentions leads to an improvement in the stability of graph nodes, even with varied wording in the source document.",
+      "label": "Normalization Improves Graph Nodes",
+      "source_span": "This improves stable graph nodes even when the source document uses varied wording for the same concept",
       "unit_id": "u2",
       "unit_type": "observation"
     }
