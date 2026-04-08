@@ -1,0 +1,139 @@
+{
+  "directed": true,
+  "graph": {},
+  "links": [
+    {
+      "key": "supports",
+      "relation_type": "supports",
+      "source": "g2",
+      "target": "g3"
+    },
+    {
+      "key": "describes",
+      "relation_type": "describes",
+      "source": "g3",
+      "target": "g1"
+    },
+    {
+      "key": "supports",
+      "relation_type": "supports",
+      "source": "g4",
+      "target": "g3"
+    },
+    {
+      "key": "supports",
+      "relation_type": "supports",
+      "source": "g5",
+      "target": "g3"
+    },
+    {
+      "key": "describes",
+      "relation_type": "describes",
+      "source": "g6",
+      "target": "g8"
+    },
+    {
+      "key": "enables",
+      "relation_type": "enables",
+      "source": "g9",
+      "target": "g7"
+    },
+    {
+      "key": "supports",
+      "relation_type": "supports",
+      "source": "g10",
+      "target": "g11"
+    }
+  ],
+  "multigraph": true,
+  "nodes": [
+    {
+      "canonical_key": "semantic unit describes concept observation method causal claim",
+      "canonical_text": "semantic unit describes concept observation method causal claim",
+      "description": "A semantic unit can describe a concept, an observation, a method, or a causal claim.",
+      "id": "g1",
+      "label": "Semantic Unit Types",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_key": "low-temperature extraction improves determinism",
+      "canonical_text": "low-temperature extraction improves determinism",
+      "description": "Low-temperature extraction improves determinism in the process.",
+      "id": "g2",
+      "label": "Low-Temperature Extraction",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_key": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
+      "canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
+      "description": "Semantic knowledge systems benefit from breaking down scientific claims into smaller, typed semantic units.",
+      "id": "g3",
+      "label": "Decomposition of Scientific Claims",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_key": "strict json outputs reduce downstream parsing errors",
+      "canonical_text": "strict JSON outputs reduce downstream parsing errors",
+      "description": "Strict JSON outputs help reduce downstream parsing errors.",
+      "id": "g4",
+      "label": "Strict JSON Outputs",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_key": "link units with explicit relation types supports retrieval auditing incremental wiki construction",
+      "canonical_text": "link units with explicit relation types supports retrieval auditing incremental wiki construction",
+      "description": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
+      "id": "g5",
+      "label": "Linking Units with Relations",
+      "unit_type": "method"
+    },
+    {
+      "canonical_key": "semantic graph benefits from typed edges",
+      "canonical_text": "semantic graph benefits from typed edges",
+      "description": "A semantic graph gains advantages by using typed edges to differentiate between various types of relationships.",
+      "id": "g6",
+      "label": "Semantic Graph with Typed Edges",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_key": "result graph supports better downstream interpretation",
+      "canonical_text": "result graph supports better downstream interpretation",
+      "description": "The resulting graph, when a method enables an observation, supports better downstream interpretation.",
+      "id": "g7",
+      "label": "Graph Supports Interpretation",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_key": "typed edges distinguish causal relations from descriptive relations",
+      "canonical_text": "typed edges distinguish causal relations from descriptive relations",
+      "description": "Typed edges in a semantic graph help to differentiate between causal and descriptive relations.",
+      "id": "g8",
+      "label": "Typed Edges Distinguish Relations",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_key": "method enables observation",
+      "canonical_text": "method enables observation",
+      "description": "A method can facilitate or enable an observation.",
+      "id": "g9",
+      "label": "Method Enables Observation",
+      "unit_type": "method"
+    },
+    {
+      "canonical_key": "controlled ontologies reduce ambiguity in relation assignment",
+      "canonical_text": "controlled ontologies reduce ambiguity in relation assignment",
+      "description": "Controlled ontologies help in reducing the ambiguity when assigning relations.",
+      "id": "g10",
+      "label": "Controlled Ontologies and Ambiguity Reduction",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_key": "contradiction between extracted units should be explicit",
+      "canonical_text": "contradiction between extracted units should be explicit",
+      "description": "If there is a contradiction between two extracted units, it should be made explicit rather than hidden in free text.",
+      "id": "g11",
+      "label": "Explicit Contradiction in Extracted Units",
+      "unit_type": "claim"
+    }
+  ]
+}

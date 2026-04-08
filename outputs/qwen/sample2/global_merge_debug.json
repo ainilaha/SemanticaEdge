@@ -1,22 +1,40 @@
 {
+  "canonical_update": {
+    "canonical_total_edges": 6,
+    "canonical_total_nodes": 9,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 4,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 0
+  },
   "units": [
     {
+      "canonical_text": "semantic graph benefits from typed edges",
+      "matched_canonical_node_id": "g6",
+      "matched_global_node_id": "g35",
+      "node_action": "reused",
+      "normalized_canonical_text": "semantic graph benefits from typed edges"
+    },
+    {
+      "canonical_text": "result graph supports better downstream interpretation",
+      "matched_canonical_node_id": "g7",
+      "matched_global_node_id": "g59",
+      "node_action": "reused",
+      "normalized_canonical_text": "result graph supports better downstream interpretation"
+    },
+    {
       "canonical_text": "typed edges distinguish causal relations from descriptive relations",
+      "matched_canonical_node_id": "g8",
       "matched_global_node_id": "g51",
       "node_action": "reused",
       "normalized_canonical_text": "typed edges distinguish causal relations from descriptive relations"
     },
     {
       "canonical_text": "method enables observation",
+      "matched_canonical_node_id": "g9",
       "matched_global_node_id": "g36",
       "node_action": "reused",
       "normalized_canonical_text": "method enables observation"
-    },
-    {
-      "canonical_text": "result graph supports better downstream interpretation",
-      "matched_global_node_id": "g59",
-      "node_action": "reused",
-      "normalized_canonical_text": "result graph supports better downstream interpretation"
     }
   ]
 }

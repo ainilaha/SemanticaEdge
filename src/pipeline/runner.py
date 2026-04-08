@@ -47,6 +47,12 @@ class PipelineRunResult:
     global_new_edges_added: int | None
     global_total_nodes: int | None
     global_total_edges: int | None
+    canonical_new_nodes_added: int | None
+    canonical_reused_nodes: int | None
+    canonical_new_edges_added: int | None
+    provenance_new_records: int | None
+    canonical_total_nodes: int | None
+    canonical_total_edges: int | None
 
 
 @dataclass(slots=True)
@@ -122,6 +128,12 @@ class PipelineRunner:
             global_new_edges_added=None if global_merge is None else global_merge.new_edges_added,
             global_total_nodes=None if global_merge is None else global_merge.total_nodes,
             global_total_edges=None if global_merge is None else global_merge.total_edges,
+            canonical_new_nodes_added=None if global_merge is None else global_merge.new_canonical_nodes,
+            canonical_reused_nodes=None if global_merge is None else global_merge.reused_canonical_nodes,
+            canonical_new_edges_added=None if global_merge is None else global_merge.new_canonical_edges,
+            provenance_new_records=None if global_merge is None else global_merge.new_provenance_records,
+            canonical_total_nodes=None if global_merge is None else global_merge.canonical_total_nodes,
+            canonical_total_edges=None if global_merge is None else global_merge.canonical_total_edges,
         )
 
 

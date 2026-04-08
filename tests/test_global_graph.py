@@ -1,5 +1,6 @@
 """Tests for deterministic global graph reuse."""
 
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -57,8 +58,36 @@ def test_global_graph_reuses_nodes_with_normalized_canonical_text() -> None:
         assert second_result.new_edges_added == 1
         assert second_result.total_nodes == 3
         assert second_result.total_edges == 2
+        assert second_result.new_canonical_nodes == 1
+        assert second_result.reused_canonical_nodes == 1
+        assert second_result.new_canonical_edges == 1
+        assert second_result.new_provenance_records == 1
+        assert second_result.canonical_total_nodes == 3
+        assert second_result.canonical_total_edges == 2
         assert second_result.debug_records[0]["normalized_canonical_text"] == "alpha"
         assert second_result.debug_records[0]["matched_global_node_id"] == "g1"
         assert second_result.debug_records[0]["node_action"] == "reused"
         assert second_result.debug_records[1]["matched_global_node_id"] is None
         assert second_result.debug_records[1]["node_action"] == "newly_added"
+
+
+def test_canonical_substrate_deduplicates_semantic_edges_but_keeps_provenance() -> None:
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        doc1 = make_document("d1", "Alpha", "Beta")
+        doc2 = make_document("d2", "alpha", "beta")
+
+        first_result = merge_into_global_graph(root, "qwen", build_semantic_graph(doc1))
+        second_result = merge_into_global_graph(root, "qwen", build_semantic_graph(doc2))
+
+        assert first_result.new_canonical_edges == 1
+        assert second_result.new_canonical_edges == 0
+        assert second_result.new_provenance_records == 1
+        assert second_result.canonical_total_edges == 1
+        assert second_result.total_edges == 2
+
+        canonical_payload = json.loads((root / "qwen" / "global_canonical_graph.json").read_text(encoding="utf-8"))
+        provenance_payload = json.loads((root / "qwen" / "global_provenance.json").read_text(encoding="utf-8"))
+
+        assert len(canonical_payload["links"]) == 1
+        assert len(provenance_payload["records"]) == 2

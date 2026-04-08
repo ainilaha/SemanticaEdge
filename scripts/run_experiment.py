@@ -61,6 +61,10 @@ def main() -> int:
     total_reused_nodes = 0
     total_new_nodes = 0
     total_new_edges = 0
+    total_canonical_reused_nodes = 0
+    total_canonical_new_nodes = 0
+    total_canonical_new_edges = 0
+    total_new_provenance_records = 0
 
     for repeat_index in range(1, args.repeat + 1):
         for input_path in base_input_paths:
@@ -87,6 +91,10 @@ def main() -> int:
                 total_reused_nodes += result.global_reused_nodes or 0
                 total_new_nodes += result.global_new_nodes_added or 0
                 total_new_edges += result.global_new_edges_added or 0
+                total_canonical_reused_nodes += result.canonical_reused_nodes or 0
+                total_canonical_new_nodes += result.canonical_new_nodes_added or 0
+                total_canonical_new_edges += result.canonical_new_edges_added or 0
+                total_new_provenance_records += result.provenance_new_records or 0
             except Exception as exc:
                 had_failures = True
                 result_dict = _failure_result(input_path, output_root / backend_name / input_path.stem, str(exc), repeat_index)
@@ -104,6 +112,10 @@ def main() -> int:
             "total_reused_nodes": total_reused_nodes,
             "total_new_nodes": total_new_nodes,
             "total_new_edges": total_new_edges,
+            "total_canonical_reused_nodes": total_canonical_reused_nodes,
+            "total_canonical_new_nodes": total_canonical_new_nodes,
+            "total_canonical_new_edges": total_canonical_new_edges,
+            "total_new_provenance_records": total_new_provenance_records,
         },
         "documents": results,
     }
@@ -113,6 +125,10 @@ def main() -> int:
         print(f"batch_total_reused_nodes: {total_reused_nodes}")
         print(f"batch_total_new_nodes: {total_new_nodes}")
         print(f"batch_total_new_edges: {total_new_edges}")
+        print(f"batch_total_canonical_reused_nodes: {total_canonical_reused_nodes}")
+        print(f"batch_total_canonical_new_nodes: {total_canonical_new_nodes}")
+        print(f"batch_total_canonical_new_edges: {total_canonical_new_edges}")
+        print(f"batch_total_new_provenance_records: {total_new_provenance_records}")
         if args.all_samples:
             print(f"repeat_command: {_repeat_command(backend_name, args.repeat)}")
     print(f"summary_json: {summary_path}")
@@ -147,6 +163,12 @@ def _print_result(result: dict[str, object]) -> None:
         print(f"new_edges_added: {result['global_new_edges_added']}")
         print(f"total_nodes: {result['global_total_nodes']}")
         print(f"total_edges: {result['global_total_edges']}")
+        print(f"new_canonical_nodes: {result['canonical_new_nodes_added']}")
+        print(f"reused_canonical_nodes: {result['canonical_reused_nodes']}")
+        print(f"new_canonical_edges: {result['canonical_new_edges_added']}")
+        print(f"new_provenance_records: {result['provenance_new_records']}")
+        print(f"canonical_total_nodes: {result['canonical_total_nodes']}")
+        print(f"canonical_total_edges: {result['canonical_total_edges']}")
     if result.get('error'):
         print(f"error: {result['error']}")
     print(f"output_dir: {result['output_dir']}")
@@ -178,6 +200,12 @@ def _result_to_dict(result: PipelineRunResult, repeat_index: int) -> dict[str, o
         "global_new_edges_added": result.global_new_edges_added,
         "global_total_nodes": result.global_total_nodes,
         "global_total_edges": result.global_total_edges,
+        "canonical_new_nodes_added": result.canonical_new_nodes_added,
+        "canonical_reused_nodes": result.canonical_reused_nodes,
+        "canonical_new_edges_added": result.canonical_new_edges_added,
+        "provenance_new_records": result.provenance_new_records,
+        "canonical_total_nodes": result.canonical_total_nodes,
+        "canonical_total_edges": result.canonical_total_edges,
         "error": None,
         "output_dir": str(result.output_dir),
     }
@@ -201,6 +229,12 @@ def _failure_result(input_path: Path, output_dir: Path, error: str, repeat_index
         "global_new_edges_added": None,
         "global_total_nodes": None,
         "global_total_edges": None,
+        "canonical_new_nodes_added": None,
+        "canonical_reused_nodes": None,
+        "canonical_new_edges_added": None,
+        "provenance_new_records": None,
+        "canonical_total_nodes": None,
+        "canonical_total_edges": None,
         "error": error,
         "output_dir": str(output_dir),
     }

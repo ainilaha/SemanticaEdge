@@ -3,26 +3,26 @@
     {
       "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept, an observation, a method, or a causal claim.",
       "relation_type": "describes",
-      "source_unit_id": "1",
-      "target_unit_id": "2"
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
     },
     {
-      "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
-      "relation_type": "enables",
-      "source_unit_id": "1",
-      "target_unit_id": "3"
-    },
-    {
-      "evidence": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction. Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.",
+      "evidence": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
       "relation_type": "supports",
-      "source_unit_id": "3",
-      "target_unit_id": "4"
+      "source_unit_id": "u3",
+      "target_unit_id": "u1"
     },
     {
-      "evidence": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction. Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.",
+      "evidence": "Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.",
       "relation_type": "supports",
-      "source_unit_id": "3",
-      "target_unit_id": "5"
+      "source_unit_id": "u4",
+      "target_unit_id": "u1"
+    },
+    {
+      "evidence": "Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.",
+      "relation_type": "supports",
+      "source_unit_id": "u5",
+      "target_unit_id": "u1"
     }
   ]
 }

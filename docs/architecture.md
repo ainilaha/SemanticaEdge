@@ -4,7 +4,7 @@ This repository is a modular monolith. The runtime stays in one Python process, 
 
 ## Data Flow
 
-`document -> extraction -> linking -> document graph -> global merge`
+`document -> extraction -> linking -> document graph -> canonical substrate update`
 
 ## Stages
 
@@ -25,14 +25,16 @@ This repository is a modular monolith. The runtime stays in one Python process, 
 - exports `units.json`, `links.json`, `document.json`, `graph.json`, and `config_snapshot.json`
 
 ### `src/global_merge/`
-- matches document nodes into the backend-specific global graph
-- creates new global nodes when no exact canonical match exists
-- appends edges
+- applies the update operator `U(G, D)` to the global substrate
+- maintains a legacy append-only global graph for compatibility
+- maintains a canonical global graph without duplicate semantic edges
+- appends provenance records separately from canonical semantic structure
 - writes global merge debug artifacts
 
 ### `src/provenance/`
 - centralizes edge evidence payload construction
-- keeps repeated-edge behavior explicit for later aggregation work
+- stores repeated-edge provenance separately from the canonical semantic graph
+- keeps aggregation hooks explicit for later evaluation work
 
 ## Compatibility
 

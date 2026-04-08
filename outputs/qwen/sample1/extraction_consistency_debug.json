@@ -1,19 +1,19 @@
 {
   "unit_id_mapping": {
-    "1": "1",
-    "2": "2",
-    "3": "3",
-    "4": "4",
-    "5": "5"
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3",
+    "u4": "u4",
+    "u5": "u5"
   },
   "units": [
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "semantic unit describes concept, observation, method, or causal claim",
-      "original_canonical_text": "semantic unit describes concept, observation, method, or causal claim",
+      "normalized_canonical_text": "semantic unit describes concept observation method causal claim",
+      "original_canonical_text": "semantic unit describes concept observation method causal claim",
       "reason": "unique_unit",
-      "unit_id": "2"
+      "unit_id": "u2"
     },
     {
       "action": "kept",
@@ -21,7 +21,7 @@
       "normalized_canonical_text": "low-temperature extraction improves determinism",
       "original_canonical_text": "low-temperature extraction improves determinism",
       "reason": "unique_unit",
-      "unit_id": "4"
+      "unit_id": "u4"
     },
     {
       "action": "kept",
@@ -29,7 +29,7 @@
       "normalized_canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
       "original_canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
       "reason": "unique_unit",
-      "unit_id": "1"
+      "unit_id": "u1"
     },
     {
       "action": "kept",
@@ -37,15 +37,15 @@
       "normalized_canonical_text": "strict JSON outputs reduce downstream parsing errors",
       "original_canonical_text": "strict JSON outputs reduce downstream parsing errors",
       "reason": "unique_unit",
-      "unit_id": "5"
+      "unit_id": "u5"
     },
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "link units with explicit relation types supports retrieval, auditing, and incremental wiki construction",
-      "original_canonical_text": "link units with explicit relation types supports retrieval, auditing, and incremental wiki construction",
+      "normalized_canonical_text": "link units with explicit relation types supports retrieval auditing incremental wiki construction",
+      "original_canonical_text": "link units with explicit relation types supports retrieval auditing incremental wiki construction",
       "reason": "unique_unit",
-      "unit_id": "3"
+      "unit_id": "u3"
     }
   ]
 }

@@ -6,34 +6,47 @@
   },
   "links": [
     {
+      "evidence": "A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations.",
+      "relation_type": "describes",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
       "evidence": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
       "relation_type": "enables",
-      "source": "u2",
-      "target": "u3"
+      "source": "u3",
+      "target": "u4"
     }
   ],
   "multigraph": false,
   "nodes": [
     {
-      "canonical_text": "typed edges distinguish causal relations from descriptive relations",
-      "description": "A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations.",
+      "canonical_text": "semantic graph benefits from typed edges",
+      "description": "A semantic graph gains advantages by using typed edges to differentiate between various types of relationships.",
       "id": "u1",
-      "label": "Typed Edges in Semantic Graphs",
-      "unit_type": "observation"
-    },
-    {
-      "canonical_text": "method enables observation",
-      "description": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
-      "id": "u2",
-      "label": "Method Enables Observation",
-      "unit_type": "method"
+      "label": "Semantic Graph with Typed Edges",
+      "unit_type": "concept"
     },
     {
       "canonical_text": "result graph supports better downstream interpretation",
-      "description": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
-      "id": "u3",
+      "description": "The resulting graph, when a method enables an observation, supports better downstream interpretation.",
+      "id": "u4",
       "label": "Graph Supports Interpretation",
-      "unit_type": "claim"
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "typed edges distinguish causal relations from descriptive relations",
+      "description": "Typed edges in a semantic graph help to differentiate between causal and descriptive relations.",
+      "id": "u2",
+      "label": "Typed Edges Distinguish Relations",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_text": "method enables observation",
+      "description": "A method can facilitate or enable an observation.",
+      "id": "u3",
+      "label": "Method Enables Observation",
+      "unit_type": "method"
     }
   ]
 }

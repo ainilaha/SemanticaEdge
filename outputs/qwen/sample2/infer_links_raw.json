@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-8d54560c-bf43-9906-a095-3869328e3796",
+  "id": "chatcmpl-11038a62-322b-9d8d-bfe0-9b9c752c1fec",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u2\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"When a method enables an observation, the resulting graph supports better downstream interpretation.\"\n    }\n  ]\n}",
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"describes\",\n      \"evidence\": \"A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations.\"\n    },\n    {\n      \"source_unit_id\": \"u3\",\n      \"target_unit_id\": \"u4\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"When a method enables an observation, the resulting graph supports better downstream interpretation.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,19 +16,19 @@
       }
     }
   ],
-  "created": 1775662003,
+  "created": 1775665306,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 63,
-    "prompt_tokens": 769,
-    "total_tokens": 832,
+    "completion_tokens": 117,
+    "prompt_tokens": 813,
+    "total_tokens": 930,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,
-      "cached_tokens": 256
+      "cached_tokens": 0
     }
   }
 }

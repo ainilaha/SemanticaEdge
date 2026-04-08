@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-e772b68a-fee7-9f5f-bd32-ab906a8c698c",
+  "id": "chatcmpl-8ce2f5a1-20eb-9d97-be84-6e60ae262e56",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"1\",\n      \"target_unit_id\": \"2\",\n      \"relation_type\": \"describes\",\n      \"evidence\": \"Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept, an observation, a method, or a causal claim.\"\n    },\n    {\n      \"source_unit_id\": \"1\",\n      \"target_unit_id\": \"3\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.\"\n    },\n    {\n      \"source_unit_id\": \"3\",\n      \"target_unit_id\": \"4\",\n      \"relation_type\": \"supports\",\n      \"evidence\": \"When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction. Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.\"\n    },\n    {\n      \"source_unit_id\": \"3\",\n      \"target_unit_id\": \"5\",\n      \"relation_type\": \"supports\",\n      \"evidence\": \"When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction. Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.\"\n    }\n  ]\n}",
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"describes\",\n      \"evidence\": \"Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept, an observation, a method, or a causal claim.\"\n    },\n    {\n      \"source_unit_id\": \"u3\",\n      \"target_unit_id\": \"u1\",\n      \"relation_type\": \"supports\",\n      \"evidence\": \"When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.\"\n    },\n    {\n      \"source_unit_id\": \"u4\",\n      \"target_unit_id\": \"u1\",\n      \"relation_type\": \"supports\",\n      \"evidence\": \"Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.\"\n    },\n    {\n      \"source_unit_id\": \"u5\",\n      \"target_unit_id\": \"u1\",\n      \"relation_type\": \"supports\",\n      \"evidence\": \"Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1775661987,
+  "created": 1775665275,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 306,
-    "prompt_tokens": 984,
-    "total_tokens": 1290,
+    "completion_tokens": 253,
+    "prompt_tokens": 981,
+    "total_tokens": 1234,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

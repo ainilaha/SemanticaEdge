@@ -1,0 +1,74 @@
+{
+  "records": [
+    {
+      "canonical_source_node_id": "g2",
+      "canonical_target_node_id": "g3",
+      "document_id": "sample1",
+      "document_source_unit_id": "u4",
+      "document_target_unit_id": "u1",
+      "evidence": "Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.",
+      "provenance_id": "p1",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g3",
+      "canonical_target_node_id": "g1",
+      "document_id": "sample1",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept, an observation, a method, or a causal claim.",
+      "provenance_id": "p2",
+      "relation_type": "describes"
+    },
+    {
+      "canonical_source_node_id": "g4",
+      "canonical_target_node_id": "g3",
+      "document_id": "sample1",
+      "document_source_unit_id": "u5",
+      "document_target_unit_id": "u1",
+      "evidence": "Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.",
+      "provenance_id": "p3",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g5",
+      "canonical_target_node_id": "g3",
+      "document_id": "sample1",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u1",
+      "evidence": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
+      "provenance_id": "p4",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g6",
+      "canonical_target_node_id": "g8",
+      "document_id": "sample2",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations.",
+      "provenance_id": "p5",
+      "relation_type": "describes"
+    },
+    {
+      "canonical_source_node_id": "g9",
+      "canonical_target_node_id": "g7",
+      "document_id": "sample2",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u4",
+      "evidence": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
+      "provenance_id": "p6",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g10",
+      "canonical_target_node_id": "g11",
+      "document_id": "sample3",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Controlled ontologies reduce ambiguity in relation assignment, which implies that contradictions should also be clear and explicit.",
+      "provenance_id": "p7",
+      "relation_type": "supports"
+    }
+  ]
+}

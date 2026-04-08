@@ -101,6 +101,13 @@
       "target": "g63"
     },
     {
+      "evidence": "Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.",
+      "key": 0,
+      "relation_type": "supports",
+      "source": "g5",
+      "target": "g42"
+    },
+    {
       "evidence": "Both u5 and u6 discuss methods that improve the process by reducing errors or improving determinism.",
       "key": 0,
       "relation_type": "related_to",
@@ -113,6 +120,13 @@
       "relation_type": "related_to",
       "source": "g6",
       "target": "g63"
+    },
+    {
+      "evidence": "Low-temperature extraction improves determinism, while strict JSON outputs reduce downstream parsing errors.",
+      "key": 0,
+      "relation_type": "supports",
+      "source": "g6",
+      "target": "g42"
     },
     {
       "evidence": "A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations. When a method enables an observation, the resulting graph supports better downstream interpretation.",
@@ -222,6 +236,13 @@
     {
       "evidence": "Controlled ontologies reduce ambiguity in relation assignment. If two extracted units contradict each other, the contradiction should be explicit rather than hidden in free text.",
       "key": 7,
+      "relation_type": "supports",
+      "source": "g10",
+      "target": "g38"
+    },
+    {
+      "evidence": "Controlled ontologies reduce ambiguity in relation assignment, which implies that contradictions should also be clear and explicit.",
+      "key": 8,
       "relation_type": "supports",
       "source": "g10",
       "target": "g38"
@@ -556,6 +577,13 @@
       "target": "g51"
     },
     {
+      "evidence": "A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations.",
+      "key": 3,
+      "relation_type": "describes",
+      "source": "g35",
+      "target": "g51"
+    },
+    {
       "evidence": "A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations. When a method enables an observation, the resulting graph supports better downstream interpretation.",
       "key": 0,
       "relation_type": "supports",
@@ -628,6 +656,13 @@
     {
       "evidence": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
       "key": 2,
+      "relation_type": "enables",
+      "source": "g36",
+      "target": "g59"
+    },
+    {
+      "evidence": "When a method enables an observation, the resulting graph supports better downstream interpretation.",
+      "key": 3,
       "relation_type": "enables",
       "source": "g36",
       "target": "g59"
@@ -850,6 +885,13 @@
       "target": "g64"
     },
     {
+      "evidence": "Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept, an observation, a method, or a causal claim.",
+      "key": 0,
+      "relation_type": "describes",
+      "source": "g42",
+      "target": "g65"
+    },
+    {
       "evidence": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction. Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units.",
       "key": 0,
       "relation_type": "supports",
@@ -960,6 +1002,13 @@
       "relation_type": "defines",
       "source": "g63",
       "target": "g33"
+    },
+    {
+      "evidence": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
+      "key": 0,
+      "relation_type": "supports",
+      "source": "g66",
+      "target": "g42"
     }
   ],
   "multigraph": true,
@@ -1410,6 +1459,20 @@
       "description": "When semantic units are connected with explicit relation types, they facilitate retrieval, auditing, and the incremental construction of a wiki.",
       "id": "g64",
       "label": "Linked Units Support Retrieval and Auditing",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "semantic unit describes concept observation method causal claim",
+      "description": "A semantic unit can describe a concept, an observation, a method, or a causal claim.",
+      "id": "g65",
+      "label": "Semantic Unit Types",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_text": "link units with explicit relation types supports retrieval auditing incremental wiki construction",
+      "description": "When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.",
+      "id": "g66",
+      "label": "Linking Units with Relations",
       "unit_type": "method"
     }
   ]
