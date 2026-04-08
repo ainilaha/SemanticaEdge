@@ -10,7 +10,12 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
-from src.schemas import ExtractionResultRecord, LinkInferenceResultRecord, SemanticUnitRecord
+from src.schemas import (
+    ExtractionResultRecord,
+    LinkInferenceResultRecord,
+    SemanticUnitRecord,
+    normalize_payload_for_schema,
+)
 from src.utils.files import ensure_directory, write_json
 
 from .base import BackendResult, LLMBackend
@@ -86,6 +91,7 @@ class QwenBackend(LLMBackend):
             content,
             ExtractionResultRecord,
             repair_output_path=output_dir / "units_repaired_raw.json",
+            normalized_output_path=output_dir / "units_normalized_debug.json",
         )
         write_json(output_dir / "units.json", result.model_dump())
         return result
@@ -115,6 +121,7 @@ class QwenBackend(LLMBackend):
             content,
             LinkInferenceResultRecord,
             repair_output_path=output_dir / "links_repaired_raw.json",
+            normalized_output_path=output_dir / "links_normalized_debug.json",
         )
         write_json(output_dir / "links.json", result.model_dump())
         return result
@@ -236,17 +243,37 @@ class QwenBackend(LLMBackend):
         content: str,
         schema_type: type[T],
         repair_output_path: Path | None,
+        normalized_output_path: Path | None,
     ) -> T:
-        """Validate a model JSON string with bounded repair retries."""
+        """Normalize near-schema outputs before validation, then repair only invalid fields if needed."""
         attempts = 0
         current_content = content
+
         while True:
             try:
-                return schema_type.model_validate_json(current_content)
-            except ValidationError:
+                payload = json.loads(current_content)
+            except json.JSONDecodeError:
                 if repair_output_path is None or attempts >= self.max_retries:
                     raise
                 current_content = self._repair_json_content(current_content, repair_output_path)
+                attempts += 1
+                continue
+
+            normalized_payload = normalize_payload_for_schema(payload, schema_type)
+            if normalized_output_path is not None:
+                write_json(normalized_output_path, normalized_payload if isinstance(normalized_payload, dict) else {"payload": normalized_payload})
+
+            try:
+                return schema_type.model_validate(normalized_payload)
+            except ValidationError as exc:
+                if repair_output_path is None or attempts >= self.max_retries:
+                    raise
+                current_content = self._repair_invalid_fields(
+                    payload=normalized_payload,
+                    schema_type=schema_type,
+                    validation_error=exc,
+                    output_path=repair_output_path,
+                )
                 attempts += 1
 
     def _repair_json_content(self, malformed_content: str, output_path: Path) -> str:
@@ -274,6 +301,49 @@ class QwenBackend(LLMBackend):
             output_path=output_path,
         )
         return self._extract_message_content(payload)
+
+    def _repair_invalid_fields(
+        self,
+        *,
+        payload: Any,
+        schema_type: type[T],
+        validation_error: ValidationError,
+        output_path: Path,
+    ) -> str:
+        """Request a targeted rewrite for fields that remain invalid after normalization."""
+        invalid_fields = [
+            {
+                "path": ".".join(str(part) for part in error["loc"]),
+                "message": error["msg"],
+            }
+            for error in validation_error.errors()
+        ]
+        schema_name = schema_type.__name__
+        repair_payload = self._post_chat_completion(
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "Rewrite only the invalid fields so the payload matches the allowed schema. "
+                        "Preserve all valid fields exactly. Return JSON only."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": json.dumps(
+                        {
+                            "instruction": "Rewrite only invalid fields into the allowed schema.",
+                            "schema_name": schema_name,
+                            "invalid_fields": invalid_fields,
+                            "current_payload": payload,
+                        },
+                        ensure_ascii=False,
+                    ),
+                },
+            ],
+            output_path=output_path,
+        )
+        return self._extract_message_content(repair_payload)
 
     @staticmethod
     def _safe_json_object(content: str) -> dict[str, Any]:
