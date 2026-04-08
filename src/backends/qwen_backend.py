@@ -34,7 +34,7 @@ class QwenBackend(LLMBackend):
         base_url: str = DEFAULT_BASE_URL,
         temperature: float = 0.0,
         max_retries: int = 2,
-        timeout_seconds: int = 60,
+        timeout_seconds: int = 180,
     ) -> None:
         super().__init__(model_name=model_name)
         self.api_key_env = api_key_env
@@ -198,9 +198,16 @@ class QwenBackend(LLMBackend):
     def _raise_api_error(self, exc: Exception) -> None:
         """Translate SDK errors into actionable runtime errors."""
         try:
-            from openai import APIStatusError
+            from openai import APIStatusError, APITimeoutError
         except ImportError:
             APIStatusError = None  # type: ignore[assignment]
+            APITimeoutError = None  # type: ignore[assignment]
+
+        if APITimeoutError is not None and isinstance(exc, APITimeoutError):
+            raise RuntimeError(
+                f"Qwen API request timed out after {self.timeout_seconds} seconds. "
+                "Increase DASHSCOPE_TIMEOUT_SECONDS or rerun the batch."
+            ) from exc
 
         if APIStatusError is not None and isinstance(exc, APIStatusError):
             detail = exc.response.text if exc.response is not None else str(exc)

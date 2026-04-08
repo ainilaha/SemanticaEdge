@@ -1,0 +1,1 @@
+A semantic graph benefits from typed edges that distinguish causal relations from descriptive relations. When a method enables an observation, the resulting graph supports better downstream interpretation.

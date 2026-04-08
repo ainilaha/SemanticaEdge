@@ -12,7 +12,13 @@ def build_semantic_graph(document: DocumentRecord) -> nx.DiGraph:
     graph = nx.DiGraph(document_id=document.document_id, title=document.title)
 
     for unit in document.units:
-        graph.add_node(unit.unit_id, label=unit.label, description=unit.description)
+        graph.add_node(
+            unit.unit_id,
+            unit_type=unit.unit_type,
+            canonical_text=unit.canonical_text,
+            label=unit.label,
+            description=unit.description,
+        )
 
     for link in document.links:
         graph.add_edge(

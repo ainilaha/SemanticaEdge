@@ -11,12 +11,16 @@ def test_build_semantic_graph_creates_nodes_and_edges() -> None:
         units=[
             SemanticUnitRecord(
                 unit_id="u1",
+                unit_type="claim",
+                canonical_text="Unit One canonical",
                 label="Unit One",
                 description="First unit",
                 source_span="span-1",
             ),
             SemanticUnitRecord(
                 unit_id="u2",
+                unit_type="concept",
+                canonical_text="Unit Two canonical",
                 label="Unit Two",
                 description="Second unit",
                 source_span="span-2",
@@ -35,4 +39,5 @@ def test_build_semantic_graph_creates_nodes_and_edges() -> None:
     graph = build_semantic_graph(document)
 
     assert graph.has_node("u1")
+    assert graph.nodes["u1"]["unit_type"] == "claim"
     assert graph.has_edge("u1", "u2")

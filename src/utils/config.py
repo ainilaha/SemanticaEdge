@@ -9,6 +9,7 @@ import os
 import yaml
 
 BEIJING_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+DEFAULT_TIMEOUT_SECONDS = 180
 
 
 @dataclass(slots=True)
@@ -21,6 +22,7 @@ class ProjectConfig:
     max_retries: int
     output_root: Path
     data_root: Path
+    timeout_seconds: int
     prompt_root: Path = Path("src/prompts")
     api_key_env: str = "DASHSCOPE_API_KEY"
     base_url: str = BEIJING_BASE_URL
@@ -36,5 +38,6 @@ def load_project_config(path: Path) -> ProjectConfig:
         max_retries=int(payload.get("max_retries", 2)),
         output_root=Path(str(payload.get("output_root", "outputs"))),
         data_root=Path(str(payload.get("data_root", "data/raw/samples"))),
+        timeout_seconds=int(os.getenv("DASHSCOPE_TIMEOUT_SECONDS", payload.get("timeout_seconds", DEFAULT_TIMEOUT_SECONDS))),
         base_url=str(os.getenv("DASHSCOPE_BASE_URL", payload.get("base_url", BEIJING_BASE_URL))),
     )

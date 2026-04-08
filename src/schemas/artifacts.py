@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from .ontology import ALLOWED_RELATION_TYPES, ALLOWED_UNIT_TYPES
 
 
 class SemanticUnitRecord(BaseModel):
@@ -11,9 +13,19 @@ class SemanticUnitRecord(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     unit_id: str = Field(min_length=1)
+    unit_type: str = Field(min_length=1)
+    canonical_text: str = Field(min_length=1)
     label: str = Field(min_length=1)
     description: str = Field(min_length=1)
     source_span: str = Field(min_length=1)
+
+    @field_validator("unit_type")
+    @classmethod
+    def validate_unit_type(cls, value: str) -> str:
+        """Ensure unit types stay within the allowed ontology."""
+        if value not in ALLOWED_UNIT_TYPES:
+            raise ValueError(f"unit_type must be one of: {', '.join(ALLOWED_UNIT_TYPES)}")
+        return value
 
 
 class LinkRecord(BaseModel):
@@ -25,6 +37,14 @@ class LinkRecord(BaseModel):
     target_unit_id: str = Field(min_length=1)
     relation_type: str = Field(min_length=1)
     evidence: str = Field(min_length=1)
+
+    @field_validator("relation_type")
+    @classmethod
+    def validate_relation_type(cls, value: str) -> str:
+        """Ensure relation types stay within the controlled ontology."""
+        if value not in ALLOWED_RELATION_TYPES:
+            raise ValueError(f"relation_type must be one of: {', '.join(ALLOWED_RELATION_TYPES)}")
+        return value
 
 
 class ExtractionResultRecord(BaseModel):

@@ -19,9 +19,14 @@ from src.utils.prompts import load_prompt
 class PipelineRunResult:
     """Summary of one completed pipeline run."""
 
+    document_id: str
     output_dir: Path
     unit_count: int
     link_count: int
+    node_count: int
+    edge_count: int
+    relation_distribution: dict[str, int]
+    unit_type_distribution: dict[str, int]
     graph_validation_passed: bool
 
 
@@ -65,7 +70,7 @@ class PipelineRunner:
             units=units_result.units,
             links=links_result.links,
         )
-        validate_document_graph(document)
+        validation_report = validate_document_graph(document)
         graph = build_semantic_graph(document)
 
         write_json(backend_dir / "units.json", units_result.model_dump())
@@ -75,8 +80,13 @@ class PipelineRunner:
         if config_snapshot is not None:
             write_json(backend_dir / "config_snapshot.json", config_snapshot)
         return PipelineRunResult(
+            document_id=document_id,
             output_dir=backend_dir,
-            unit_count=len(document.units),
-            link_count=len(document.links),
-            graph_validation_passed=True,
+            unit_count=validation_report.unit_count,
+            link_count=validation_report.link_count,
+            node_count=validation_report.node_count,
+            edge_count=validation_report.edge_count,
+            relation_distribution=validation_report.relation_distribution,
+            unit_type_distribution=validation_report.unit_type_distribution,
+            graph_validation_passed=validation_report.graph_validation_passed,
         )
