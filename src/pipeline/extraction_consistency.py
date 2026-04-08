@@ -146,6 +146,7 @@ def stabilize_extraction_units(extraction: ExtractionResultRecord) -> Extraction
             variant_index[variant_key] = len(kept_entries)
         kept_entries.append(entry)
 
+    kept_entries = _merge_truncation_variants(kept_entries, unit_id_mapping, debug_records)
     kept_entries = _merge_enumeration_variants(kept_entries, unit_id_mapping, debug_records)
     stabilized_units = [entry.unit for entry in sorted(kept_entries, key=_entry_sort_key)]
     return ExtractionConsistencyResult(
@@ -270,6 +271,74 @@ def _merge_enumeration_variants(
     return merged_entries
 
 
+def _merge_truncation_variants(
+    kept_entries: list[_UnitEntry],
+    unit_id_mapping: dict[str, str],
+    debug_records: list[dict[str, Any]],
+) -> list[_UnitEntry]:
+    """Prefer the fuller proposition when one unit is a truncated prefix of another."""
+    grouped: dict[tuple[str, str], list[_UnitEntry]] = {}
+    for entry in kept_entries:
+        group_key = (entry.unit.unit_type, entry.unit.source_span.strip().lower())
+        grouped.setdefault(group_key, []).append(entry)
+
+    merged_entries: list[_UnitEntry] = []
+    for group in grouped.values():
+        group = sorted(group, key=_entry_sort_key)
+        dropped_unit_ids: set[str] = set()
+        for candidate in group:
+            if candidate.unit.unit_id in dropped_unit_ids:
+                continue
+
+            representative = candidate
+            for other in group:
+                if other.unit.unit_id == candidate.unit.unit_id or other.unit.unit_id in dropped_unit_ids:
+                    continue
+                if _is_truncation_variant(candidate.normalized_canonical_text, other.normalized_canonical_text):
+                    representative = _prefer_fuller_entry(representative, other)
+
+            merged_entries.append(representative)
+            for other in group:
+                if other.unit.unit_id == representative.unit.unit_id or other.unit.unit_id in dropped_unit_ids:
+                    continue
+                if _is_truncation_variant(other.normalized_canonical_text, representative.normalized_canonical_text):
+                    dropped_unit_ids.add(other.unit.unit_id)
+                    unit_id_mapping[other.unit.unit_id] = representative.unit.unit_id
+                    _update_debug_record(
+                        debug_records,
+                        representative.unit.unit_id,
+                        action="kept",
+                        reason="truncation_variant_group",
+                        merged_into_unit_id=None,
+                        merged_unit_ids=_append_unique_merged_unit_id(
+                            debug_records,
+                            representative.unit.unit_id,
+                            other.unit.unit_id,
+                        ),
+                        merged_canonical_text=representative.unit.canonical_text,
+                    )
+                    _update_debug_record(
+                        debug_records,
+                        other.unit.unit_id,
+                        action="merged",
+                        reason="truncation_variant_merge",
+                        merged_into_unit_id=representative.unit.unit_id,
+                        merged_unit_ids=None,
+                        merged_canonical_text=representative.unit.canonical_text,
+                    )
+        merged_entries.extend(
+            entry
+            for entry in group
+            if entry.unit.unit_id not in dropped_unit_ids
+            and entry.unit.unit_id not in {item.unit.unit_id for item in merged_entries}
+        )
+
+    return sorted(
+        {entry.unit.unit_id: entry for entry in merged_entries}.values(),
+        key=_entry_sort_key,
+    )
+
+
 def _frame_parts(normalized_canonical_text: str) -> tuple[str, str] | None:
     """Split canonical text into a subject-predicate frame and an object phrase."""
     tokens = normalized_canonical_text.split()
@@ -293,6 +362,42 @@ def _format_enumeration(items: list[str]) -> str:
     if len(items) == 2:
         return f"{items[0]} and {items[1]}"
     return f"{', '.join(items[:-1])}, and {items[-1]}"
+
+
+def _is_truncation_variant(shorter_text: str, longer_text: str) -> bool:
+    """Detect low-risk prefix truncations where the longer text preserves essential meaning."""
+    if shorter_text == longer_text:
+        return False
+    if not longer_text.startswith(f"{shorter_text} "):
+        return False
+
+    suffix = longer_text[len(shorter_text) :].strip()
+    if not suffix:
+        return False
+
+    essential_tail_markers = (
+        "into ",
+        "with ",
+        "through ",
+        "by ",
+        "for ",
+        "from ",
+        "via ",
+        "using ",
+        "as ",
+        "under ",
+        "to ",
+    )
+    return any(suffix.startswith(marker) for marker in essential_tail_markers)
+
+
+def _prefer_fuller_entry(first: _UnitEntry, second: _UnitEntry) -> _UnitEntry:
+    """Choose the fuller proposition deterministically."""
+    if len(second.normalized_canonical_text) > len(first.normalized_canonical_text):
+        return second
+    if len(second.normalized_canonical_text) < len(first.normalized_canonical_text):
+        return first
+    return min(first, second, key=_entry_sort_key)
 
 
 def _debug_record(
@@ -335,3 +440,19 @@ def _update_debug_record(
         if merged_canonical_text is not None:
             record["merged_canonical_text"] = merged_canonical_text
         return
+
+
+def _append_unique_merged_unit_id(
+    debug_records: list[dict[str, Any]],
+    unit_id: str,
+    merged_unit_id: str,
+) -> list[str]:
+    """Append one merged unit ID to the kept-unit debug record without duplication."""
+    for record in debug_records:
+        if record.get("unit_id") != unit_id:
+            continue
+        existing = list(record.get("merged_unit_ids", []))
+        if merged_unit_id not in existing:
+            existing.append(merged_unit_id)
+        return existing
+    return [merged_unit_id]

@@ -107,3 +107,25 @@ def test_stabilize_extraction_units_merges_enumeration_variants() -> None:
     assert result.unit_id_mapping == {"u1": "u1", "u2": "u1", "u3": "u1", "u4": "u1"}
     merged_records = [record for record in result.debug_records if record["reason"] == "enumeration_variant_merge"]
     assert len(merged_records) == 3
+
+
+def test_stabilize_extraction_units_prefers_fuller_truncation_variant() -> None:
+    extraction = ExtractionResultRecord(
+        units=[
+            make_unit("u1", "semantic knowledge systems benefit from decomposing scientific claims"),
+            make_unit(
+                "u2",
+                "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
+            ),
+        ]
+    )
+
+    result = stabilize_extraction_units(extraction)
+
+    assert len(result.extraction.units) == 1
+    assert result.extraction.units[0].unit_id == "u2"
+    assert (
+        result.extraction.units[0].canonical_text
+        == "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units"
+    )
+    assert result.unit_id_mapping == {"u1": "u2", "u2": "u2"}

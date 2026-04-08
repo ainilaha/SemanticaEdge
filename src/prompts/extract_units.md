@@ -18,6 +18,11 @@ Extract semantic units from the provided document with an emphasis on propositio
 - do not output both a full proposition and its slightly shorter restatement
 - do not decompose a proposition into smaller fragments unless those fragments support distinct meaningful links
 - if one clause states a condition, dependency, requirement, effect, or consequence of another clause, extract them as separate units when they can support a meaningful link
+- if one proposition states a mechanism and another states its effect, consequence, or outcome, extract them as separate units
+- prefer 2 linked proposition-level units over 1 abstract concept when the text contains an explicit causal or functional dependency
+- do not compress mechanism and outcome into a single concept node
+- preserve compactness: do not over-split beyond the mechanism and its outcome
+- for statements like `a canonical text field helps normalize semantically equivalent mentions. this improves stable graph nodes`, prefer units such as `canonical text field normalizes semantically equivalent mentions` and `normalization improves stable graph nodes`
 - do not collapse two linked propositions into one concept node when their relationship is important to the source meaning
 - keep units grounded in the source text rather than general definitions or outside knowledge
 - do not create a separate unit for every member of a list unless each item is independently elaborated in the source text
@@ -37,6 +42,8 @@ Extract semantic units from the provided document with an emphasis on propositio
 - `unit_type` must be one of: `concept`, `entity`, `observation`, `method`, `claim`
 - `canonical_text` should be the normalized text form of the unit
 - keep `canonical_text` short, normalized, and declarative
+- preserve the full core proposition in `canonical_text` when a trailing phrase is semantically essential
+- do not truncate proposition tails such as `into small typed semantic units` when they determine the meaning of the claim
 - prefer base verb form in `canonical_text`, for example `method enables observation` rather than `when a method enables an observation`
 - prefer `graph supports interpretation` over `the resulting graph supports better downstream interpretation` when meaning is preserved
 - remove auxiliary lead-in clauses such as `when`, `if`, and `the fact that` from `canonical_text`
