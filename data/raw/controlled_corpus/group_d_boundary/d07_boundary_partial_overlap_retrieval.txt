@@ -1,0 +1,1 @@
+Typed relations improve retrieval from a substrate. Better ranking may also improve retrieval outcomes. These statements overlap, yet they are not strictly equivalent.

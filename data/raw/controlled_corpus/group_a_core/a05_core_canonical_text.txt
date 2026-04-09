@@ -1,0 +1,1 @@
+A canonical text field normalizes semantically equivalent mentions. Stable canonical text makes node reuse deterministic across repeated runs. It also reduces accidental node fragmentation.

@@ -1,0 +1,1 @@
+Evidence should remain attached to provenance records rather than canonical edges. A canonical relation may accumulate support from multiple sources over time. Multi-source support strengthens confidence without adding duplicate edges.

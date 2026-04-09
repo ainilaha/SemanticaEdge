@@ -1,0 +1,1 @@
+A semantic substrate should keep normalized claims as reusable graph nodes. Evidence from individual documents belongs in a separate provenance layer. This design makes reuse easier to inspect.

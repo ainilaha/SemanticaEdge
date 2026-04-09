@@ -1,0 +1,1 @@
+A graph update operator U(G, D) applies one document to an existing substrate. Batch experiments also need timeout control for long-running backend calls. Stable timeout settings make repeated evaluation more reliable.

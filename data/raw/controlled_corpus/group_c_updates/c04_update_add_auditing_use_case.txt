@@ -1,0 +1,1 @@
+Explicit relation types improve retrieval from a semantic graph. The same typed edges also support auditing because the reason for traversal is explicit. Auditing and retrieval can reuse the same graph structure.

@@ -1,0 +1,1 @@
+Validation checks whether graph artifacts satisfy structural rules. Verification checks whether the graph matches intended semantics. These tasks are related, but they should not always merge.

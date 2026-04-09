@@ -1,0 +1,1 @@
+A canonical semantic substrate stores normalized propositions as stable graph nodes. Separate provenance records keep document-level evidence outside the canonical node layer. This separation makes graph reuse easier to evaluate.

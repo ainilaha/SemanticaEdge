@@ -1,0 +1,1 @@
+An observation records what was seen in a source. A claim may interpret that observation. These units often connect, but they should not always merge.

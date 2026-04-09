@@ -1,0 +1,1 @@
+Evidence should remain attached to provenance records rather than canonical edges. The same canonical relation may be supported by multiple documents. Provenance preserves that trace without duplicating semantic structure.

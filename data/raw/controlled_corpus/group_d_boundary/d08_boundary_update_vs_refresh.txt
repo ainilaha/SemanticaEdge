@@ -1,0 +1,1 @@
+A graph update adds new information to the substrate. A graph refresh may recompute artifacts without adding new information. The actions are related but not interchangeable.

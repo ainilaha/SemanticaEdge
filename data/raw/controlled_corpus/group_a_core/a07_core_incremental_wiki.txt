@@ -1,0 +1,1 @@
+Linked semantic units support incremental wiki construction. A wiki page can summarize a cluster of validated propositions instead of copying raw source text. This keeps the wiki grounded in the substrate.

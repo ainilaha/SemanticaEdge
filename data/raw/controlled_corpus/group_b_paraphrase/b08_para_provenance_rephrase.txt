@@ -1,0 +1,1 @@
+Document evidence should be stored as provenance rather than inside the canonical semantic edge. One relation may be justified by several documents over time. Separate provenance preserves that history cleanly.

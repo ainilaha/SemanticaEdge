@@ -1,0 +1,1 @@
+A canonical semantic substrate stores normalized propositions as stable graph nodes. Graph metrics can summarize how reuse changes over time. Node reuse rate is one useful metric for incremental evaluation.

@@ -1,0 +1,1 @@
+Canonical text helps normalize equivalent mentions into the same node. Repeated runs become more deterministic when the text form is stable. Node duplication drops as a result.

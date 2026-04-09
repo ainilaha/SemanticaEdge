@@ -1,0 +1,1 @@
+Explicit relation types improve retrieval from a semantic graph. A query can follow typed edges instead of relying on raw paragraph co-occurrence. This makes retrieval more interpretable.

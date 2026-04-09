@@ -1,0 +1,1 @@
+Typed relations make graph retrieval more reliable. Queries can traverse supported semantic links instead of using loose paragraph overlap. This improves interpretability.

@@ -1,0 +1,1 @@
+Contradictions between units should be represented explicitly. An explicit contradiction edge is easier to audit than a vague association. This helps validation and review.

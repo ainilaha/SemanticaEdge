@@ -1,0 +1,1 @@
+Contradictions between units should be represented explicitly. Review tools can prioritize explicit contradiction edges for human inspection. This adds a new workflow on top of the same canonical relation.

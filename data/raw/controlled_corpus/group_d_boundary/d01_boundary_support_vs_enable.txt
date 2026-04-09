@@ -1,0 +1,1 @@
+Typed edges can support retrieval in a semantic graph. In some systems, typed edges also enable retrieval workflows. The two statements are close, but they are not always identical.

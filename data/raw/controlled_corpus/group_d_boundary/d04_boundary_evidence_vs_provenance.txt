@@ -1,0 +1,1 @@
+Evidence is a textual justification for a relation or unit. Provenance is the record that stores where that evidence came from. The terms are close, but they should remain distinct.

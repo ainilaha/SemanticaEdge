@@ -1,0 +1,1 @@
+Linked semantic units support incremental wiki construction. When a reused node gains new provenance, the corresponding wiki page may need a refresh. Provenance updates therefore matter even when canonical structure stays unchanged.

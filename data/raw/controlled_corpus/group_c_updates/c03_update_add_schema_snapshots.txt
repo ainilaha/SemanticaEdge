@@ -1,0 +1,1 @@
+Validation should check unit identifiers, link endpoints, and allowed relation types before graph export. Saving configuration snapshots with outputs supports reproducibility. This adds audit value without changing graph semantics.

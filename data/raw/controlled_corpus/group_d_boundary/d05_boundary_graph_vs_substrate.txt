@@ -1,0 +1,1 @@
+A graph can be used as a semantic substrate. However, not every graph is a canonical substrate for knowledge reuse. The broader term should not always collapse into the narrower one.

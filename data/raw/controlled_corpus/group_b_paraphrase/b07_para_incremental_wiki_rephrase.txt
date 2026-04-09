@@ -1,0 +1,1 @@
+A validated graph of linked units can support incremental wiki building. Pages can be composed from connected propositions instead of raw passages alone. That keeps the wiki tied to evidence.
