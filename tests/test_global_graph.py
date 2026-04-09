@@ -112,6 +112,31 @@ def test_canonical_substrate_reuses_safe_semantic_variants() -> None:
         assert second_result.canonical_total_nodes == 2
 
 
+def test_weak_canonicalization_reuses_less_than_full_mode() -> None:
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        doc1 = make_document("d1", "graph supports better downstream interpretation", "Beta")
+        doc2 = make_document("d2", "graph supports interpretation", "Beta")
+
+        first_result = merge_into_global_graph(
+            root,
+            "qwen_weak_canonical",
+            build_semantic_graph(doc1),
+            canonicalization_mode="weak",
+        )
+        second_result = merge_into_global_graph(
+            root,
+            "qwen_weak_canonical",
+            build_semantic_graph(doc2),
+            canonicalization_mode="weak",
+        )
+
+        assert first_result.new_canonical_nodes == 2
+        assert second_result.new_canonical_nodes == 1
+        assert second_result.reused_canonical_nodes == 1
+        assert second_result.canonical_total_nodes == 3
+
+
 def test_canonical_consolidation_remaps_existing_duplicates_and_provenance() -> None:
     with TemporaryDirectory() as tmp:
         root = Path(tmp)

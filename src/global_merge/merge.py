@@ -31,6 +31,7 @@ def merge_into_global_graph(
     document_graph: nx.DiGraph,
     *,
     merge_mode: str = "canonical",
+    canonicalization_mode: str = "full",
 ) -> GlobalGraphMergeResult:
     """Apply the update operator U(G, D) in canonical or append-only mode."""
     if merge_mode == "append_only":
@@ -47,8 +48,11 @@ def merge_into_global_graph(
     provenance_records = load_provenance_records(provenance_path)
     consolidation_debug_path = output_root / storage_name / GLOBAL_CANONICAL_CONSOLIDATION_DEBUG_FILENAME
 
-    canonical_index = _build_canonical_index(global_graph)
-    canonical_substrate_index = _build_canonical_substrate_index(canonical_graph)
+    canonical_index = _build_canonical_index(global_graph, canonicalization_mode=canonicalization_mode)
+    canonical_substrate_index = _build_canonical_substrate_index(
+        canonical_graph,
+        canonicalization_mode=canonicalization_mode,
+    )
     preexisting_canonical_node_ids = {str(node_id) for node_id in canonical_graph.nodes}
     preexisting_canonical_edge_keys = _canonical_edge_keys(canonical_graph)
     node_mapping: dict[str, str] = {}
@@ -61,9 +65,10 @@ def merge_into_global_graph(
 
     for document_node_id, attributes in document_graph.nodes(data=True):
         canonical_text = str(attributes.get("canonical_text", ""))
-        normalized_canonical_text = normalize_canonical_text(canonical_text)
+        normalized_canonical_text = normalize_canonical_text(canonical_text, mode=canonicalization_mode)
         existing_node_id = canonical_index.get(normalized_canonical_text)
-        canonical_node_id = canonical_substrate_index.get(canonical_substrate_key(canonical_text))
+        canonical_key = canonical_substrate_key(canonical_text, mode=canonicalization_mode)
+        canonical_node_id = canonical_substrate_index.get(canonical_key)
         if existing_node_id is not None:
             node_mapping[document_node_id] = existing_node_id
             reused_nodes += 1
@@ -72,10 +77,10 @@ def merge_into_global_graph(
                 canonical_graph.add_node(
                     canonical_node_id,
                     **attributes,
-                    canonical_key=canonical_node_key(canonical_text),
-                    canonical_substrate_key=canonical_substrate_key(canonical_text),
+                    canonical_key=canonical_node_key(canonical_text, mode=canonicalization_mode),
+                    canonical_substrate_key=canonical_key,
                 )
-                canonical_substrate_index[canonical_substrate_key(canonical_text)] = canonical_node_id
+                canonical_substrate_index[canonical_key] = canonical_node_id
                 new_canonical_nodes += 1
             else:
                 reused_canonical_nodes += 1
@@ -102,10 +107,10 @@ def merge_into_global_graph(
             canonical_graph.add_node(
                 canonical_node_id,
                 **attributes,
-                canonical_key=canonical_node_key(canonical_text),
-                canonical_substrate_key=canonical_substrate_key(canonical_text),
+                canonical_key=canonical_node_key(canonical_text, mode=canonicalization_mode),
+                canonical_substrate_key=canonical_key,
             )
-            canonical_substrate_index[canonical_substrate_key(canonical_text)] = canonical_node_id
+            canonical_substrate_index[canonical_key] = canonical_node_id
             new_canonical_nodes += 1
         else:
             reused_canonical_nodes += 1
@@ -162,6 +167,7 @@ def merge_into_global_graph(
         canonical_graph,
         provenance_records,
         preexisting_canonical_node_ids,
+        canonicalization_mode=canonicalization_mode,
     )
     final_canonical_mapping = {
         document_node_id: _resolve_surviving_node_id(canonical_node_mapping[document_node_id], consolidation_debug_records)
@@ -193,25 +199,25 @@ def merge_into_global_graph(
     )
 
 
-def _build_canonical_index(graph: nx.Graph) -> dict[str, str]:
+def _build_canonical_index(graph: nx.Graph, canonicalization_mode: str = "full") -> dict[str, str]:
     """Index existing global nodes by normalized canonical text."""
     index: dict[str, str] = {}
     for node_id, attributes in graph.nodes(data=True):
         canonical_text = attributes.get("canonical_text")
         if not isinstance(canonical_text, str):
             continue
-        index.setdefault(normalize_canonical_text(canonical_text), str(node_id))
+        index.setdefault(normalize_canonical_text(canonical_text, mode=canonicalization_mode), str(node_id))
     return index
 
 
-def _build_canonical_substrate_index(graph: nx.Graph) -> dict[str, str]:
+def _build_canonical_substrate_index(graph: nx.Graph, canonicalization_mode: str = "full") -> dict[str, str]:
     """Index canonical substrate nodes by stronger deterministic equivalence keys."""
     index: dict[str, str] = {}
     for node_id, attributes in graph.nodes(data=True):
         canonical_text = attributes.get("canonical_text")
         if not isinstance(canonical_text, str):
             continue
-        index.setdefault(canonical_substrate_key(canonical_text), str(node_id))
+        index.setdefault(canonical_substrate_key(canonical_text, mode=canonicalization_mode), str(node_id))
     return index
 
 
@@ -219,6 +225,8 @@ def _consolidate_canonical_substrate(
     canonical_graph: nx.MultiDiGraph,
     provenance_records: list[dict[str, Any]],
     preexisting_canonical_node_ids: set[str],
+    *,
+    canonicalization_mode: str = "full",
 ) -> tuple[nx.MultiDiGraph, list[dict[str, Any]], list[dict[str, Any]]]:
     """Merge semantically trivial canonical-node duplicates under the stronger key."""
     grouped_node_ids: dict[str, list[str]] = {}
@@ -226,7 +234,10 @@ def _consolidate_canonical_substrate(
         canonical_text = attributes.get("canonical_text")
         if not isinstance(canonical_text, str):
             continue
-        grouped_node_ids.setdefault(canonical_substrate_key(canonical_text), []).append(str(node_id))
+        grouped_node_ids.setdefault(
+            canonical_substrate_key(canonical_text, mode=canonicalization_mode),
+            [],
+        ).append(str(node_id))
 
     merge_map: dict[str, str] = {}
     debug_records: list[dict[str, Any]] = []

@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -12,9 +14,20 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.backends import GPTBackend, QwenBackend
+from src.canonicalization import CANONICALIZATION_MODES
 from src.pipeline import PipelineRunResult, PipelineRunner
 from src.utils import load_project_config
 from src.utils.files import ensure_directory, write_json
+
+
+@dataclass(slots=True)
+class ResolvedDataset:
+    """Resolved input selection with reproducibility metadata."""
+
+    name: str
+    input_paths: list[Path]
+    dataset_root: Path | None
+    manifest_path: Path | None
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -31,6 +44,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--repeat", type=int, default=1, help="Repeat the same input set multiple times.")
     parser.add_argument("--merge-mode", choices=["canonical", "append_only"], default="canonical")
+    parser.add_argument("--canonicalization-mode", choices=sorted(CANONICALIZATION_MODES), default="full")
     parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     parser.add_argument("--output-root", type=Path, default=None)
     return parser
@@ -42,14 +56,17 @@ def main() -> int:
     config = load_project_config(args.config)
     backend_name = args.backend or config.backend
     output_root = args.output_root or config.output_root
-    output_namespace = _output_namespace(backend_name, args.merge_mode)
-    dataset_name = args.dataset or ("samples" if args.all_samples else "single_input")
+    output_namespace = _output_namespace(backend_name, args.merge_mode, args.canonicalization_mode)
+    resolved_dataset = _resolve_dataset(args.input, config.data_root, args.all_samples, args.dataset)
+    dataset_name = resolved_dataset.name
+
+    if resolved_dataset.dataset_root is not None:
+        print(f"dataset_root: {resolved_dataset.dataset_root}")
+    if resolved_dataset.manifest_path is not None:
+        print(f"manifest_path: {resolved_dataset.manifest_path}")
 
     if args.repeat < 1:
         raise SystemExit("--repeat must be at least 1.")
-    if args.dataset is None and not args.all_samples and args.input is None:
-        raise SystemExit("Provide --input, use --all-samples, or set --dataset controlled.")
-
     if backend_name == "qwen":
         backend = QwenBackend(
             model_name=config.model_name,
@@ -63,7 +80,7 @@ def main() -> int:
         backend = GPTBackend(model_name=config.model_name)
 
     runner = PipelineRunner(backend=backend, prompt_root=config.prompt_root)
-    base_input_paths = _resolve_input_paths(args.input, config.data_root, args.all_samples, args.dataset)
+    base_input_paths = resolved_dataset.input_paths
 
     results: list[dict[str, object]] = []
     had_failures = False
@@ -74,6 +91,14 @@ def main() -> int:
     total_canonical_new_nodes = 0
     total_canonical_new_edges = 0
     total_new_provenance_records = 0
+    total_api_calls = 0
+    total_prompt_chars = 0
+    total_prompt_tokens_est = 0
+    total_response_chars = 0
+    total_response_tokens_est = 0
+    total_latency_sec = 0.0
+    total_repair_calls = 0
+    all_profile_records: list[dict[str, object]] = []
 
     for repeat_index in range(1, args.repeat + 1):
         for input_path in base_input_paths:
@@ -83,14 +108,22 @@ def main() -> int:
                     output_root=output_root,
                     output_namespace=output_namespace,
                     merge_mode=args.merge_mode,
+                    canonicalization_mode=args.canonicalization_mode,
                     config_snapshot={
                         "backend": backend_name,
                         "merge_mode": args.merge_mode,
+                        "canonicalization_mode": args.canonicalization_mode,
                         "model_name": config.model_name,
                         "temperature": config.temperature,
                         "max_retries": config.max_retries,
                         "timeout_seconds": config.timeout_seconds,
                         "dataset": dataset_name,
+                        "dataset_root": (
+                            None if resolved_dataset.dataset_root is None else str(resolved_dataset.dataset_root)
+                        ),
+                        "manifest_path": (
+                            None if resolved_dataset.manifest_path is None else str(resolved_dataset.manifest_path)
+                        ),
                         "repeat": args.repeat,
                         "repeat_index": repeat_index,
                         "output_root": str(output_root),
@@ -109,26 +142,55 @@ def main() -> int:
                 total_canonical_new_nodes += result.canonical_new_nodes_added or 0
                 total_canonical_new_edges += result.canonical_new_edges_added or 0
                 total_new_provenance_records += result.provenance_new_records or 0
+                total_api_calls += result.prompt_profile_summary.total_api_calls
+                total_prompt_chars += result.prompt_profile_summary.total_prompt_chars
+                total_prompt_tokens_est += result.prompt_profile_summary.total_prompt_tokens_est
+                total_response_chars += result.prompt_profile_summary.total_response_chars
+                total_response_tokens_est += result.prompt_profile_summary.total_response_tokens_est
+                total_latency_sec += result.prompt_profile_summary.total_latency_sec
+                total_repair_calls += result.prompt_profile_summary.total_repair_calls
+                all_profile_records.extend(result.prompt_profile_records)
             except Exception as exc:
                 had_failures = True
+                failed_output_dir = output_root / output_namespace / input_path.stem
+                profile_summary, profile_records = _load_profile_artifacts(failed_output_dir)
                 result_dict = _failure_result(
                     input_path,
-                    output_root / output_namespace / input_path.stem,
+                    failed_output_dir,
                     str(exc),
                     repeat_index,
                     args.merge_mode,
+                    args.canonicalization_mode,
+                    prompt_profile_summary=profile_summary,
                 )
+                total_api_calls += int(profile_summary["total_api_calls"])
+                total_prompt_chars += int(profile_summary["total_prompt_chars"])
+                total_prompt_tokens_est += int(profile_summary["total_prompt_tokens_est"])
+                total_response_chars += int(profile_summary["total_response_chars"])
+                total_response_tokens_est += int(profile_summary["total_response_tokens_est"])
+                total_latency_sec += float(profile_summary["total_latency_sec"])
+                total_repair_calls += int(profile_summary["total_repair_calls"])
+                all_profile_records.extend(profile_records)
                 _print_result(result_dict)
             results.append(result_dict)
 
     summary = {
         "backend": backend_name,
         "merge_mode": args.merge_mode,
+        "canonicalization_mode": args.canonicalization_mode,
         "dataset": dataset_name,
+        "dataset_root": None if resolved_dataset.dataset_root is None else str(resolved_dataset.dataset_root),
+        "manifest_path": None if resolved_dataset.manifest_path is None else str(resolved_dataset.manifest_path),
         "model_name": config.model_name,
         "document_count": len(results),
         "repeat": args.repeat,
-        "repeat_command": _repeat_command(backend_name, args.repeat, args.merge_mode, args.dataset),
+        "repeat_command": _repeat_command(
+            backend_name,
+            args.repeat,
+            args.merge_mode,
+            args.canonicalization_mode,
+            args.dataset,
+        ),
         "timeout_seconds": config.timeout_seconds,
         "batch_totals": {
             "total_reused_nodes": total_reused_nodes,
@@ -138,6 +200,23 @@ def main() -> int:
             "total_canonical_new_nodes": total_canonical_new_nodes,
             "total_canonical_new_edges": total_canonical_new_edges,
             "total_new_provenance_records": total_new_provenance_records,
+        },
+        "prompt_profile_summary": {
+            "token_estimation_method": "approx_chars_div_4",
+            "total_api_calls": total_api_calls,
+            "total_prompt_chars": total_prompt_chars,
+            "total_prompt_tokens_est": total_prompt_tokens_est,
+            "total_response_chars": total_response_chars,
+            "total_response_tokens_est": total_response_tokens_est,
+            "total_latency_sec": round(total_latency_sec, 6),
+            "mean_latency_sec_per_call": round(total_latency_sec / total_api_calls, 6) if total_api_calls else 0.0,
+            "mean_prompt_tokens_est_per_call": (
+                round(total_prompt_tokens_est / total_api_calls, 6) if total_api_calls else 0.0
+            ),
+            "mean_response_tokens_est_per_call": (
+                round(total_response_tokens_est / total_api_calls, 6) if total_api_calls else 0.0
+            ),
+            "total_repair_calls": total_repair_calls,
         },
         "documents": results,
     }
@@ -153,26 +232,87 @@ def main() -> int:
             print(f"batch_total_canonical_new_edges: {total_canonical_new_edges}")
         print(f"batch_total_new_provenance_records: {total_new_provenance_records}")
         if args.all_samples or args.dataset is not None:
-            print(f"repeat_command: {_repeat_command(backend_name, args.repeat, args.merge_mode, args.dataset)}")
+            print(
+                f"repeat_command: {_repeat_command(backend_name, args.repeat, args.merge_mode, args.canonicalization_mode, args.dataset)}"
+            )
     print(f"summary_json: {summary_path}")
+    _print_profile_summary(
+        total_api_calls=total_api_calls,
+        total_prompt_chars=total_prompt_chars,
+        total_prompt_tokens_est=total_prompt_tokens_est,
+        total_response_chars=total_response_chars,
+        total_response_tokens_est=total_response_tokens_est,
+        total_latency_sec=total_latency_sec,
+        total_repair_calls=total_repair_calls,
+    )
+    _print_top_profile_records(all_profile_records)
     return 1 if had_failures else 0
 
 
-def _resolve_input_paths(
+def _resolve_dataset(
     input_path: Path | None,
     data_root: Path,
     all_samples: bool,
     dataset: str | None,
-) -> list[Path]:
-    """Resolve one or many input paths for the experiment run."""
+) -> ResolvedDataset:
+    """Resolve one or many input paths plus dataset metadata for the experiment run."""
     if dataset == "controlled":
         controlled_root = Path("data/raw/controlled_corpus")
-        return sorted(path for path in controlled_root.rglob("*.txt") if path.is_file())
+        manifest_path = controlled_root / "manifest.json"
+        input_paths = _validate_controlled_corpus(controlled_root, manifest_path)
+        return ResolvedDataset(
+            name="controlled",
+            input_paths=input_paths,
+            dataset_root=controlled_root,
+            manifest_path=manifest_path,
+        )
     if all_samples:
-        return sorted(path for path in data_root.glob("*.txt") if path.is_file())
+        return ResolvedDataset(
+            name="samples",
+            input_paths=sorted(path for path in data_root.glob("*.txt") if path.is_file()),
+            dataset_root=data_root,
+            manifest_path=None,
+        )
     if input_path is None:
-        raise ValueError("input_path must be provided when all_samples is False")
-    return [input_path]
+        raise SystemExit("Provide --input, use --all-samples, or set --dataset controlled.")
+    return ResolvedDataset(
+        name="single_input",
+        input_paths=[input_path],
+        dataset_root=input_path.parent,
+        manifest_path=None,
+    )
+
+
+def _validate_controlled_corpus(controlled_root: Path, manifest_path: Path) -> list[Path]:
+    """Validate the shared controlled corpus manifest and return stable ordered inputs."""
+    if not manifest_path.exists():
+        raise SystemExit(f"Controlled dataset manifest is missing: {manifest_path}")
+
+    try:
+        manifest_payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Controlled dataset manifest is invalid JSON: {manifest_path}") from exc
+
+    if not isinstance(manifest_payload, list):
+        raise SystemExit(f"Controlled dataset manifest must be a JSON list: {manifest_path}")
+
+    input_paths: list[Path] = []
+    for index, entry in enumerate(manifest_payload, start=1):
+        if not isinstance(entry, dict):
+            raise SystemExit(f"Controlled dataset manifest entry {index} is not an object: {manifest_path}")
+        filename = entry.get("filename")
+        if not isinstance(filename, str) or not filename.strip():
+            raise SystemExit(f"Controlled dataset manifest entry {index} is missing a valid filename: {manifest_path}")
+        path = controlled_root / filename
+        if not path.exists():
+            raise SystemExit(f"Controlled dataset file listed in manifest does not exist: {path}")
+        if not path.is_file():
+            raise SystemExit(f"Controlled dataset manifest entry is not a file: {path}")
+        input_paths.append(path)
+
+    if not input_paths:
+        raise SystemExit(f"Controlled dataset manifest contains no files: {manifest_path}")
+    return input_paths
 
 
 def _print_result(result: dict[str, object]) -> None:
@@ -186,6 +326,7 @@ def _print_result(result: dict[str, object]) -> None:
     print(f"relation_distribution: {json.dumps(result['relation_distribution'], sort_keys=True)}")
     print(f"unit_type_distribution: {json.dumps(result['unit_type_distribution'], sort_keys=True)}")
     print(f"graph_validation_passed: {result['graph_validation_passed']}")
+    print(f"canonicalization_mode: {result['canonicalization_mode']}")
     if result.get('heuristic_warning'):
         print(f"heuristic_warning: {result['heuristic_warning']}")
     if result.get('global_new_nodes_added') is not None:
@@ -211,10 +352,24 @@ def _print_result(result: dict[str, object]) -> None:
             print(f"append_only_total_edges: {result['append_only_total_edges']}")
     if result.get('error'):
         print(f"error: {result['error']}")
+    profile_summary = result.get("prompt_profile_summary")
+    if isinstance(profile_summary, dict):
+        print(f"total_api_calls: {profile_summary['total_api_calls']}")
+        print(f"total_latency_sec: {profile_summary['total_latency_sec']}")
+        print(f"total_prompt_tokens_est: {profile_summary['total_prompt_tokens_est']}")
+        print(f"total_response_tokens_est: {profile_summary['total_response_tokens_est']}")
+        print(f"total_repair_calls: {profile_summary['total_repair_calls']}")
+        print(f"prompt_profile_csv: {result['prompt_profile_path']}")
     print(f"output_dir: {result['output_dir']}")
 
 
-def _repeat_command(backend_name: str, repeat_count: int, merge_mode: str, dataset: str | None) -> str:
+def _repeat_command(
+    backend_name: str,
+    repeat_count: int,
+    merge_mode: str,
+    canonicalization_mode: str,
+    dataset: str | None,
+) -> str:
     """Build a stable CLI example for repeated sample-set runs."""
     parts = [
         "python scripts/run_experiment.py",
@@ -227,11 +382,15 @@ def _repeat_command(backend_name: str, repeat_count: int, merge_mode: str, datas
     parts.append(f"--repeat {repeat_count}")
     if merge_mode != "canonical":
         parts.append(f"--merge-mode {merge_mode}")
+    if canonicalization_mode != "full":
+        parts.append(f"--canonicalization-mode {canonicalization_mode}")
     return " ".join(parts)
 
 
-def _output_namespace(backend_name: str, merge_mode: str) -> str:
+def _output_namespace(backend_name: str, merge_mode: str, canonicalization_mode: str) -> str:
     """Choose the storage namespace for one backend and merge mode."""
+    if merge_mode == "canonical" and canonicalization_mode == "weak":
+        return f"{backend_name}_weak_canonical"
     return backend_name if merge_mode == "canonical" else f"{backend_name}_{merge_mode}"
 
 
@@ -249,6 +408,7 @@ def _result_to_dict(result: PipelineRunResult, repeat_index: int) -> dict[str, o
         "graph_validation_passed": result.graph_validation_passed,
         "heuristic_warning": result.heuristic_warning,
         "merge_mode": result.merge_mode,
+        "canonicalization_mode": result.canonicalization_mode,
         "global_new_nodes_added": result.global_new_nodes_added,
         "global_reused_nodes": result.global_reused_nodes,
         "global_new_edges_added": result.global_new_edges_added,
@@ -265,6 +425,9 @@ def _result_to_dict(result: PipelineRunResult, repeat_index: int) -> dict[str, o
         "append_only_new_edges_added": result.append_only_new_edges_added,
         "append_only_total_nodes": result.append_only_total_nodes,
         "append_only_total_edges": result.append_only_total_edges,
+        "prompt_profile_path": str(result.prompt_profile_path),
+        "prompt_profile_summary_path": str(result.prompt_profile_summary_path),
+        "prompt_profile_summary": result.prompt_profile_summary.to_dict(),
         "error": None,
         "output_dir": str(result.output_dir),
     }
@@ -276,8 +439,22 @@ def _failure_result(
     error: str,
     repeat_index: int,
     merge_mode: str,
+    canonicalization_mode: str,
+    prompt_profile_summary: dict[str, object] | None = None,
 ) -> dict[str, object]:
     """Create a summary entry for a failed document run."""
+    profile_summary = prompt_profile_summary or {
+        "total_api_calls": 0,
+        "total_prompt_chars": 0,
+        "total_prompt_tokens_est": 0,
+        "total_response_chars": 0,
+        "total_response_tokens_est": 0,
+        "total_latency_sec": 0.0,
+        "mean_latency_sec_per_call": 0.0,
+        "mean_prompt_tokens_est_per_call": 0.0,
+        "mean_response_tokens_est_per_call": 0.0,
+        "total_repair_calls": 0,
+    }
     return {
         "document_id": input_path.stem,
         "repeat_index": repeat_index,
@@ -290,6 +467,7 @@ def _failure_result(
         "graph_validation_passed": False,
         "heuristic_warning": None,
         "merge_mode": merge_mode,
+        "canonicalization_mode": canonicalization_mode,
         "global_new_nodes_added": None,
         "global_reused_nodes": None,
         "global_new_edges_added": None,
@@ -306,9 +484,121 @@ def _failure_result(
         "append_only_new_edges_added": None,
         "append_only_total_nodes": None,
         "append_only_total_edges": None,
+        "prompt_profile_path": str(output_dir / "prompt_profile.csv"),
+        "prompt_profile_summary_path": str(output_dir / "prompt_profile_summary.json"),
+        "prompt_profile_summary": profile_summary,
         "error": error,
         "output_dir": str(output_dir),
     }
+
+
+def _load_profile_artifacts(output_dir: Path) -> tuple[dict[str, object], list[dict[str, object]]]:
+    """Load profiling artifacts produced before a failed document run exited."""
+    summary_path = output_dir / "prompt_profile_summary.json"
+    csv_path = output_dir / "prompt_profile.csv"
+    profile_summary = {
+        "total_api_calls": 0,
+        "total_prompt_chars": 0,
+        "total_prompt_tokens_est": 0,
+        "total_response_chars": 0,
+        "total_response_tokens_est": 0,
+        "total_latency_sec": 0.0,
+        "mean_latency_sec_per_call": 0.0,
+        "mean_prompt_tokens_est_per_call": 0.0,
+        "mean_response_tokens_est_per_call": 0.0,
+        "total_repair_calls": 0,
+    }
+    if summary_path.exists():
+        payload = json.loads(summary_path.read_text(encoding="utf-8"))
+        loaded_summary = payload.get("aggregate")
+        if isinstance(loaded_summary, dict):
+            profile_summary = loaded_summary
+
+    records: list[dict[str, object]] = []
+    if csv_path.exists():
+        with csv_path.open("r", encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle)
+            records = [dict(row) for row in reader]
+        for record in records:
+            record["prompt_chars"] = int(record["prompt_chars"])
+            record["prompt_tokens_est"] = int(record["prompt_tokens_est"])
+            record["response_chars"] = int(record["response_chars"])
+            record["response_tokens_est"] = int(record["response_tokens_est"])
+            record["latency_sec"] = float(record["latency_sec"])
+            record["repair_count"] = int(record["repair_count"])
+            record["success"] = str(record["success"]).lower() == "true"
+    return profile_summary, records
+
+
+def _print_profile_summary(
+    *,
+    total_api_calls: int,
+    total_prompt_chars: int,
+    total_prompt_tokens_est: int,
+    total_response_chars: int,
+    total_response_tokens_est: int,
+    total_latency_sec: float,
+    total_repair_calls: int,
+) -> None:
+    """Print aggregate backend profiling metrics for the batch."""
+    print(f"profile_total_api_calls: {total_api_calls}")
+    print(f"profile_total_prompt_chars: {total_prompt_chars}")
+    print(f"profile_total_prompt_tokens_est: {total_prompt_tokens_est}")
+    print(f"profile_total_response_chars: {total_response_chars}")
+    print(f"profile_total_response_tokens_est: {total_response_tokens_est}")
+    print(f"profile_total_latency_sec: {round(total_latency_sec, 6)}")
+    print(
+        "profile_mean_latency_sec_per_call: "
+        f"{round(total_latency_sec / total_api_calls, 6) if total_api_calls else 0.0}"
+    )
+    print(
+        "profile_mean_prompt_tokens_est_per_call: "
+        f"{round(total_prompt_tokens_est / total_api_calls, 6) if total_api_calls else 0.0}"
+    )
+    print(
+        "profile_mean_response_tokens_est_per_call: "
+        f"{round(total_response_tokens_est / total_api_calls, 6) if total_api_calls else 0.0}"
+    )
+    print(f"profile_total_repair_calls: {total_repair_calls}")
+
+
+def _print_top_profile_records(records: list[dict[str, object]]) -> None:
+    """Print the slowest and largest profiled calls for quick inspection."""
+    if not records:
+        print("slowest_calls: []")
+        print("largest_prompts: []")
+        return
+
+    slowest = sorted(records, key=lambda record: float(record["latency_sec"]), reverse=True)[:5]
+    largest = sorted(records, key=lambda record: int(record["prompt_tokens_est"]), reverse=True)[:5]
+    print("slowest_calls:")
+    for record in slowest:
+        print(
+            json.dumps(
+                {
+                    "document_id": record["document_id"],
+                    "stage": record["stage"],
+                    "latency_sec": record["latency_sec"],
+                    "prompt_tokens_est": record["prompt_tokens_est"],
+                    "success": record["success"],
+                },
+                sort_keys=True,
+            )
+        )
+    print("largest_prompts:")
+    for record in largest:
+        print(
+            json.dumps(
+                {
+                    "document_id": record["document_id"],
+                    "stage": record["stage"],
+                    "prompt_tokens_est": record["prompt_tokens_est"],
+                    "prompt_chars": record["prompt_chars"],
+                    "success": record["success"],
+                },
+                sort_keys=True,
+            )
+        )
 
 
 if __name__ == "__main__":

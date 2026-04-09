@@ -15,22 +15,26 @@ ENUMERATION_SEPARATOR_PATTERN = re.compile(r"(?:\s*,\s*|\s+\b(?:or|and)\b\s+)")
 WHEN_TEMPLATE_PATTERN = re.compile(r"^when\s+(.+?),\s*(.+)$")
 HELPS_TEMPLATE_PATTERN = re.compile(r"^(.+?)\s+helps\s+(.+)$")
 IMPROVES_TEMPLATE_PATTERN = re.compile(r"^(.+?)\s+improves\s+(.+)$")
+CANONICALIZATION_MODES = {"full", "weak"}
 
-
-def normalize_canonical_text(value: str) -> str:
+def normalize_canonical_text(value: str, *, mode: str = "full") -> str:
     """Normalize canonical text for exact equivalence and node reuse matching."""
+    _validate_mode(mode)
+    if mode == "weak":
+        return _weak_normalize_canonical_text(value)
+
     normalized = value.lower().strip()
     normalized = normalized.rstrip(TRAILING_PUNCTUATION)
     normalized = WHITESPACE_PATTERN.sub(" ", normalized)
     return normalized.strip()
 
 
-def canonical_node_key(canonical_text: str) -> str:
+def canonical_node_key(canonical_text: str, *, mode: str = "full") -> str:
     """Build the canonical node key from semantic text."""
-    return normalize_canonical_text(canonical_text)
+    return normalize_canonical_text(canonical_text, mode=mode)
 
 
-def canonical_substrate_key(canonical_text: str) -> str:
+def canonical_substrate_key(canonical_text: str, *, mode: str = "full") -> str:
     """Build a stronger canonical key for safe substrate-level node consolidation.
 
     Allowed deterministic rewrites:
@@ -44,7 +48,11 @@ def canonical_substrate_key(canonical_text: str) -> str:
     - `X improves Y` -> `X causes improved Y`
     - `X helps Y` -> `X enables Y`
     """
-    normalized = normalize_canonical_text(canonical_text)
+    _validate_mode(mode)
+    if mode == "weak":
+        return _weak_normalize_canonical_text(canonical_text)
+
+    normalized = normalize_canonical_text(canonical_text, mode=mode)
     normalized = _apply_structured_templates(normalized)
     normalized = _apply_structured_rewrites(normalized)
     normalized = WHITESPACE_PATTERN.sub(" ", normalized)
@@ -89,3 +97,16 @@ def _apply_structured_rewrites(value: str) -> str:
     normalized = ENUMERATION_SEPARATOR_PATTERN.sub(" ", normalized)
     normalized = WHITESPACE_PATTERN.sub(" ", normalized)
     return normalized.strip()
+
+
+def _weak_normalize_canonical_text(value: str) -> str:
+    """Apply only minimal normalization for the weak ablation mode."""
+    normalized = value.lower().strip()
+    normalized = WHITESPACE_PATTERN.sub(" ", normalized)
+    return normalized.strip()
+
+
+def _validate_mode(mode: str) -> None:
+    """Validate canonicalization mode names eagerly."""
+    if mode not in CANONICALIZATION_MODES:
+        raise ValueError(f"Unsupported canonicalization mode: {mode}")

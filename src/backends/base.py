@@ -9,6 +9,8 @@ from typing import Any
 
 from src.schemas import ExtractionResultRecord, LinkInferenceResultRecord, SemanticUnitRecord
 
+from .profiling import BackendCallProfiler
+
 
 @dataclass(slots=True)
 class BackendResult:
@@ -25,11 +27,16 @@ class LLMBackend(ABC):
 
     def __init__(self, model_name: str) -> None:
         self.model_name = model_name
+        self.profiler: BackendCallProfiler | None = None
 
     @property
     @abstractmethod
     def name(self) -> str:
         """Return the stable backend name used in outputs."""
+
+    def set_profiler(self, profiler: BackendCallProfiler | None) -> None:
+        """Attach or clear a run-scoped backend call profiler."""
+        self.profiler = profiler
 
     @abstractmethod
     def generate(self, prompt: str, *, output_dir: Path) -> BackendResult:

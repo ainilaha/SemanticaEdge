@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, TypeVar
 
@@ -60,6 +61,7 @@ class QwenBackend(LLMBackend):
                 {"role": "user", "content": prompt},
             ],
             output_path=output_dir / "response_raw.json",
+            stage="other",
         )
         content = self._extract_message_content(payload)
         result = BackendResult(
@@ -86,6 +88,7 @@ class QwenBackend(LLMBackend):
             user_payload={"source_text": source_text, "task": "Extract semantic units in JSON."},
             schema=schema,
             output_dir=output_dir,
+            stage="extraction",
         )
         result = self._validate_model_output(
             content,
@@ -116,6 +119,7 @@ class QwenBackend(LLMBackend):
             },
             schema=schema,
             output_dir=output_dir,
+            stage="linking",
         )
         result = self._validate_model_output(
             content,
@@ -134,6 +138,7 @@ class QwenBackend(LLMBackend):
         user_payload: dict[str, Any],
         schema: dict[str, Any],
         output_dir: Path,
+        stage: str,
     ) -> str:
         """Execute one JSON-only operation and return the assistant content string."""
         payload = self._post_chat_completion(
@@ -159,13 +164,23 @@ class QwenBackend(LLMBackend):
                 },
             ],
             output_path=output_dir / f"{operation_name}_raw.json",
+            stage=stage,
         )
         return self._extract_message_content(payload)
 
-    def _post_chat_completion(self, *, messages: list[dict[str, str]], output_path: Path) -> dict[str, Any]:
+    def _post_chat_completion(
+        self,
+        *,
+        messages: list[dict[str, str]],
+        output_path: Path,
+        stage: str,
+        repair_count: int = 0,
+    ) -> dict[str, Any]:
         """Call the Qwen chat completion endpoint and persist the raw response JSON."""
         client = self._build_client()
         ensure_directory(output_path.parent)
+        prompt_text = self._messages_to_text(messages)
+        started_at = time.perf_counter()
 
         try:
             completion = client.chat.completions.create(
@@ -175,10 +190,31 @@ class QwenBackend(LLMBackend):
                 response_format={"type": "json_object"},
             )
         except Exception as exc:
+            if self.profiler is not None:
+                self.profiler.record(
+                    stage=stage,
+                    backend=self.name,
+                    prompt_text=prompt_text,
+                    response_text="",
+                    latency_sec=time.perf_counter() - started_at,
+                    success=False,
+                    repair_count=repair_count,
+                    error=str(exc),
+                )
             self._raise_api_error(exc)
 
         payload = completion.model_dump(mode="json")
         output_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        if self.profiler is not None:
+            self.profiler.record(
+                stage=stage,
+                backend=self.name,
+                prompt_text=prompt_text,
+                response_text=self._extract_message_content(payload),
+                latency_sec=time.perf_counter() - started_at,
+                success=True,
+                repair_count=repair_count,
+            )
         LOGGER.info("Completed Qwen request for %s via %s", self.model_name, self.base_url)
         return payload
 
@@ -299,6 +335,8 @@ class QwenBackend(LLMBackend):
                 },
             ],
             output_path=output_path,
+            stage="repair",
+            repair_count=1,
         )
         return self._extract_message_content(payload)
 
@@ -342,8 +380,18 @@ class QwenBackend(LLMBackend):
                 },
             ],
             output_path=output_path,
+            stage="repair",
+            repair_count=1,
         )
         return self._extract_message_content(repair_payload)
+
+    @staticmethod
+    def _messages_to_text(messages: list[dict[str, str]]) -> str:
+        """Convert one chat request into a single text block for profiling estimates."""
+        return "\n".join(
+            f"{message.get('role', 'unknown')}: {message.get('content', '')}"
+            for message in messages
+        )
 
     @staticmethod
     def _safe_json_object(content: str) -> dict[str, Any]:

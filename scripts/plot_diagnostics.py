@@ -15,6 +15,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SUMMARY_PATH = PROJECT_ROOT / "outputs" / "qwen" / "summary.json"
 DEFAULT_APPEND_SUMMARY_PATH = PROJECT_ROOT / "outputs" / "qwen_append_only" / "summary.json"
 FIGURE_SIZE = (5, 4)
+TWO_PANEL_FIGURE_SIZE = (5, 6.5)
 AXIS_LABEL_SIZE = 11
 TICK_LABEL_SIZE = 9
 LEGEND_SIZE = 8
@@ -106,6 +107,15 @@ class GroupMetrics:
     std_compression_ratio: float
 
 
+@dataclass(slots=True)
+class AppendOnlyValidationResult:
+    """Validation result for optional append-only comparison inputs."""
+
+    is_valid: bool
+    reason: str | None
+    summary: dict[str, object] | None
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the CLI parser for diagnostic plotting."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -119,18 +129,26 @@ def main() -> int:
     plt.style.use("seaborn-v0_8-whitegrid")
     args = build_parser().parse_args()
     summary = _load_summary(args.summary)
-    append_summary = _load_summary(args.append_summary)
     metrics = _build_step_metrics(summary)
     if not metrics:
         raise SystemExit(f"No document records found in {args.summary}")
     group_metrics = compute_group_metrics(metrics)
-    baseline_rows = compute_append_only_baseline(metrics, append_summary)
+    append_validation = _validate_append_only_summary(args.append_summary, summary, metrics)
 
     figures_dir = args.summary.parent / "figures"
     figures_dir.mkdir(parents=True, exist_ok=True)
 
-    saved_paths = [
+    # Main-paper figures: directly support the core paper narrative.
+    main_paper_paths = [
         _plot_canonical_new_vs_reused_nodes(metrics, figures_dir),
+        _plot_canonical_growth_and_provenance(metrics, figures_dir),
+    ]
+    main_paper_csv_paths = [
+        _write_canonical_new_vs_reused_nodes_csv(metrics, figures_dir),
+        _write_canonical_growth_and_provenance_csv(metrics, figures_dir),
+    ]
+    # Supplementary figures: keep detailed diagnostics and supporting tables available.
+    supplementary_paths = [
         _plot_canonical_graph_growth(metrics, figures_dir),
         _plot_provenance_vs_structure(metrics, figures_dir),
         _plot_reuse_ratio_over_time(metrics, figures_dir),
@@ -138,19 +156,64 @@ def main() -> int:
         _plot_canonical_density_over_time(metrics, figures_dir),
         _write_metrics_table(metrics, figures_dir),
         _write_group_metrics_table(group_metrics, figures_dir),
-        _write_baseline_comparison_table(baseline_rows, figures_dir),
         _plot_group_reuse_ratio(group_metrics, figures_dir),
         _plot_group_new_vs_reused_nodes(group_metrics, figures_dir),
         _plot_group_compression_ratio(group_metrics, figures_dir),
         _plot_group_new_edges_and_provenance(group_metrics, figures_dir),
-        _plot_group_reuse_ratio_vs_baseline(group_metrics, baseline_rows, figures_dir),
-        _plot_canonical_vs_append_only_nodes(baseline_rows, metrics, figures_dir),
-        _plot_canonical_vs_append_only_edges(baseline_rows, metrics, figures_dir),
-        _plot_node_savings_over_time(baseline_rows, metrics, figures_dir),
-        _plot_edge_savings_over_time(baseline_rows, metrics, figures_dir),
     ]
+    skipped_paths = [
+        str(figures_dir / "canonical_vs_append_only_nodes.pdf"),
+        str(figures_dir / "canonical_vs_append_only_edges.pdf"),
+        str(figures_dir / "node_savings_over_time.pdf"),
+        str(figures_dir / "edge_savings_over_time.pdf"),
+        str(figures_dir / "group_reuse_ratio_vs_baseline.pdf"),
+    ]
+    skip_reason = "append-only summary not provided"
 
-    for path in saved_paths:
+    if append_validation.is_valid and append_validation.summary is not None:
+        baseline_rows = compute_append_only_baseline(metrics, append_validation.summary)
+        # Main-paper baseline comparisons: true append-only baseline only.
+        main_paper_paths.extend(
+            [
+                _plot_group_reuse_ratio_vs_baseline(group_metrics, baseline_rows, figures_dir),
+                _plot_canonical_vs_append_only_nodes(baseline_rows, metrics, figures_dir),
+                _plot_node_savings_over_time(baseline_rows, metrics, figures_dir),
+            ]
+        )
+        main_paper_csv_paths.extend(
+            [
+                _write_canonical_vs_append_only_nodes_csv(baseline_rows, figures_dir),
+                _write_node_savings_over_time_csv(baseline_rows, figures_dir),
+                _write_group_reuse_ratio_vs_baseline_csv(group_metrics, baseline_rows, figures_dir),
+            ]
+        )
+        # Supplementary baseline comparisons: useful detail but not central to the main narrative.
+        supplementary_paths.extend(
+            [
+                _write_baseline_comparison_table(baseline_rows, figures_dir),
+                _plot_canonical_vs_append_only_edges(baseline_rows, metrics, figures_dir),
+                _plot_edge_savings_over_time(baseline_rows, metrics, figures_dir),
+            ]
+        )
+        skipped_paths = []
+        skip_reason = ""
+    else:
+        if append_validation.reason is not None:
+            skip_reason = append_validation.reason
+
+    print("MAIN PAPER:")
+    for path in main_paper_paths:
+        print(path)
+    print("SUPPLEMENTARY:")
+    for path in supplementary_paths:
+        print(path)
+    print("skipped_files:")
+    for path in skipped_paths:
+        print(path)
+    if skipped_paths:
+        print(f"skip_reason: {skip_reason}")
+    print("created_csv_files:")
+    for path in main_paper_csv_paths:
         print(path)
     return 0
 
@@ -159,6 +222,13 @@ def _load_summary(path: Path) -> dict[str, object]:
     """Load the experiment summary JSON."""
     if not path.exists():
         raise SystemExit(f"Missing summary file: {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _load_optional_summary(path: Path) -> dict[str, object] | None:
+    """Load an optional summary file if it exists."""
+    if not path.exists():
+        return None
     return json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -267,7 +337,7 @@ def compute_group_metrics(metrics: list[StepMetrics]) -> list[GroupMetrics]:
 def compute_append_only_baseline(
     metrics: list[StepMetrics],
     append_summary: dict[str, object],
-) -> list[dict[str, float | int | str]]:
+    ) -> list[dict[str, float | int | str]]:
     """Align canonical and true append-only summaries by repeat and document id."""
     append_documents = append_summary.get("documents", [])
     if not isinstance(append_documents, list):
@@ -318,6 +388,110 @@ def compute_append_only_baseline(
     return rows
 
 
+def _validate_append_only_summary(
+    append_summary_path: Path,
+    canonical_summary: dict[str, object],
+    canonical_metrics: list[StepMetrics],
+) -> AppendOnlyValidationResult:
+    """Validate the optional append-only summary for true-baseline comparisons."""
+    append_summary = _load_optional_summary(append_summary_path)
+    if append_summary is None:
+        return AppendOnlyValidationResult(
+            is_valid=False,
+            reason=f"append-only summary not found: {append_summary_path}",
+            summary=None,
+        )
+
+    append_documents = append_summary.get("documents", [])
+    if not isinstance(append_documents, list):
+        return AppendOnlyValidationResult(
+            is_valid=False,
+            reason="append-only summary has no valid document list",
+            summary=None,
+        )
+
+    canonical_document_count = int(canonical_summary.get("document_count") or len(canonical_metrics))
+    append_document_count = int(append_summary.get("document_count") or len(append_documents))
+    if canonical_document_count != append_document_count:
+        return AppendOnlyValidationResult(
+            is_valid=False,
+            reason=(
+                "append-only summary document_count does not match canonical summary "
+                f"({append_document_count} != {canonical_document_count})"
+            ),
+            summary=None,
+        )
+
+    canonical_keys = {(metric.repeat_index, metric.document_id) for metric in canonical_metrics}
+    append_keys: set[tuple[int, str]] = set()
+    nonzero_total_seen = False
+
+    for document in append_documents:
+        if not isinstance(document, dict):
+            return AppendOnlyValidationResult(
+                is_valid=False,
+                reason="append-only summary contains a non-object document record",
+                summary=None,
+            )
+        repeat_index = int(document.get("repeat_index", 0) or 0)
+        document_id = str(document.get("document_id", ""))
+        key = (repeat_index, document_id)
+        append_keys.add(key)
+
+        if str(document.get("merge_mode", "")) != "append_only":
+            return AppendOnlyValidationResult(
+                is_valid=False,
+                reason=(
+                    "append-only summary contains a record without merge_mode=append_only "
+                    f"at (repeat_index={repeat_index}, document_id={document_id})"
+                ),
+                summary=None,
+            )
+
+        append_reused_nodes = int(document.get("append_only_reused_nodes") or 0)
+        if append_reused_nodes != 0:
+            return AppendOnlyValidationResult(
+                is_valid=False,
+                reason=(
+                    "append-only summary contains reused nodes "
+                    f"at (repeat_index={repeat_index}, document_id={document_id})"
+                ),
+                summary=None,
+            )
+
+        append_total_nodes = int(document.get("append_only_total_nodes") or 0)
+        append_total_edges = int(document.get("append_only_total_edges") or 0)
+        if append_total_nodes > 0 or append_total_edges > 0:
+            nonzero_total_seen = True
+
+    if append_keys != canonical_keys:
+        missing = sorted(canonical_keys - append_keys)
+        extra = sorted(append_keys - canonical_keys)
+        details: list[str] = []
+        if missing:
+            details.append(f"missing keys: {missing[:3]}")
+        if extra:
+            details.append(f"extra keys: {extra[:3]}")
+        return AppendOnlyValidationResult(
+            is_valid=False,
+            reason="append-only summary keys do not align with canonical summary; " + "; ".join(details),
+            summary=None,
+        )
+
+    if canonical_document_count > 0 and not nonzero_total_seen:
+        return AppendOnlyValidationResult(
+            is_valid=False,
+            reason="append-only summary totals are all zero despite a non-empty dataset",
+            summary=None,
+        )
+
+    return AppendOnlyValidationResult(
+        is_valid=True,
+        reason=None,
+        summary=append_summary,
+    )
+
+
 def _plot_canonical_new_vs_reused_nodes(metrics: list[StepMetrics], figures_dir: Path) -> Path:
     """Plot grouped canonical new-vs-reused node counts over processing steps."""
     x_values = [metric.step_index for metric in metrics]
@@ -327,7 +501,7 @@ def _plot_canonical_new_vs_reused_nodes(metrics: list[StepMetrics], figures_dir:
         [x_value - width / 2 for x_value in x_values],
         [metric.canonical_new_nodes_added for metric in metrics],
         width=width,
-        label="Canonical New Nodes",
+        label="New",
         hatch=BAR_HATCHES["Canonical New Nodes"],
         edgecolor="black",
         linewidth=0.8,
@@ -336,7 +510,7 @@ def _plot_canonical_new_vs_reused_nodes(metrics: list[StepMetrics], figures_dir:
         [x_value + width / 2 for x_value in x_values],
         [metric.canonical_reused_nodes for metric in metrics],
         width=width,
-        label="Canonical Reused Nodes",
+        label="Reused",
         hatch=BAR_HATCHES["Canonical Reused Nodes"],
         edgecolor="black",
         linewidth=0.8,
@@ -347,6 +521,38 @@ def _plot_canonical_new_vs_reused_nodes(metrics: list[StepMetrics], figures_dir:
     _style_axis(axis, metrics)
     figure.tight_layout()
     output_path = figures_dir / "canonical_new_vs_reused_nodes.pdf"
+    figure.savefig(output_path, format="pdf")
+    plt.close(figure)
+    return output_path
+
+
+def _plot_canonical_growth_and_provenance(metrics: list[StepMetrics], figures_dir: Path) -> Path:
+    """Create the combined two-panel publication figure for growth and provenance."""
+    x_values = [metric.step_index for metric in metrics]
+    cumulative_provenance = _cumulative_provenance_records(metrics)
+
+    figure, axes = plt.subplots(
+        2,
+        1,
+        figsize=TWO_PANEL_FIGURE_SIZE,
+        sharex=True,
+    )
+
+    _plot_series(axes[0], x_values, [metric.canonical_total_nodes for metric in metrics], marker="o", label="Nodes")
+    _plot_series(axes[0], x_values, [metric.canonical_total_edges for metric in metrics], marker="s", label="Edges", linestyle="--")
+    axes[0].set_ylabel("Cumulative Count", fontsize=AXIS_LABEL_SIZE)
+    _place_legend(axes[0], loc="upper left")
+    _style_axis(axes[0], metrics)
+
+    _plot_series(axes[1], x_values, cumulative_provenance, marker="^", label="Provenance")
+    _plot_series(axes[1], x_values, [metric.canonical_total_edges for metric in metrics], marker="s", label="Edges", linestyle="--")
+    axes[1].set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
+    axes[1].set_ylabel("Cumulative Count", fontsize=AXIS_LABEL_SIZE)
+    _place_legend(axes[1], loc="upper left")
+    _style_axis(axes[1], metrics)
+
+    figure.tight_layout()
+    output_path = figures_dir / "canonical_growth_and_provenance.pdf"
     figure.savefig(output_path, format="pdf")
     plt.close(figure)
     return output_path
@@ -372,11 +578,7 @@ def _plot_canonical_graph_growth(metrics: list[StepMetrics], figures_dir: Path) 
 def _plot_provenance_vs_structure(metrics: list[StepMetrics], figures_dir: Path) -> Path:
     """Plot cumulative provenance growth against cumulative canonical edges."""
     x_values = [metric.step_index for metric in metrics]
-    cumulative_provenance: list[int] = []
-    running_total = 0
-    for metric in metrics:
-        running_total += metric.provenance_new_records
-        cumulative_provenance.append(running_total)
+    cumulative_provenance = _cumulative_provenance_records(metrics)
 
     figure, axis = plt.subplots(figsize=FIGURE_SIZE)
     _plot_series(axis, x_values, cumulative_provenance, marker="^", label="Cumulative Provenance")
@@ -489,6 +691,65 @@ def _write_metrics_table(metrics: list[StepMetrics], figures_dir: Path) -> Path:
     return output_path
 
 
+def _write_canonical_new_vs_reused_nodes_csv(metrics: list[StepMetrics], figures_dir: Path) -> Path:
+    """Write exact plotted values for the canonical new-vs-reused nodes figure."""
+    output_path = figures_dir / "canonical_new_vs_reused_nodes.csv"
+    with output_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=[
+                "step_index",
+                "repeat_index",
+                "document_id",
+                "canonical_new_nodes_added",
+                "canonical_reused_nodes",
+            ],
+        )
+        writer.writeheader()
+        for metric in metrics:
+            writer.writerow(
+                {
+                    "step_index": metric.step_index,
+                    "repeat_index": metric.repeat_index,
+                    "document_id": metric.document_id,
+                    "canonical_new_nodes_added": metric.canonical_new_nodes_added,
+                    "canonical_reused_nodes": metric.canonical_reused_nodes,
+                }
+            )
+    return output_path
+
+
+def _write_canonical_growth_and_provenance_csv(metrics: list[StepMetrics], figures_dir: Path) -> Path:
+    """Write exact plotted values for the combined growth and provenance figure."""
+    output_path = figures_dir / "canonical_growth_and_provenance.csv"
+    cumulative_provenance = _cumulative_provenance_records(metrics)
+    with output_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=[
+                "step_index",
+                "repeat_index",
+                "document_id",
+                "canonical_total_nodes",
+                "canonical_total_edges",
+                "cumulative_provenance_records",
+            ],
+        )
+        writer.writeheader()
+        for metric, cumulative_value in zip(metrics, cumulative_provenance, strict=True):
+            writer.writerow(
+                {
+                    "step_index": metric.step_index,
+                    "repeat_index": metric.repeat_index,
+                    "document_id": metric.document_id,
+                    "canonical_total_nodes": metric.canonical_total_nodes,
+                    "canonical_total_edges": metric.canonical_total_edges,
+                    "cumulative_provenance_records": cumulative_value,
+                }
+            )
+    return output_path
+
+
 def _write_group_metrics_table(group_metrics: list[GroupMetrics], figures_dir: Path) -> Path:
     """Write aggregated group-level metrics to CSV."""
     output_path = figures_dir / "group_metrics_table.csv"
@@ -562,6 +823,89 @@ def _write_baseline_comparison_table(
         writer.writeheader()
         for row in baseline_rows:
             writer.writerow({field: row[field] for field in fieldnames})
+    return output_path
+
+
+def _write_canonical_vs_append_only_nodes_csv(
+    baseline_rows: list[dict[str, float | int | str]],
+    figures_dir: Path,
+) -> Path:
+    """Write exact plotted values for canonical vs append-only node totals."""
+    output_path = figures_dir / "canonical_vs_append_only_nodes.csv"
+    fieldnames = [
+        "step_index",
+        "repeat_index",
+        "document_id",
+        "canonical_total_nodes",
+        "append_only_total_nodes",
+        "node_savings",
+    ]
+    with output_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in baseline_rows:
+            writer.writerow({field: row[field] for field in fieldnames})
+    return output_path
+
+
+def _write_node_savings_over_time_csv(
+    baseline_rows: list[dict[str, float | int | str]],
+    figures_dir: Path,
+) -> Path:
+    """Write exact plotted values for node savings over time."""
+    output_path = figures_dir / "node_savings_over_time.csv"
+    fieldnames = [
+        "step_index",
+        "repeat_index",
+        "document_id",
+        "node_savings",
+    ]
+    with output_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in baseline_rows:
+            writer.writerow({field: row[field] for field in fieldnames})
+    return output_path
+
+
+def _write_group_reuse_ratio_vs_baseline_csv(
+    group_metrics: list[GroupMetrics],
+    baseline_rows: list[dict[str, float | int | str]],
+    figures_dir: Path,
+) -> Path:
+    """Write exact plotted grouped reuse-ratio values for canonical vs baseline."""
+    output_path = figures_dir / "group_reuse_ratio_vs_baseline.csv"
+    baseline_group_stats = _baseline_group_reuse_stats(baseline_rows)
+    with output_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=[
+                "group",
+                "repeat_index",
+                "canonical_mean_reuse_ratio",
+                "append_only_mean_reuse_ratio",
+                "canonical_std_reuse_ratio",
+                "append_only_std_reuse_ratio",
+            ],
+        )
+        writer.writeheader()
+        for group in GROUP_ORDER:
+            for repeat_index in (1, 2):
+                append_mean, append_std = baseline_group_stats.get((group, repeat_index), (0.0, 0.0))
+                writer.writerow(
+                    {
+                        "group": group,
+                        "repeat_index": repeat_index,
+                        "canonical_mean_reuse_ratio": _group_metric_value(
+                            group_metrics, group, repeat_index, "mean_reuse_ratio"
+                        ),
+                        "append_only_mean_reuse_ratio": append_mean,
+                        "canonical_std_reuse_ratio": _group_metric_value(
+                            group_metrics, group, repeat_index, "std_reuse_ratio"
+                        ),
+                        "append_only_std_reuse_ratio": append_std,
+                    }
+                )
     return output_path
 
 
@@ -751,7 +1095,7 @@ def _plot_canonical_vs_append_only_nodes(
     metrics: list[StepMetrics],
     figures_dir: Path,
 ) -> Path:
-    """Compare canonical node growth against a synthetic append-only baseline."""
+    """Compare canonical node growth against the true append-only baseline."""
     x_values = [int(row["step_index"]) for row in baseline_rows]
     figure, axis = plt.subplots(figsize=FIGURE_SIZE)
     canonical = [int(row["canonical_total_nodes"]) for row in baseline_rows]
@@ -775,7 +1119,7 @@ def _plot_canonical_vs_append_only_edges(
     metrics: list[StepMetrics],
     figures_dir: Path,
 ) -> Path:
-    """Compare canonical edge growth against a synthetic append-only baseline."""
+    """Compare canonical edge growth against the true append-only baseline."""
     x_values = [int(row["step_index"]) for row in baseline_rows]
     figure, axis = plt.subplots(figsize=FIGURE_SIZE)
     canonical = [int(row["canonical_total_edges"]) for row in baseline_rows]
@@ -908,6 +1252,31 @@ def _baseline_group_reuse_values(
         key: mean(values)
         for key, values in grouped.items()
     }
+
+
+def _baseline_group_reuse_stats(
+    baseline_rows: list[dict[str, float | int | str]],
+) -> dict[tuple[str, int], tuple[float, float]]:
+    """Aggregate append-only reuse-ratio means and stds by group and repeat."""
+    grouped: dict[tuple[str, int], list[float]] = {}
+    for row in baseline_rows:
+        group = str(row["group"])
+        repeat_index = int(row["repeat_index"])
+        grouped.setdefault((group, repeat_index), []).append(0.0)
+    return {
+        key: (mean(values), _safe_std(values))
+        for key, values in grouped.items()
+    }
+
+
+def _cumulative_provenance_records(metrics: list[StepMetrics]) -> list[int]:
+    """Compute cumulative provenance counts for plots and publication CSVs."""
+    cumulative_provenance: list[int] = []
+    running_total = 0
+    for metric in metrics:
+        running_total += metric.provenance_new_records
+        cumulative_provenance.append(running_total)
+    return cumulative_provenance
 
 
 def _plot_repeat_group_bars(
