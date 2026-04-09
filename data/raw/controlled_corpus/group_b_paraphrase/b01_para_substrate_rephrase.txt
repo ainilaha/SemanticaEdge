@@ -1,1 +1,1 @@
-A semantic substrate should keep normalized claims as reusable graph nodes. Evidence from individual documents belongs in a separate provenance layer. This design makes reuse easier to inspect.
+Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities. Rather than being fused into those identities, document-specific support is kept in provenance records. The architecture therefore separates stable meaning from source trace.

@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "Incremental wiki authoring can be driven by a graph whose units have already been validated and connected. In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone. The wiki remains anchored to evidence through that arrangement.",
+      "relation_type": "supports",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

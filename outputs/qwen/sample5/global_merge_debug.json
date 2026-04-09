@@ -1,7 +1,7 @@
 {
   "canonical_update": {
-    "canonical_total_edges": 24,
-    "canonical_total_nodes": 20,
+    "canonical_total_edges": 27,
+    "canonical_total_nodes": 17,
     "new_canonical_edges": 0,
     "new_canonical_nodes": 0,
     "new_provenance_records": 1,
@@ -9,18 +9,18 @@
   },
   "units": [
     {
-      "canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing",
-      "matched_canonical_node_id": "g15",
-      "matched_global_node_id": "g15",
-      "node_action": "reused",
-      "normalized_canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing"
-    },
-    {
       "canonical_text": "validation fails fast when link points to missing unit identifier",
       "matched_canonical_node_id": "g14",
       "matched_global_node_id": "g41",
       "node_action": "reused",
       "normalized_canonical_text": "validation fails fast when link points to missing unit identifier"
+    },
+    {
+      "canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing",
+      "matched_canonical_node_id": "g15",
+      "matched_global_node_id": "g15",
+      "node_action": "reused",
+      "normalized_canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing"
     }
   ]
 }

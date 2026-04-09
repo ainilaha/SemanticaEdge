@@ -1,1 +1,1 @@
-A contradiction between semantic units should be stated directly in the graph. A direct contradiction relation is clearer than an unspecified connection. Review becomes easier when conflict is explicit.
+If two semantic units are in conflict, the graph should encode that conflict overtly rather than leaving it implicit in a generic association. Such explicit representation is more auditable. Review therefore becomes easier once contradiction is modeled directly.

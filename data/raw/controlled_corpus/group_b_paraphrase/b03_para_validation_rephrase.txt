@@ -1,1 +1,1 @@
-The pipeline should validate unit ids, link references, and relation labels before exporting a graph. Catching these errors early keeps invalid edges out of the substrate. This improves run stability.
+Before any graph artifact is emitted, structural checking has to occur: identifiers must be well formed, links must point to valid units, and relation labels must be allowed. By stopping those failures upstream, the substrate avoids contamination by invalid edges. Operational stability follows from that constraint.

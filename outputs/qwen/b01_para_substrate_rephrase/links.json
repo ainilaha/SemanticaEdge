@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities. Rather than being fused into those identities, document-specific support is kept in provenance records.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "Rather than being fused into those identities, document-specific support is kept in provenance records. The architecture therefore separates stable meaning from source trace.",
+      "relation_type": "supports",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

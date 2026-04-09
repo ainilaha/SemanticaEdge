@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "The text states that 'These statements overlap, yet they are not strictly equivalent,' indicating a relationship between the statement about typed relations and the observation about overlap and equivalence.",
+      "relation_type": "related_to",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    },
+    {
+      "evidence": "The text states that 'These statements overlap, yet they are not strictly equivalent,' indicating a relationship between the statement about better ranking and the observation about overlap and equivalence.",
+      "relation_type": "related_to",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

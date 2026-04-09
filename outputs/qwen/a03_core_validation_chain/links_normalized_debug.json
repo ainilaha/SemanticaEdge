@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "Validation should check unit identifiers, link endpoints, and allowed relation types before graph export. Early validation prevents malformed semantic edges from entering the substrate.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "Early validation prevents malformed semantic edges from entering the substrate. This keeps downstream analysis stable.",
+      "relation_type": "causes",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

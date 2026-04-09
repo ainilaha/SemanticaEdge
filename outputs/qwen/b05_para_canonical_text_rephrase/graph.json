@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "b05_para_canonical_text_rephrase",
+    "title": "b05_para_canonical_text_rephrase"
+  },
+  "links": [
+    {
+      "evidence": "Because the same semantic item is rendered consistently across runs, node reuse becomes more predictable.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "Fragmentation is reduced for the same reason.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "consistent rendering of semantic item across runs increases predictability of node reuse",
+      "description": "Because the same semantic item is consistently rendered across different runs, the reuse of nodes becomes more predictable.",
+      "id": "u2",
+      "label": "Predictable Node Reuse",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "consistent rendering of semantic item reduces fragmentation",
+      "description": "The consistent rendering of the same semantic item across runs also leads to a reduction in fragmentation.",
+      "id": "u3",
+      "label": "Reduced Fragmentation",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "normalization of equivalent mentions into one canonical form creates stable identity",
+      "description": "The process of normalization, where equivalent mentions are converted into a single canonical form, results in the emergence of a stable identity.",
+      "id": "u1",
+      "label": "Stable Identity from Normalization",
+      "unit_type": "observation"
+    }
+  ]
+}

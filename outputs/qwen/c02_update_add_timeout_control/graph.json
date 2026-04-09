@@ -1,0 +1,39 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "c02_update_add_timeout_control",
+    "title": "c02_update_add_timeout_control"
+  },
+  "links": [
+    {
+      "evidence": "The need for timeout control in batch experiments (u2) is supported by the claim that stable timeout settings make repeated evaluation more reliable (u3).",
+      "relation_type": "supports",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "graph update operator applies document to substrate",
+      "description": "A graph update operator U(G, D) applies one document to an existing substrate.",
+      "id": "u1",
+      "label": "Graph Update Operator",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "stable timeout settings make repeated evaluation more reliable",
+      "description": "Stable timeout settings make repeated evaluation more reliable.",
+      "id": "u3",
+      "label": "Stable Timeout Settings",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "batch experiments need timeout control for long-running backend calls",
+      "description": "Batch experiments also need timeout control for long-running backend calls.",
+      "id": "u2",
+      "label": "Timeout Control for Batch Experiments",
+      "unit_type": "observation"
+    }
+  ]
+}

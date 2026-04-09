@@ -1,8 +1,8 @@
 {
   "links": [
     {
-      "evidence": "Validation should fail fast when a link points to a missing unit identifier. Stable graph construction depends on unique unit identifiers and consistent relation typing.",
-      "relation_type": "supports",
+      "evidence": "Validation failing fast when a link points to a missing unit identifier enables stable graph construction, as it ensures that only valid and uniquely identified units are used.",
+      "relation_type": "enables",
       "source_unit_id": "u1",
       "target_unit_id": "u2"
     }

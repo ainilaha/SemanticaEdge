@@ -1,0 +1,33 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 122,
+    "canonical_total_nodes": 130,
+    "new_canonical_edges": 1,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 1,
+    "reused_canonical_nodes": 3
+  },
+  "units": [
+    {
+      "canonical_text": "sav configuration snapshots with outputs supports reproducibility",
+      "matched_canonical_node_id": "g80",
+      "matched_global_node_id": "g127",
+      "node_action": "reused",
+      "normalized_canonical_text": "sav configuration snapshots with outputs supports reproducibility"
+    },
+    {
+      "canonical_text": "sav configuration snapshots adds audit value without changing graph semantics",
+      "matched_canonical_node_id": "g81",
+      "matched_global_node_id": "g128",
+      "node_action": "reused",
+      "normalized_canonical_text": "sav configuration snapshots adds audit value without changing graph semantics"
+    },
+    {
+      "canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export",
+      "matched_canonical_node_id": "g30",
+      "matched_global_node_id": "g77",
+      "node_action": "reused",
+      "normalized_canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export"
+    }
+  ]
+}

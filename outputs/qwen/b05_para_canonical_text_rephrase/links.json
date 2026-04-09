@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "Because the same semantic item is rendered consistently across runs, node reuse becomes more predictable.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "Fragmentation is reduced for the same reason.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    }
+  ]
+}

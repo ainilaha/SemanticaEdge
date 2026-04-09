@@ -121,10 +121,22 @@ Run all sample documents:
 python3 scripts/run_experiment.py --backend qwen --all-samples
 ```
 
+Run the controlled evaluation corpus:
+
+```bash
+python3 scripts/run_experiment.py --backend qwen --dataset controlled
+```
+
 Run repeated stability passes on the same sample set:
 
 ```bash
 python3 scripts/run_experiment.py --backend qwen --all-samples --repeat 2
+```
+
+Run repeated passes on the controlled corpus:
+
+```bash
+python3 scripts/run_experiment.py --backend qwen --dataset controlled --repeat 2
 ```
 
 Use a longer timeout for batch runs if needed:
@@ -138,6 +150,12 @@ Use a custom config or output root:
 
 ```bash
 python3 scripts/run_experiment.py --config configs/default.yaml --output-root outputs --backend qwen --all-samples
+```
+
+Generate diagnostic plots from the latest Qwen summary:
+
+```bash
+python3 scripts/plot_diagnostics.py
 ```
 
 ## Output Layout
@@ -156,6 +174,10 @@ A Qwen run writes artifacts under `outputs/qwen/<document_id>/`:
 Batch and global artifacts:
 - `outputs/qwen/summary.json`: combined batch summary
 - `outputs/qwen/global_graph.json`: backend-specific global graph
+- `outputs/qwen/global_canonical_graph.json`: canonical semantic graph without duplicate semantic edges
+- `outputs/qwen/global_provenance.json`: provenance records for repeated support
+- `outputs/qwen/global_canonical_consolidation_debug.json`: canonical-node consolidation diagnostics
+- `outputs/qwen/plots/*.pdf`: publication-oriented diagnostic plots
 
 ## Design Constraints
 - Backend-specific code stays in `src/backends/`

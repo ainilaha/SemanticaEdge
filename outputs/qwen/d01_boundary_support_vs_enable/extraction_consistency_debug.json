@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "typed edges support retrieval in semantic graph",
+      "original_canonical_text": "typed edges support retrieval in semantic graph",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "typed edges enable retrieval workflows in some systems",
+      "original_canonical_text": "typed edges enable retrieval workflows in some systems",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "two statements are close but not always identical",
+      "original_canonical_text": "two statements are close but not always identical",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "units": [
+    {
+      "canonical_text": "graph update operator applies document to substrate",
+      "description": "A graph update operator U(G, D) applies one document to an existing substrate.",
+      "label": "Graph Update Operator",
+      "source_span": "0-56",
+      "unit_id": "u1",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "operator reuses matching canonical nodes",
+      "description": "The operator should reuse matching canonical nodes and add only genuinely new semantic content.",
+      "label": "Operator Reuses Nodes",
+      "source_span": "57-118",
+      "unit_id": "u2",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "operator adds new semantic content",
+      "description": "The operator should reuse matching canonical nodes and add only genuinely new semantic content.",
+      "label": "Operator Adds New Content",
+      "source_span": "57-118",
+      "unit_id": "u3",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "provenance appended for every supported update",
+      "description": "Provenance is appended for every supported update.",
+      "label": "Provenance Appended",
+      "source_span": "119-159",
+      "unit_id": "u4",
+      "unit_type": "observation"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 112,
+    "canonical_total_nodes": 122,
+    "new_canonical_edges": 1,
+    "new_canonical_nodes": 1,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 2
+  },
+  "units": [
+    {
+      "canonical_text": "query moves along semantically specified connections",
+      "matched_canonical_node_id": "g59",
+      "matched_global_node_id": "g106",
+      "node_action": "reused",
+      "normalized_canonical_text": "query moves along semantically specified connections"
+    },
+    {
+      "assigned_global_node_id": "g172",
+      "canonical_text": "graph-based retrieval becomes more dependable when relations are typed",
+      "matched_canonical_node_id": "g125",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "graph-based retrieval becomes more dependable when relations are typed"
+    },
+    {
+      "canonical_text": "representation behavior is easier to explain",
+      "matched_canonical_node_id": "g60",
+      "matched_global_node_id": "g107",
+      "node_action": "reused",
+      "normalized_canonical_text": "representation behavior is easier to explain"
+    }
+  ]
+}

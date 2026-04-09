@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-d690ad23-0850-91d5-8b48-b566107f895c",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"canonical text field normalizes semantically equivalent mentions\",\n      \"label\": \"Canonical Text Field Normalization\",\n      \"description\": \"A canonical text field is used to normalize semantically equivalent mentions, ensuring that different phrasings of the same concept are treated uniformly.\",\n      \"source_span\": \"A canonical text field normalizes semantically equivalent mentions.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"alias handling maps minor wording variants onto same canonical node\",\n      \"label\": \"Alias Handling\",\n      \"description\": \"Alias handling is a method that maps minor wording variants onto the same canonical node, provided that the meaning is preserved.\",\n      \"source_span\": \"Alias handling should map minor wording variants onto the same canonical node when meaning is preserved.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"update adds practical reuse rule\",\n      \"label\": \"Update Adds Reuse Rule\",\n      \"description\": \"The update introduces a practical reuse rule, which likely enhances the efficiency and consistency of the system.\",\n      \"source_span\": \"This update adds a practical reuse rule.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1775725746,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 285,
+    "prompt_tokens": 1366,
+    "total_tokens": 1651,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}

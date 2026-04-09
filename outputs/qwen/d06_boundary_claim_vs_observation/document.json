@@ -1,0 +1,44 @@
+{
+  "document_id": "d06_boundary_claim_vs_observation",
+  "links": [
+    {
+      "evidence": "A claim may interpret that observation.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "A claim may interpret that observation.",
+      "relation_type": "describes",
+      "source_unit_id": "u2",
+      "target_unit_id": "u1"
+    }
+  ],
+  "title": "d06_boundary_claim_vs_observation",
+  "units": [
+    {
+      "canonical_text": "observation records what was seen in source",
+      "description": "An observation captures the details of what was observed in a given source.",
+      "label": "Observation Recording",
+      "source_span": "0-29",
+      "unit_id": "u1",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "claim interprets observation",
+      "description": "A claim provides an interpretation or analysis of the recorded observation.",
+      "label": "Claim Interpretation",
+      "source_span": "34-60",
+      "unit_id": "u2",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "units often connect but should not always merge",
+      "description": "Observations and claims are often connected, but they should remain separate in some cases.",
+      "label": "Unit Connection and Merging",
+      "source_span": "65-107",
+      "unit_id": "u3",
+      "unit_type": "observation"
+    }
+  ]
+}

@@ -1,1 +1,1 @@
-A validated graph of linked units can support incremental wiki building. Pages can be composed from connected propositions instead of raw passages alone. That keeps the wiki tied to evidence.
+Incremental wiki authoring can be driven by a graph whose units have already been validated and connected. In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone. The wiki remains anchored to evidence through that arrangement.

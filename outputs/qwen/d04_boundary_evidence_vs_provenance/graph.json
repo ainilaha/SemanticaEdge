@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "d04_boundary_evidence_vs_provenance",
+    "title": "d04_boundary_evidence_vs_provenance"
+  },
+  "links": [
+    {
+      "evidence": "Evidence is a textual justification for a relation or unit. The terms are close, but they should remain distinct.",
+      "relation_type": "supports",
+      "source": "u1",
+      "target": "u3"
+    },
+    {
+      "evidence": "Provenance is the record that stores where that evidence came from. The terms are close, but they should remain distinct.",
+      "relation_type": "supports",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "evidence is textual justification for relation or unit",
+      "description": "Defines evidence as a textual justification for a relation or unit.",
+      "id": "u1",
+      "label": "Evidence as Justification",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_text": "provenance records source of evidence",
+      "description": "Describes provenance as the record that stores where the evidence came from.",
+      "id": "u2",
+      "label": "Provenance as Record",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_text": "terms are close but distinct",
+      "description": "Claims that the terms 'evidence' and 'provenance' are close in meaning but should remain distinct.",
+      "id": "u3",
+      "label": "Distinct Terms",
+      "unit_type": "claim"
+    }
+  ]
+}

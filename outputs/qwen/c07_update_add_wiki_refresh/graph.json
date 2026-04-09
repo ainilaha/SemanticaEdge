@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "c07_update_add_wiki_refresh",
+    "title": "c07_update_add_wiki_refresh"
+  },
+  "links": [
+    {
+      "evidence": "The method of using linked semantic units to support the incremental building of a wiki enables the observation that when a node is reused, it may gain new provenance.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "The observation that when a node is reused, it may gain new provenance supports the claim that provenance updates are important even if the canonical structure remains the same.",
+      "relation_type": "supports",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "linked semantic units support incremental wiki construction",
+      "description": "The method of using linked semantic units to support the incremental building of a wiki.",
+      "id": "u1",
+      "label": "Linked Semantic Units for Wiki Construction",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "provenance updates matter even when canonical structure stays unchanged",
+      "description": "Claim that provenance updates are important even if the canonical structure remains the same.",
+      "id": "u3",
+      "label": "Importance of Provenance Updates",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "reused node gains new provenance",
+      "description": "Observation that when a node is reused, it may gain new provenance.",
+      "id": "u2",
+      "label": "Node Provenance Update",
+      "unit_type": "observation"
+    }
+  ]
+}

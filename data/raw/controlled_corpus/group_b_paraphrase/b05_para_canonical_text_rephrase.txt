@@ -1,1 +1,1 @@
-Canonical text helps normalize equivalent mentions into the same node. Repeated runs become more deterministic when the text form is stable. Node duplication drops as a result.
+Stable identity emerges from the normalization of equivalent mentions into one canonical form. Because the same semantic item is rendered consistently across runs, node reuse becomes more predictable. Fragmentation is reduced for the same reason.

@@ -1,0 +1,44 @@
+{
+  "document_id": "b01_para_substrate_rephrase",
+  "links": [
+    {
+      "evidence": "Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities. Rather than being fused into those identities, document-specific support is kept in provenance records.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "Rather than being fused into those identities, document-specific support is kept in provenance records. The architecture therefore separates stable meaning from source trace.",
+      "relation_type": "supports",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ],
+  "title": "b01_para_substrate_rephrase",
+  "units": [
+    {
+      "canonical_text": "document-specific support is kept in provenance records",
+      "description": "Rather than being fused into those identities, document-specific support is kept in provenance records.",
+      "label": "Document-Specific Support",
+      "source_span": "Rather than being fused into those identities, document-specific support is kept in provenance records.",
+      "unit_id": "u2",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "reusability is easier to assess with persistent graph identities",
+      "description": "Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities.",
+      "label": "Reusability Assessment",
+      "source_span": "Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities.",
+      "unit_id": "u1",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "architecture separates stable meaning from source trace",
+      "description": "The architecture therefore separates stable meaning from source trace.",
+      "label": "Architecture Separation",
+      "source_span": "The architecture therefore separates stable meaning from source trace.",
+      "unit_id": "u3",
+      "unit_type": "observation"
+    }
+  ]
+}

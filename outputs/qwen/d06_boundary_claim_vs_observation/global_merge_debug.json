@@ -1,0 +1,33 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 138,
+    "canonical_total_nodes": 141,
+    "new_canonical_edges": 1,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 3
+  },
+  "units": [
+    {
+      "canonical_text": "observation records what was seen in source",
+      "matched_canonical_node_id": "g110",
+      "matched_global_node_id": "g157",
+      "node_action": "reused",
+      "normalized_canonical_text": "observation records what was seen in source"
+    },
+    {
+      "canonical_text": "claim interprets observation",
+      "matched_canonical_node_id": "g109",
+      "matched_global_node_id": "g156",
+      "node_action": "reused",
+      "normalized_canonical_text": "claim interprets observation"
+    },
+    {
+      "canonical_text": "units often connect but should not always merge",
+      "matched_canonical_node_id": "g111",
+      "matched_global_node_id": "g158",
+      "node_action": "reused",
+      "normalized_canonical_text": "units often connect but should not always merge"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "units": [
+    {
+      "canonical_text": "evidence is textual justification for relation or unit",
+      "description": "Defines evidence as a textual justification for a relation or unit.",
+      "label": "Evidence as Justification",
+      "source_span": "Evidence is a textual justification for a relation or unit.",
+      "unit_id": "u1",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_text": "provenance records source of evidence",
+      "description": "Describes provenance as the record that stores where the evidence came from.",
+      "label": "Provenance as Record",
+      "source_span": "Provenance is the record that stores where that evidence came from.",
+      "unit_id": "u2",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_text": "terms are close but distinct",
+      "description": "Claims that the terms 'evidence' and 'provenance' are close in meaning but should remain distinct.",
+      "label": "Distinct Terms",
+      "source_span": "The terms are close, but they should remain distinct.",
+      "unit_id": "u3",
+      "unit_type": "claim"
+    }
+  ]
+}

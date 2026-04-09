@@ -2,8 +2,8 @@
   "document_id": "sample5",
   "links": [
     {
-      "evidence": "Validation should fail fast when a link points to a missing unit identifier. Stable graph construction depends on unique unit identifiers and consistent relation typing.",
-      "relation_type": "supports",
+      "evidence": "Validation failing fast when a link points to a missing unit identifier enables stable graph construction, as it ensures that only valid and uniquely identified units are used.",
+      "relation_type": "enables",
       "source_unit_id": "u1",
       "target_unit_id": "u2"
     }
@@ -11,20 +11,20 @@
   "title": "sample5",
   "units": [
     {
-      "canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing",
-      "description": "Stable graph construction relies on having unique unit identifiers and consistent relation types.",
-      "label": "Stable Graph Construction Requirements",
-      "source_span": "Stable graph construction depends on unique unit identifiers and consistent relation typing.",
-      "unit_id": "u2",
-      "unit_type": "observation"
+      "canonical_text": "validation fails fast when link points to missing unit identifier",
+      "description": "Validation should fail fast when a link points to a missing unit identifier.",
+      "label": "Fast Failing Validation",
+      "source_span": "0-56",
+      "unit_id": "u1",
+      "unit_type": "method"
     },
     {
-      "canonical_text": "validation fails fast when link points to missing unit identifier",
-      "description": "Validation should quickly fail if a link points to a missing unit identifier.",
-      "label": "Fast Validation on Missing Unit Identifier",
-      "source_span": "Validation should fail fast when a link points on a missing unit identifier.",
-      "unit_id": "u1",
-      "unit_type": "claim"
+      "canonical_text": "stable graph construction depends on unique unit identifiers and consistent relation typing",
+      "description": "Stable graph construction depends on unique unit identifiers and consistent relation typing.",
+      "label": "Stable Graph Construction Dependency",
+      "source_span": "57-138",
+      "unit_id": "u2",
+      "unit_type": "observation"
     }
   ]
 }

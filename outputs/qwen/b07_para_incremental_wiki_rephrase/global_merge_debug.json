@@ -1,0 +1,35 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 118,
+    "canonical_total_nodes": 128,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 2,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 1
+  },
+  "units": [
+    {
+      "assigned_global_node_id": "g177",
+      "canonical_text": "graph drives incremental wiki authoring",
+      "matched_canonical_node_id": "g130",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "graph drives incremental wiki authoring"
+    },
+    {
+      "canonical_text": "wiki remains anchored to evidence through arrangement",
+      "matched_canonical_node_id": "g70",
+      "matched_global_node_id": "g117",
+      "node_action": "reused",
+      "normalized_canonical_text": "wiki remains anchored to evidence through arrangement"
+    },
+    {
+      "assigned_global_node_id": "g178",
+      "canonical_text": "pages assemble from proposition clusters",
+      "matched_canonical_node_id": "g131",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "pages assemble from proposition clusters"
+    }
+  ]
+}

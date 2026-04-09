@@ -1,0 +1,33 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 121,
+    "canonical_total_nodes": 130,
+    "new_canonical_edges": 0,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 3
+  },
+  "units": [
+    {
+      "canonical_text": "canonical semantic substrate stores normalized propositions as stable graph nodes",
+      "matched_canonical_node_id": "g21",
+      "matched_global_node_id": "g68",
+      "node_action": "reused",
+      "normalized_canonical_text": "canonical semantic substrate stores normalized propositions as stable graph nodes"
+    },
+    {
+      "canonical_text": "graph metrics summarize how reuse changes over time",
+      "matched_canonical_node_id": "g77",
+      "matched_global_node_id": "g124",
+      "node_action": "reused",
+      "normalized_canonical_text": "graph metrics summarize how reuse changes over time"
+    },
+    {
+      "canonical_text": "node reuse rate is useful metric for incremental evaluation",
+      "matched_canonical_node_id": "g76",
+      "matched_global_node_id": "g123",
+      "node_action": "reused",
+      "normalized_canonical_text": "node reuse rate is useful metric for incremental evaluation"
+    }
+  ]
+}

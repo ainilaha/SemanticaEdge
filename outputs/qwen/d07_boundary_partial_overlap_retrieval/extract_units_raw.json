@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-302d8616-0cff-9401-8fd4-ea05984825d6",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"typed relations improve retrieval from substrate\",\n      \"label\": \"Typed Relations and Retrieval\",\n      \"description\": \"The use of typed relations enhances the ability to retrieve information from a given substrate.\",\n      \"source_span\": \"0-43\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"better ranking improves retrieval outcomes\",\n      \"label\": \"Ranking and Retrieval Outcomes\",\n      \"description\": \"Improving the ranking mechanism can lead to better results in retrieval processes.\",\n      \"source_span\": \"45-87\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"statements overlap but are not strictly equivalent\",\n      \"label\": \"Overlap and Equivalence\",\n      \"description\": \"The statements about typed relations and better ranking have some overlap, but they are not exactly the same in meaning.\",\n      \"source_span\": \"89-136\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1775726074,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 248,
+    "prompt_tokens": 1357,
+    "total_tokens": 1605,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}

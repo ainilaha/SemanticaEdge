@@ -1,0 +1,58 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "b08_para_provenance_rephrase",
+    "title": "b08_para_provenance_rephrase"
+  },
+  "links": [
+    {
+      "evidence": "The text states that the canonical relation should not carry the documentary justification, and this is supported by the observation that several sources may warrant the same semantic connection, implying that justification should be handled separately.",
+      "relation_type": "supports",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "The observation that several sources may warrant the same semantic connection enables the method of handling justification as provenance, as it suggests a need for a more flexible and separate system to track justifications over time.",
+      "relation_type": "enables",
+      "source": "u2",
+      "target": "u3"
+    },
+    {
+      "evidence": "Handling justification as provenance causes historical support to be preserved cleanly when the semantic edge and its source trail are separated, as stated in the text.",
+      "relation_type": "causes",
+      "source": "u3",
+      "target": "u4"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "canonical relation should not carry documentary justification",
+      "description": "The canonical relation itself should not carry the documentary justification.",
+      "id": "u1",
+      "label": "Canonical Relation and Justification",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "historical support is preserved cleanly with separation of semantic edge and source trail",
+      "description": "Historical support is preserved cleanly when the semantic edge and its source trail are separated.",
+      "id": "u4",
+      "label": "Preservation of Historical Support",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "several sources may warrant same semantic connection",
+      "description": "Over time, several sources may warrant the same semantic connection, so that justification is better handled as provenance.",
+      "id": "u2",
+      "label": "Multiple Sources for Semantic Connection",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "justification is better handled as provenance",
+      "description": "so that justification is better handled as provenance. Historical support is preserved cleanly when the semantic edge and its source trail are separated.",
+      "id": "u3",
+      "label": "Handling Justification as Provenance",
+      "unit_type": "method"
+    }
+  ]
+}

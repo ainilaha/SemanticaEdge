@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "consistent rendering of semantic item across runs increases predictability of node reuse",
+      "original_canonical_text": "consistent rendering of semantic item across runs increases predictability of node reuse",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "consistent rendering of semantic item reduces fragmentation",
+      "original_canonical_text": "consistent rendering of semantic item reduces fragmentation",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "normalization of equivalent mentions into one canonical form creates stable identity",
+      "original_canonical_text": "normalization of equivalent mentions into one canonical form creates stable identity",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    }
+  ]
+}

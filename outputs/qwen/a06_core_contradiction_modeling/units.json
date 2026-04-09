@@ -1,0 +1,28 @@
+{
+  "units": [
+    {
+      "canonical_text": "explicit contradiction edge is easier to audit than vague association",
+      "description": "An explicit contradiction edge is more straightforward to audit compared to a vague association.",
+      "label": "Auditability of Explicit Contradiction",
+      "source_span": "An explicit contradiction edge is easier to audit than a vague association.",
+      "unit_id": "u2",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "contradictions between units should be represented explicitly",
+      "description": "The text claims that contradictions between units need to be made explicit.",
+      "label": "Explicit Contradiction Representation",
+      "source_span": "Contradictions between units should be represented explicitly.",
+      "unit_id": "u1",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "explicit representation helps validation and review",
+      "description": "The explicit representation of contradictions aids in the processes of validation and review.",
+      "label": "Benefit of Explicit Representation",
+      "source_span": "This helps validation and review.",
+      "unit_id": "u3",
+      "unit_type": "claim"
+    }
+  ]
+}

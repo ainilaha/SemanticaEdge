@@ -1,0 +1,33 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 104,
+    "canonical_total_nodes": 119,
+    "new_canonical_edges": 0,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 3
+  },
+  "units": [
+    {
+      "canonical_text": "evidence remains attached to provenance records",
+      "matched_canonical_node_id": "g41",
+      "matched_global_node_id": "g88",
+      "node_action": "reused",
+      "normalized_canonical_text": "evidence remains attached to provenance records"
+    },
+    {
+      "canonical_text": "provenance preserves trace without duplicating semantic structure",
+      "matched_canonical_node_id": "g43",
+      "matched_global_node_id": "g90",
+      "node_action": "reused",
+      "normalized_canonical_text": "provenance preserves trace without duplicating semantic structure"
+    },
+    {
+      "canonical_text": "canonical relation supported by multiple documents",
+      "matched_canonical_node_id": "g42",
+      "matched_global_node_id": "g89",
+      "node_action": "reused",
+      "normalized_canonical_text": "canonical relation supported by multiple documents"
+    }
+  ]
+}

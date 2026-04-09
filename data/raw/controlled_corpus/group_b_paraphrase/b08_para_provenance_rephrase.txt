@@ -1,1 +1,1 @@
-Document evidence should be stored as provenance rather than inside the canonical semantic edge. One relation may be justified by several documents over time. Separate provenance preserves that history cleanly.
+The canonical relation itself should not carry the documentary justification. Over time, several sources may warrant the same semantic connection, so that justification is better handled as provenance. Historical support is preserved cleanly when the semantic edge and its source trail are separated.

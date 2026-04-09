@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "c08_update_add_multi_source_support",
+    "title": "c08_update_add_multi_source_support"
+  },
+  "links": [
+    {
+      "evidence": "Evidence should remain attached to provenance records rather than canonical edges. A canonical relation may accumulate support from multiple sources over time.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "A canonical relation may accumulate support from multiple sources over time. Multi-source support strengthens confidence without adding duplicate edges.",
+      "relation_type": "causes",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "evidence remains attached to provenance records",
+      "description": "Evidence should remain attached to provenance records rather than canonical edges.",
+      "id": "u1",
+      "label": "Evidence Attachment",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "multi-source support strengthens confidence without adding duplicate edges",
+      "description": "Multi-source support strengthens confidence without adding duplicate edges.",
+      "id": "u3",
+      "label": "Multi-Source Confidence",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "canonical relation accumulates support from multiple sources",
+      "description": "A canonical relation may accumulate support from multiple sources over time.",
+      "id": "u2",
+      "label": "Canonical Relation Support",
+      "unit_type": "observation"
+    }
+  ]
+}

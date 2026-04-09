@@ -1,0 +1,35 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 106,
+    "canonical_total_nodes": 121,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 2,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 1
+  },
+  "units": [
+    {
+      "assigned_global_node_id": "g170",
+      "canonical_text": "document-specific support is kept in provenance records",
+      "matched_canonical_node_id": "g123",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "document-specific support is kept in provenance records"
+    },
+    {
+      "assigned_global_node_id": "g171",
+      "canonical_text": "reusability is easier to assess with persistent graph identities",
+      "matched_canonical_node_id": "g124",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "reusability is easier to assess with persistent graph identities"
+    },
+    {
+      "canonical_text": "architecture separates stable meaning from source trace",
+      "matched_canonical_node_id": "g46",
+      "matched_global_node_id": "g93",
+      "node_action": "reused",
+      "normalized_canonical_text": "architecture separates stable meaning from source trace"
+    }
+  ]
+}

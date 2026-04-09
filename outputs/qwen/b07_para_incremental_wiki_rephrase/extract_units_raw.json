@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-c4fff536-f14c-9066-b114-8066a8ec4924",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"graph drives incremental wiki authoring\",\n      \"label\": \"Graph-Driven Wiki Authoring\",\n      \"description\": \"Incremental wiki authoring can be driven by a graph whose units have already been validated and connected.\",\n      \"source_span\": \"0-56\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"pages assemble from proposition clusters\",\n      \"label\": \"Page Assembly from Propositions\",\n      \"description\": \"In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone.\",\n      \"source_span\": \"57-124\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"wiki remains anchored to evidence through arrangement\",\n      \"label\": \"Wiki Anchored to Evidence\",\n      \"description\": \"The wiki remains anchored to evidence through that arrangement.\",\n      \"source_span\": \"125-169\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1775725561,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 248,
+    "prompt_tokens": 1380,
+    "total_tokens": 1628,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}

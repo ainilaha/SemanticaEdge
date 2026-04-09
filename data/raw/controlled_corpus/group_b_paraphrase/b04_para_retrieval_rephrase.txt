@@ -1,1 +1,1 @@
-Typed relations make graph retrieval more reliable. Queries can traverse supported semantic links instead of using loose paragraph overlap. This improves interpretability.
+Graph-based retrieval becomes more dependable once relations are typed. Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections. The result is a representation whose behavior is easier to explain.

@@ -1,1 +1,1 @@
-The update step U(G, D) should merge a new document into the current graph. Existing canonical nodes should be reused whenever the same proposition already exists. Only new semantics should create new substrate structure.
+When a document is introduced through U(G, D), the substrate is not rebuilt from nothing. Material already present in canonical form should be matched and retained, whereas only genuinely novel meaning warrants additional structure. Every accepted update still leaves a provenance trace.

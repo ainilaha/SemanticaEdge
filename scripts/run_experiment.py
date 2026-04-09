@@ -23,6 +23,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--backend", choices=["gpt", "qwen"], default=None)
     parser.add_argument("--input", type=Path, help="Path to a raw text document.")
     parser.add_argument("--all-samples", action="store_true", help="Run all sample documents under the configured data root.")
+    parser.add_argument(
+        "--dataset",
+        choices=["controlled"],
+        default=None,
+        help="Select a predefined dataset root. `controlled` uses data/raw/controlled_corpus/.",
+    )
     parser.add_argument("--repeat", type=int, default=1, help="Repeat the same input set multiple times.")
     parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     parser.add_argument("--output-root", type=Path, default=None)
@@ -38,8 +44,8 @@ def main() -> int:
 
     if args.repeat < 1:
         raise SystemExit("--repeat must be at least 1.")
-    if not args.all_samples and args.input is None:
-        raise SystemExit("Provide --input or use --all-samples.")
+    if args.dataset is None and not args.all_samples and args.input is None:
+        raise SystemExit("Provide --input, use --all-samples, or set --dataset controlled.")
 
     if backend_name == "qwen":
         backend = QwenBackend(
@@ -54,7 +60,7 @@ def main() -> int:
         backend = GPTBackend(model_name=config.model_name)
 
     runner = PipelineRunner(backend=backend, prompt_root=config.prompt_root)
-    base_input_paths = _resolve_input_paths(args.input, config.data_root, args.all_samples)
+    base_input_paths = _resolve_input_paths(args.input, config.data_root, args.all_samples, args.dataset)
 
     results: list[dict[str, object]] = []
     had_failures = False
@@ -135,8 +141,16 @@ def main() -> int:
     return 1 if had_failures else 0
 
 
-def _resolve_input_paths(input_path: Path | None, data_root: Path, all_samples: bool) -> list[Path]:
+def _resolve_input_paths(
+    input_path: Path | None,
+    data_root: Path,
+    all_samples: bool,
+    dataset: str | None,
+) -> list[Path]:
     """Resolve one or many input paths for the experiment run."""
+    if dataset == "controlled":
+        controlled_root = Path("data/raw/controlled_corpus")
+        return sorted(path for path in controlled_root.rglob("*.txt") if path.is_file())
     if all_samples:
         return sorted(path for path in data_root.glob("*.txt") if path.is_file())
     if input_path is None:

@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-c2347050-a3c9-9e1c-ba84-9686b0c2af7e",
+  "id": "chatcmpl-6453201b-270e-9e42-89ae-d5756d88b44c",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"canonical text field normalizes semantically equivalent mentions\",\n      \"label\": \"Canonical Text Field Normalization\",\n      \"description\": \"A canonical text field is used to normalize different mentions that refer to the same concept, making them consistent.\",\n      \"source_span\": \"A canonical text field helps normalize semantically equivalent mentions\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"normalization improves stable graph nodes\",\n      \"label\": \"Normalization Improves Graph Nodes\",\n      \"description\": \"The normalization of semantically equivalent mentions leads to an improvement in the stability of graph nodes, even with varied wording in the source document.\",\n      \"source_span\": \"This improves stable graph nodes even when the source document uses varied wording for the same concept\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"canonical text field normalizes semantically equivalent mentions\",\n      \"label\": \"Canonical Text Field Normalization\",\n      \"description\": \"A canonical text field is used to normalize different mentions that refer to the same concept, making them consistent.\",\n      \"source_span\": \"A canonical text field helps normalize semantically equivalent mentions\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"normalization improves stable graph nodes\",\n      \"label\": \"Normalization Improves Graph Stability\",\n      \"description\": \"The normalization of semantically equivalent mentions leads to more stable graph nodes, even with varied wording in the source document.\",\n      \"source_span\": \"This improves stable graph nodes even when the source document uses varied wording for the same concept\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1775666447,
+  "created": 1775723559,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 201,
+    "completion_tokens": 197,
     "prompt_tokens": 1359,
-    "total_tokens": 1560,
+    "total_tokens": 1556,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

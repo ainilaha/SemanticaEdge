@@ -1,0 +1,36 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 135,
+    "canonical_total_nodes": 139,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 3,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 0
+  },
+  "units": [
+    {
+      "assigned_global_node_id": "g187",
+      "canonical_text": "node reuse",
+      "matched_canonical_node_id": "g140",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "node reuse"
+    },
+    {
+      "assigned_global_node_id": "g188",
+      "canonical_text": "reuse and equivalence are connected",
+      "matched_canonical_node_id": "g141",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "reuse and equivalence are connected"
+    },
+    {
+      "assigned_global_node_id": "g189",
+      "canonical_text": "semantic equivalence",
+      "matched_canonical_node_id": "g142",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "semantic equivalence"
+    }
+  ]
+}

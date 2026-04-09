@@ -10,18 +10,10 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
-      "original_canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
+      "normalized_canonical_text": "semantic unit describes concept observation method causal claim",
+      "original_canonical_text": "semantic unit describes concept observation method causal claim",
       "reason": "unique_unit",
-      "unit_id": "u1"
-    },
-    {
-      "action": "kept",
-      "merged_into_unit_id": null,
-      "normalized_canonical_text": "link units with explicit relation types supports retrieval, auditing, and incremental wiki construction",
-      "original_canonical_text": "link units with explicit relation types supports retrieval, auditing, and incremental wiki construction",
-      "reason": "unique_unit",
-      "unit_id": "u3"
+      "unit_id": "u2"
     },
     {
       "action": "kept",
@@ -34,6 +26,14 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
+      "normalized_canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
+      "original_canonical_text": "semantic knowledge systems benefit from decomposing scientific claims into small typed semantic units",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
       "normalized_canonical_text": "strict JSON outputs reduce downstream parsing errors",
       "original_canonical_text": "strict JSON outputs reduce downstream parsing errors",
       "reason": "unique_unit",
@@ -42,10 +42,10 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "semantic unit describes concept, observation, method, or causal claim",
-      "original_canonical_text": "semantic unit describes concept, observation, method, or causal claim",
+      "normalized_canonical_text": "link units with explicit relation types supports retrieval auditing incremental wiki construction",
+      "original_canonical_text": "link units with explicit relation types supports retrieval auditing incremental wiki construction",
       "reason": "unique_unit",
-      "unit_id": "u2"
+      "unit_id": "u3"
     }
   ]
 }

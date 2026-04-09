@@ -1,0 +1,47 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 106,
+    "canonical_total_nodes": 121,
+    "new_canonical_edges": 0,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 4,
+    "reused_canonical_nodes": 5
+  },
+  "units": [
+    {
+      "canonical_text": "accepted update leaves provenance trace",
+      "matched_canonical_node_id": "g47",
+      "matched_global_node_id": "g94",
+      "node_action": "reused",
+      "normalized_canonical_text": "accepted update leaves provenance trace"
+    },
+    {
+      "canonical_text": "material in canonical form matched and retained",
+      "matched_canonical_node_id": "g48",
+      "matched_global_node_id": "g95",
+      "node_action": "reused",
+      "normalized_canonical_text": "material in canonical form matched and retained"
+    },
+    {
+      "canonical_text": "substrate not rebuilt from nothing",
+      "matched_canonical_node_id": "g49",
+      "matched_global_node_id": "g96",
+      "node_action": "reused",
+      "normalized_canonical_text": "substrate not rebuilt from nothing"
+    },
+    {
+      "canonical_text": "document introduced through U(G, D)",
+      "matched_canonical_node_id": "g50",
+      "matched_global_node_id": "g97",
+      "node_action": "reused",
+      "normalized_canonical_text": "document introduced through u(g, d)"
+    },
+    {
+      "canonical_text": "novel meaning warrants additional structure",
+      "matched_canonical_node_id": "g51",
+      "matched_global_node_id": "g98",
+      "node_action": "reused",
+      "normalized_canonical_text": "novel meaning warrants additional structure"
+    }
+  ]
+}

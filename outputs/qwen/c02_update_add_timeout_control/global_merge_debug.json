@@ -1,0 +1,33 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 121,
+    "canonical_total_nodes": 130,
+    "new_canonical_edges": 0,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 1,
+    "reused_canonical_nodes": 3
+  },
+  "units": [
+    {
+      "canonical_text": "graph update operator applies document to substrate",
+      "matched_canonical_node_id": "g24",
+      "matched_global_node_id": "g71",
+      "node_action": "reused",
+      "normalized_canonical_text": "graph update operator applies document to substrate"
+    },
+    {
+      "canonical_text": "stable timeout settings make repeated evaluation more reliable",
+      "matched_canonical_node_id": "g78",
+      "matched_global_node_id": "g125",
+      "node_action": "reused",
+      "normalized_canonical_text": "stable timeout settings make repeated evaluation more reliable"
+    },
+    {
+      "canonical_text": "batch experiments need timeout control for long-running backend calls",
+      "matched_canonical_node_id": "g79",
+      "matched_global_node_id": "g126",
+      "node_action": "reused",
+      "normalized_canonical_text": "batch experiments need timeout control for long-running backend calls"
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-106f9b7f-b5ca-9f78-9014-bf7fbd425b30",
+  "id": "chatcmpl-133f6d9f-f101-9e1c-8ecd-c0e8a9ac8687",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"supports\",\n      \"evidence\": \"Validation should fail fast when a link points to a missing unit identifier. Stable graph construction depends on unique unit identifiers and consistent relation typing.\"\n    }\n  ]\n}",
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"Validation failing fast when a link points to a missing unit identifier enables stable graph construction, as it ensures that only valid and uniquely identified units are used.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1775666489,
+  "created": 1775723593,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 74,
-    "prompt_tokens": 699,
-    "total_tokens": 773,
+    "completion_tokens": 78,
+    "prompt_tokens": 679,
+    "total_tokens": 757,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

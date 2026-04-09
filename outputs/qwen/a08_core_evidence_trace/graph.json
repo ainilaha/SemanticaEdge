@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "a08_core_evidence_trace",
+    "title": "a08_core_evidence_trace"
+  },
+  "links": [
+    {
+      "evidence": "Evidence should remain attached to provenance records rather than canonical edges. Provenance preserves that trace without duplicating semantic structure.",
+      "relation_type": "supports",
+      "source": "u1",
+      "target": "u3"
+    },
+    {
+      "evidence": "The same canonical relation may be supported by multiple documents. Provenance preserves that trace without duplicating semantic structure.",
+      "relation_type": "supports",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "evidence remains attached to provenance records",
+      "description": "Evidence should remain attached to provenance records rather than canonical edges.",
+      "id": "u1",
+      "label": "Evidence and Provenance Records",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "provenance preserves trace without duplicating semantic structure",
+      "description": "Provenance preserves that trace without duplicating semantic structure.",
+      "id": "u3",
+      "label": "Provenance and Trace Preservation",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "canonical relation supported by multiple documents",
+      "description": "The same canonical relation may be supported by multiple documents.",
+      "id": "u2",
+      "label": "Canonical Relation Support",
+      "unit_type": "observation"
+    }
+  ]
+}

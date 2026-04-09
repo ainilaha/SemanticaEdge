@@ -1,0 +1,10 @@
+{
+  "links": [
+    {
+      "evidence": "Separate provenance records keep document-level evidence outside the canonical node layer. This separation makes graph reuse easier to evaluate.",
+      "relation_type": "enables",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

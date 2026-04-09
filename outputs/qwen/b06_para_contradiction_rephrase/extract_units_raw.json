@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-5eff2247-5253-9024-a3c6-82913572d10a",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"graph encodes conflict overtly\",\n      \"label\": \"Conflict Encoding in Graph\",\n      \"description\": \"The graph should explicitly encode conflicts between semantic units rather than leaving them implicit.\",\n      \"source_span\": \"If two semantic units are in conflict, the graph should encode that conflict overtly rather than leaving it implicit in a generic association.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"explicit representation is more auditable\",\n      \"label\": \"Audibility of Explicit Representation\",\n      \"description\": \"Explicit representation of conflicts in the graph makes it more auditable.\",\n      \"source_span\": \"Such explicit representation is more auditable.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"review becomes easier once contradiction is modeled directly\",\n      \"label\": \"Easier Review with Direct Contradiction Modeling\",\n      \"description\": \"Review processes become easier when contradictions are directly modeled in the graph.\",\n      \"source_span\": \"Review therefore becomes easier once contradiction is modeled directly.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1775725528,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 267,
+    "prompt_tokens": 1374,
+    "total_tokens": 1641,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}

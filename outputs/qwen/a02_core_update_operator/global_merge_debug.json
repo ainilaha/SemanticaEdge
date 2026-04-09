@@ -1,0 +1,42 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 100,
+    "canonical_total_nodes": 116,
+    "new_canonical_edges": 3,
+    "new_canonical_nodes": 2,
+    "new_provenance_records": 3,
+    "reused_canonical_nodes": 2
+  },
+  "units": [
+    {
+      "canonical_text": "graph update operator applies document to substrate",
+      "matched_canonical_node_id": "g24",
+      "matched_global_node_id": "g71",
+      "node_action": "reused",
+      "normalized_canonical_text": "graph update operator applies document to substrate"
+    },
+    {
+      "assigned_global_node_id": "g165",
+      "canonical_text": "provenance appended for every supported update",
+      "matched_canonical_node_id": "g118",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "provenance appended for every supported update"
+    },
+    {
+      "assigned_global_node_id": "g166",
+      "canonical_text": "operator adds new semantic content",
+      "matched_canonical_node_id": "g119",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "operator adds new semantic content"
+    },
+    {
+      "canonical_text": "operator reuses matching canonical nodes",
+      "matched_canonical_node_id": "g26",
+      "matched_global_node_id": "g73",
+      "node_action": "reused",
+      "normalized_canonical_text": "operator reuses matching canonical nodes"
+    }
+  ]
+}

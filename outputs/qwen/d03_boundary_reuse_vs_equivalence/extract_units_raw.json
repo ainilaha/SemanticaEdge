@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-d268785e-cb2c-998a-871f-5734d1ac1f5c",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"concept\",\n      \"canonical_text\": \"node reuse\",\n      \"label\": \"Node Reuse\",\n      \"description\": \"The system chose an existing canonical node.\",\n      \"source_span\": \"Node reuse means the system chose an existing canonical node.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"concept\",\n      \"canonical_text\": \"semantic equivalence\",\n      \"label\": \"Semantic Equivalence\",\n      \"description\": \"Two expressions have the same meaning.\",\n      \"source_span\": \"Semantic equivalence means two expressions have the same meaning.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"reuse and equivalence are connected\",\n      \"label\": \"Connection Between Reuse and Equivalence\",\n      \"description\": \"Reuse and semantic equivalence are related, but they are not the same claim.\",\n      \"source_span\": \"Reuse and equivalence are connected, but they are not the same claim.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1775725946,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 231,
+    "prompt_tokens": 1366,
+    "total_tokens": 1597,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 121,
+    "canonical_total_nodes": 130,
+    "new_canonical_edges": 3,
+    "new_canonical_nodes": 2,
+    "new_provenance_records": 3,
+    "reused_canonical_nodes": 2
+  },
+  "units": [
+    {
+      "canonical_text": "canonical relation should not carry documentary justification",
+      "matched_canonical_node_id": "g72",
+      "matched_global_node_id": "g119",
+      "node_action": "reused",
+      "normalized_canonical_text": "canonical relation should not carry documentary justification"
+    },
+    {
+      "assigned_global_node_id": "g179",
+      "canonical_text": "historical support is preserved cleanly with separation of semantic edge and source trail",
+      "matched_canonical_node_id": "g132",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "historical support is preserved cleanly with separation of semantic edge and source trail"
+    },
+    {
+      "assigned_global_node_id": "g180",
+      "canonical_text": "several sources may warrant same semantic connection",
+      "matched_canonical_node_id": "g133",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "several sources may warrant same semantic connection"
+    },
+    {
+      "canonical_text": "justification is better handled as provenance",
+      "matched_canonical_node_id": "g73",
+      "matched_global_node_id": "g120",
+      "node_action": "reused",
+      "normalized_canonical_text": "justification is better handled as provenance"
+    }
+  ]
+}

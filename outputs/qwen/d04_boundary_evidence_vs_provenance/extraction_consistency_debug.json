@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "evidence is textual justification for relation or unit",
+      "original_canonical_text": "evidence is textual justification for relation or unit",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "provenance records source of evidence",
+      "original_canonical_text": "provenance records source of evidence",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "terms are close but distinct",
+      "original_canonical_text": "terms are close but distinct",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    }
+  ]
+}

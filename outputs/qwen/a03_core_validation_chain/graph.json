@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "a03_core_validation_chain",
+    "title": "a03_core_validation_chain"
+  },
+  "links": [
+    {
+      "evidence": "Early validation prevents malformed semantic edges from entering the substrate. This keeps downstream analysis stable.",
+      "relation_type": "causes",
+      "source": "u2",
+      "target": "u3"
+    },
+    {
+      "evidence": "Validation should check unit identifiers, link endpoints, and allowed relation types before graph export. Early validation prevents malformed semantic edges from entering the substrate.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "early validation prevents malformed semantic edges from entering substrate",
+      "description": "Early validation helps in preventing malformed semantic edges from being included in the substrate.",
+      "id": "u2",
+      "label": "Early Validation Benefit",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "prevent malformed edges keeps downstream analysis stable",
+      "description": "Preventing malformed semantic edges from entering the substrate ensures that downstream analysis remains stable.",
+      "id": "u3",
+      "label": "Stability of Downstream Analysis",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types",
+      "description": "The process of validating unit identifiers, link endpoints, and allowed relation types before graph export.",
+      "id": "u1",
+      "label": "Validation Process",
+      "unit_type": "method"
+    }
+  ]
+}

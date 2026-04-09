@@ -1,0 +1,71 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "b02_para_update_operator_rephrase",
+    "title": "b02_para_update_operator_rephrase"
+  },
+  "links": [
+    {
+      "evidence": "When a document is introduced through U(G, D), the substrate is not rebuilt from nothing.",
+      "relation_type": "causes",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "When a document is introduced through U(G, D), Material already present in canonical form should be matched and retained",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u3"
+    },
+    {
+      "evidence": "When a document is introduced through U(G, D), whereas only genuinely novel meaning warrants additional structure.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u4"
+    },
+    {
+      "evidence": "When a document is introduced through U(G, D), Every accepted update still leaves a provenance trace.",
+      "relation_type": "causes",
+      "source": "u1",
+      "target": "u5"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "accepted update leaves provenance trace",
+      "description": "Every accepted update leaves a trace of its provenance.",
+      "id": "u5",
+      "label": "Update Provenance Observation",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "material in canonical form matched and retained",
+      "description": "Material that is already in canonical form is matched and retained.",
+      "id": "u3",
+      "label": "Material Retention Observation",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "substrate not rebuilt from nothing",
+      "description": "The substrate is not completely rebuilt when a document is introduced.",
+      "id": "u2",
+      "label": "Substrate Rebuild Observation",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "document introduced through U(G, D)",
+      "description": "A method for introducing a document using the U(G, D) process.",
+      "id": "u1",
+      "label": "Document Introduction Method",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "novel meaning warrants additional structure",
+      "description": "Only genuinely novel meaning justifies the addition of new structure.",
+      "id": "u4",
+      "label": "Novel Meaning Claim",
+      "unit_type": "claim"
+    }
+  ]
+}

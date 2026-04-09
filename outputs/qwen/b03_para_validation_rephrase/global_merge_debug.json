@@ -1,0 +1,54 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 111,
+    "canonical_total_nodes": 121,
+    "new_canonical_edges": 5,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 5,
+    "reused_canonical_nodes": 6
+  },
+  "units": [
+    {
+      "canonical_text": "structural checking occurs before graph artifact emission",
+      "matched_canonical_node_id": "g52",
+      "matched_global_node_id": "g99",
+      "node_action": "reused",
+      "normalized_canonical_text": "structural checking occurs before graph artifact emission"
+    },
+    {
+      "canonical_text": "relation labels must be allowed",
+      "matched_canonical_node_id": "g53",
+      "matched_global_node_id": "g100",
+      "node_action": "reused",
+      "normalized_canonical_text": "relation labels must be allowed"
+    },
+    {
+      "canonical_text": "stop failures upstream avoids contamination by invalid edges",
+      "matched_canonical_node_id": "g54",
+      "matched_global_node_id": "g101",
+      "node_action": "reused",
+      "normalized_canonical_text": "stop failures upstream avoids contamination by invalid edges"
+    },
+    {
+      "canonical_text": "operational stability follows from constraint",
+      "matched_canonical_node_id": "g55",
+      "matched_global_node_id": "g102",
+      "node_action": "reused",
+      "normalized_canonical_text": "operational stability follows from constraint"
+    },
+    {
+      "canonical_text": "identifiers must be well formed",
+      "matched_canonical_node_id": "g56",
+      "matched_global_node_id": "g103",
+      "node_action": "reused",
+      "normalized_canonical_text": "identifiers must be well formed"
+    },
+    {
+      "canonical_text": "links must point to valid units",
+      "matched_canonical_node_id": "g57",
+      "matched_global_node_id": "g104",
+      "node_action": "reused",
+      "normalized_canonical_text": "links must point to valid units"
+    }
+  ]
+}

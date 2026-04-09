@@ -23,9 +23,9 @@
     },
     {
       "canonical_text": "normalization improves stable graph nodes",
-      "description": "The normalization of semantically equivalent mentions leads to an improvement in the stability of graph nodes, even with varied wording in the source document.",
+      "description": "The normalization of semantically equivalent mentions leads to more stable graph nodes, even with varied wording in the source document.",
       "id": "u2",
-      "label": "Normalization Improves Graph Nodes",
+      "label": "Normalization Improves Graph Stability",
       "unit_type": "observation"
     }
   ]

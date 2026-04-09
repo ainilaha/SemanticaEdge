@@ -1,0 +1,44 @@
+{
+  "document_id": "b04_para_retrieval_rephrase",
+  "links": [
+    {
+      "evidence": "Graph-based retrieval becomes more dependable once relations are typed. Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "a query can move along semantically specified connections. The result is a representation whose behavior is easier to explain.",
+      "relation_type": "causes",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ],
+  "title": "b04_para_retrieval_rephrase",
+  "units": [
+    {
+      "canonical_text": "query moves along semantically specified connections",
+      "description": "In a typed graph, a query can move along connections that are semantically specified rather than just based on textual proximity.",
+      "label": "Query Method in Typed Graphs",
+      "source_span": "a query can move along semantically specified connections",
+      "unit_id": "u2",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "graph-based retrieval becomes more dependable when relations are typed",
+      "description": "The dependability of graph-based retrieval improves once the relations within the graph are typed.",
+      "label": "Dependability of Graph-Based Retrieval",
+      "source_span": "Graph-based retrieval becomes more dependable once relations are typed.",
+      "unit_id": "u1",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "representation behavior is easier to explain",
+      "description": "The behavior of the resulting representation in a typed graph is easier to explain.",
+      "label": "Explainability of Representation",
+      "source_span": "The result is a representation whose behavior is easier to explain.",
+      "unit_id": "u3",
+      "unit_type": "claim"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "d03_boundary_reuse_vs_equivalence",
+    "title": "d03_boundary_reuse_vs_equivalence"
+  },
+  "links": [
+    {
+      "evidence": "Reuse and equivalence are connected, but they are not the same claim.",
+      "relation_type": "part_of",
+      "source": "u1",
+      "target": "u3"
+    },
+    {
+      "evidence": "Reuse and equivalence are connected, but they are not the same claim.",
+      "relation_type": "part_of",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "node reuse",
+      "description": "The system chose an existing canonical node.",
+      "id": "u1",
+      "label": "Node Reuse",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_text": "reuse and equivalence are connected",
+      "description": "Reuse and semantic equivalence are related, but they are not the same claim.",
+      "id": "u3",
+      "label": "Connection Between Reuse and Equivalence",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "semantic equivalence",
+      "description": "Two expressions have the same meaning.",
+      "id": "u2",
+      "label": "Semantic Equivalence",
+      "unit_type": "concept"
+    }
+  ]
+}

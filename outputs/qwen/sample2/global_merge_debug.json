@@ -1,7 +1,7 @@
 {
   "canonical_update": {
-    "canonical_total_edges": 24,
-    "canonical_total_nodes": 20,
+    "canonical_total_edges": 27,
+    "canonical_total_nodes": 17,
     "new_canonical_edges": 0,
     "new_canonical_nodes": 0,
     "new_provenance_records": 2,
@@ -23,11 +23,11 @@
       "normalized_canonical_text": "method enables observation"
     },
     {
-      "canonical_text": "graph supports better downstream interpretation",
+      "canonical_text": "result graph supports better downstream interpretation",
       "matched_canonical_node_id": "g19",
-      "matched_global_node_id": "g37",
+      "matched_global_node_id": "g59",
       "node_action": "reused",
-      "normalized_canonical_text": "graph supports better downstream interpretation"
+      "normalized_canonical_text": "result graph supports better downstream interpretation"
     },
     {
       "canonical_text": "typed edges distinguish causal relations from descriptive relations",

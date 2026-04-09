@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-c07fe96c-579b-9a30-ae89-8c5571f05bc9",
+  "id": "chatcmpl-f389665b-22ba-919f-9d67-bc834ac15439",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"describes\",\n      \"evidence\": \"Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept, an observation, a method, or a causal claim.\"\n    },\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.\"\n    }\n  ]\n}",
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"describes\",\n      \"evidence\": \"Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. A semantic unit may describe a concept, an observation, a method, or a causal claim.\"\n    },\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"Semantic knowledge systems benefit from decomposing scientific claims into small, typed semantic units. When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction.\"\n    },\n    {\n      \"source_unit_id\": \"u3\",\n      \"target_unit_id\": \"u4\",\n      \"relation_type\": \"supports\",\n      \"evidence\": \"When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction. Low-temperature extraction improves determinism\"\n    },\n    {\n      \"source_unit_id\": \"u3\",\n      \"target_unit_id\": \"u5\",\n      \"relation_type\": \"supports\",\n      \"evidence\": \"When units are linked with explicit relation types, a graph can support retrieval, auditing, and incremental wiki construction. strict JSON outputs reduce downstream parsing errors\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1775666333,
+  "created": 1775723500,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 144,
-    "prompt_tokens": 951,
-    "total_tokens": 1095,
+    "completion_tokens": 296,
+    "prompt_tokens": 994,
+    "total_tokens": 1290,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

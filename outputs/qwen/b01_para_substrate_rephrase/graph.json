@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "b01_para_substrate_rephrase",
+    "title": "b01_para_substrate_rephrase"
+  },
+  "links": [
+    {
+      "evidence": "Rather than being fused into those identities, document-specific support is kept in provenance records. The architecture therefore separates stable meaning from source trace.",
+      "relation_type": "supports",
+      "source": "u2",
+      "target": "u3"
+    },
+    {
+      "evidence": "Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities. Rather than being fused into those identities, document-specific support is kept in provenance records.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "document-specific support is kept in provenance records",
+      "description": "Rather than being fused into those identities, document-specific support is kept in provenance records.",
+      "id": "u2",
+      "label": "Document-Specific Support",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "reusability is easier to assess with persistent graph identities",
+      "description": "Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities.",
+      "id": "u1",
+      "label": "Reusability Assessment",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "architecture separates stable meaning from source trace",
+      "description": "The architecture therefore separates stable meaning from source trace.",
+      "id": "u3",
+      "label": "Architecture Separation",
+      "unit_type": "observation"
+    }
+  ]
+}

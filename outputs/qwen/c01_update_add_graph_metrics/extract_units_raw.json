@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-5af843fd-4d51-93af-9cd1-f437a2e98e42",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"canonical semantic substrate stores normalized propositions as stable graph nodes\",\n      \"label\": \"Canonical Semantic Substrate\",\n      \"description\": \"A method for storing normalized propositions as stable graph nodes.\",\n      \"source_span\": \"A canonical semantic substrate stores normalized propositions as stable graph nodes.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"graph metrics summarize how reuse changes over time\",\n      \"label\": \"Graph Metrics\",\n      \"description\": \"Graph metrics can be used to summarize the changes in reuse over time.\",\n      \"source_span\": \"Graph metrics can summarize how reuse changes over time.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"node reuse rate is useful metric for incremental evaluation\",\n      \"label\": \"Node Reuse Rate\",\n      \"description\": \"The node reuse rate is a useful metric for evaluating changes incrementally.\",\n      \"source_span\": \"Node reuse rate is one useful metric for incremental evaluation.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1775725631,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 253,
+    "prompt_tokens": 1363,
+    "total_tokens": 1616,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}
