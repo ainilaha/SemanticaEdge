@@ -7,6 +7,7 @@ import csv
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from statistics import mean, stdev
 
 import matplotlib.pyplot as plt
 
@@ -18,9 +19,40 @@ TICK_LABEL_SIZE = 9
 LEGEND_SIZE = 8
 LINE_WIDTH = 1.5
 MARK_EVERY = 5
+BORDER_LINE_WIDTH = 0.8
+GRID_ALPHA = 0.22
+REPEAT_BOUNDARY_COLOR = "0.78"
+REPEAT_BOUNDARY_WIDTH = 0.6
+SAVINGS_FILL_ALPHA = 0.08
 BAR_HATCHES = {
     "Canonical New Nodes": "//",
     "Canonical Reused Nodes": "\\\\",
+}
+REPEAT_HATCHES = {
+    1: "//",
+    2: "\\\\",
+}
+GROUP_COMPARISON_HATCHES = {
+    "P1 New": "//",
+    "P1 Reused": "..",
+    "P2 New": "\\\\",
+    "P2 Reused": "xx",
+    "P1 Edges": "//",
+    "P1 Prov": "--",
+    "P2 Edges": "\\\\",
+    "P2 Prov": "oo",
+}
+GROUP_ORDER = [
+    "group_a_core",
+    "group_b_paraphrase",
+    "group_c_updates",
+    "group_d_boundary",
+]
+GROUP_LABELS = {
+    "group_a_core": "Core",
+    "group_b_paraphrase": "Paraphrase",
+    "group_c_updates": "Updates",
+    "group_d_boundary": "Boundary",
 }
 
 
@@ -31,7 +63,11 @@ class StepMetrics:
     step_index: int
     repeat_index: int
     document_id: str
+    group: str
+    phase_label: str
     units: int
+    nodes: int
+    edges: int
     canonical_new_nodes_added: int
     canonical_reused_nodes: int
     canonical_new_edges_added: int
@@ -42,6 +78,27 @@ class StepMetrics:
     cumulative_units: int
     compression_ratio: float
     canonical_density: float
+
+
+@dataclass(slots=True)
+class GroupMetrics:
+    """Aggregated metrics for one group and repeat combination."""
+
+    group: str
+    repeat_index: int
+    phase_label: str
+    mean_units: float
+    mean_canonical_new_nodes_added: float
+    mean_canonical_reused_nodes: float
+    mean_canonical_new_edges_added: float
+    mean_provenance_new_records: float
+    mean_reuse_ratio: float
+    mean_compression_ratio: float
+    mean_canonical_density: float
+    std_canonical_new_nodes_added: float
+    std_canonical_reused_nodes: float
+    std_reuse_ratio: float
+    std_compression_ratio: float
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -59,6 +116,8 @@ def main() -> int:
     metrics = _build_step_metrics(summary)
     if not metrics:
         raise SystemExit(f"No document records found in {args.summary}")
+    group_metrics = compute_group_metrics(metrics)
+    baseline_rows = compute_append_only_baseline(metrics)
 
     figures_dir = args.summary.parent / "figures"
     figures_dir.mkdir(parents=True, exist_ok=True)
@@ -71,6 +130,16 @@ def main() -> int:
         _plot_compression_ratio_over_time(metrics, figures_dir),
         _plot_canonical_density_over_time(metrics, figures_dir),
         _write_metrics_table(metrics, figures_dir),
+        _write_group_metrics_table(group_metrics, figures_dir),
+        _write_baseline_comparison_table(baseline_rows, figures_dir),
+        _plot_group_reuse_ratio(group_metrics, figures_dir),
+        _plot_group_new_vs_reused_nodes(group_metrics, figures_dir),
+        _plot_group_compression_ratio(group_metrics, figures_dir),
+        _plot_group_new_edges_and_provenance(group_metrics, figures_dir),
+        _plot_canonical_vs_append_only_nodes(baseline_rows, metrics, figures_dir),
+        _plot_canonical_vs_append_only_edges(baseline_rows, metrics, figures_dir),
+        _plot_node_savings_over_time(baseline_rows, metrics, figures_dir),
+        _plot_edge_savings_over_time(baseline_rows, metrics, figures_dir),
     ]
 
     for path in saved_paths:
@@ -109,6 +178,8 @@ def _build_step_metrics(summary: dict[str, object]) -> list[StepMetrics]:
         new_provenance = int(document.get("provenance_new_records") or 0)
         total_nodes = int(document.get("canonical_total_nodes") or 0)
         total_edges = int(document.get("canonical_total_edges") or 0)
+        node_count = int(document.get("nodes") or 0)
+        edge_count = int(document.get("edges") or 0)
         denominator = new_nodes + reused_nodes
         reuse_ratio = (reused_nodes / denominator) if denominator else 0.0
         cumulative_units += units
@@ -119,7 +190,11 @@ def _build_step_metrics(summary: dict[str, object]) -> list[StepMetrics]:
                 step_index=index,
                 repeat_index=int(document.get("repeat_index", 0) or 0),
                 document_id=str(document.get("document_id", "")),
+                group=infer_group(str(document.get("document_id", ""))),
+                phase_label="construction" if int(document.get("repeat_index", 0) or 0) == 1 else "reuse",
                 units=units,
+                nodes=node_count,
+                edges=edge_count,
                 canonical_new_nodes_added=new_nodes,
                 canonical_reused_nodes=reused_nodes,
                 canonical_new_edges_added=new_edges,
@@ -133,6 +208,76 @@ def _build_step_metrics(summary: dict[str, object]) -> list[StepMetrics]:
             )
         )
     return metrics
+
+
+def infer_group(document_id: str) -> str:
+    """Infer the controlled-corpus group from the document id prefix."""
+    prefix = document_id[:1].lower()
+    mapping = {
+        "a": "group_a_core",
+        "b": "group_b_paraphrase",
+        "c": "group_c_updates",
+        "d": "group_d_boundary",
+    }
+    return mapping.get(prefix, "unknown")
+
+
+def compute_group_metrics(metrics: list[StepMetrics]) -> list[GroupMetrics]:
+    """Aggregate step metrics by group and repeat."""
+    grouped: dict[tuple[str, int], list[StepMetrics]] = {}
+    for metric in metrics:
+        grouped.setdefault((metric.group, metric.repeat_index), []).append(metric)
+
+    rows: list[GroupMetrics] = []
+    for group in GROUP_ORDER:
+        for repeat_index in (1, 2):
+            values = grouped.get((group, repeat_index), [])
+            if not values:
+                continue
+            rows.append(
+                GroupMetrics(
+                    group=group,
+                    repeat_index=repeat_index,
+                    phase_label="construction" if repeat_index == 1 else "reuse",
+                    mean_units=mean(metric.units for metric in values),
+                    mean_canonical_new_nodes_added=mean(metric.canonical_new_nodes_added for metric in values),
+                    mean_canonical_reused_nodes=mean(metric.canonical_reused_nodes for metric in values),
+                    mean_canonical_new_edges_added=mean(metric.canonical_new_edges_added for metric in values),
+                    mean_provenance_new_records=mean(metric.provenance_new_records for metric in values),
+                    mean_reuse_ratio=mean(metric.reuse_ratio for metric in values),
+                    mean_compression_ratio=mean(metric.compression_ratio for metric in values),
+                    mean_canonical_density=mean(metric.canonical_density for metric in values),
+                    std_canonical_new_nodes_added=_safe_std(metric.canonical_new_nodes_added for metric in values),
+                    std_canonical_reused_nodes=_safe_std(metric.canonical_reused_nodes for metric in values),
+                    std_reuse_ratio=_safe_std(metric.reuse_ratio for metric in values),
+                    std_compression_ratio=_safe_std(metric.compression_ratio for metric in values),
+                )
+            )
+    return rows
+
+
+def compute_append_only_baseline(metrics: list[StepMetrics]) -> list[dict[str, float | int | str]]:
+    """Construct a synthetic append-only baseline from per-document node and edge counts."""
+    rows: list[dict[str, float | int | str]] = []
+    append_only_total_nodes = 0
+    append_only_total_edges = 0
+    for metric in metrics:
+        append_only_total_nodes += metric.nodes
+        append_only_total_edges += metric.edges
+        rows.append(
+            {
+                "step_index": metric.step_index,
+                "repeat_index": metric.repeat_index,
+                "document_id": metric.document_id,
+                "canonical_total_nodes": metric.canonical_total_nodes,
+                "canonical_total_edges": metric.canonical_total_edges,
+                "append_only_total_nodes": append_only_total_nodes,
+                "append_only_total_edges": append_only_total_edges,
+                "node_savings": append_only_total_nodes - metric.canonical_total_nodes,
+                "edge_savings": append_only_total_edges - metric.canonical_total_edges,
+            }
+        )
+    return rows
 
 
 def _plot_canonical_new_vs_reused_nodes(metrics: list[StepMetrics], figures_dir: Path) -> Path:
@@ -160,7 +305,7 @@ def _plot_canonical_new_vs_reused_nodes(metrics: list[StepMetrics], figures_dir:
     )
     axis.set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
     axis.set_ylabel("Node Count", fontsize=AXIS_LABEL_SIZE)
-    axis.legend(fontsize=LEGEND_SIZE)
+    _place_legend(axis, loc="upper right")
     _style_axis(axis, metrics)
     figure.tight_layout()
     output_path = figures_dir / "canonical_new_vs_reused_nodes.pdf"
@@ -173,25 +318,11 @@ def _plot_canonical_graph_growth(metrics: list[StepMetrics], figures_dir: Path) 
     """Plot cumulative canonical node and edge growth over processing steps."""
     x_values = [metric.step_index for metric in metrics]
     figure, axis = plt.subplots(figsize=FIGURE_SIZE)
-    axis.plot(
-        x_values,
-        [metric.canonical_total_nodes for metric in metrics],
-        marker="o",
-        markevery=MARK_EVERY,
-        linewidth=LINE_WIDTH,
-        label="Canonical Nodes",
-    )
-    axis.plot(
-        x_values,
-        [metric.canonical_total_edges for metric in metrics],
-        marker="s",
-        markevery=MARK_EVERY,
-        linewidth=LINE_WIDTH,
-        label="Canonical Edges",
-    )
+    _plot_series(axis, x_values, [metric.canonical_total_nodes for metric in metrics], marker="o", label="Canonical Nodes")
+    _plot_series(axis, x_values, [metric.canonical_total_edges for metric in metrics], marker="s", label="Canonical Edges", linestyle="--")
     axis.set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
     axis.set_ylabel("Cumulative Count", fontsize=AXIS_LABEL_SIZE)
-    axis.legend(fontsize=LEGEND_SIZE)
+    _place_legend(axis)
     _style_axis(axis, metrics)
     figure.tight_layout()
     output_path = figures_dir / "canonical_graph_growth.pdf"
@@ -210,25 +341,11 @@ def _plot_provenance_vs_structure(metrics: list[StepMetrics], figures_dir: Path)
         cumulative_provenance.append(running_total)
 
     figure, axis = plt.subplots(figsize=FIGURE_SIZE)
-    axis.plot(
-        x_values,
-        cumulative_provenance,
-        marker="^",
-        markevery=MARK_EVERY,
-        linewidth=LINE_WIDTH,
-        label="Cumulative Provenance",
-    )
-    axis.plot(
-        x_values,
-        [metric.canonical_total_edges for metric in metrics],
-        marker="s",
-        markevery=MARK_EVERY,
-        linewidth=LINE_WIDTH,
-        label="Canonical Edges",
-    )
+    _plot_series(axis, x_values, cumulative_provenance, marker="^", label="Cumulative Provenance")
+    _plot_series(axis, x_values, [metric.canonical_total_edges for metric in metrics], marker="s", label="Canonical Edges", linestyle="--")
     axis.set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
     axis.set_ylabel("Cumulative Count", fontsize=AXIS_LABEL_SIZE)
-    axis.legend(fontsize=LEGEND_SIZE)
+    _place_legend(axis)
     _style_axis(axis, metrics)
     figure.tight_layout()
     output_path = figures_dir / "provenance_vs_structure.pdf"
@@ -241,18 +358,10 @@ def _plot_reuse_ratio_over_time(metrics: list[StepMetrics], figures_dir: Path) -
     """Plot canonical reuse ratio over processing steps."""
     x_values = [metric.step_index for metric in metrics]
     figure, axis = plt.subplots(figsize=FIGURE_SIZE)
-    axis.plot(
-        x_values,
-        [metric.reuse_ratio for metric in metrics],
-        marker="o",
-        markevery=MARK_EVERY,
-        linewidth=LINE_WIDTH,
-        label="Reuse Ratio",
-    )
+    _plot_series(axis, x_values, [metric.reuse_ratio for metric in metrics], marker="o")
     axis.set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
     axis.set_ylabel("Reuse Ratio", fontsize=AXIS_LABEL_SIZE)
     axis.set_ylim(0, 1)
-    axis.legend(fontsize=LEGEND_SIZE)
     _style_axis(axis, metrics)
     figure.tight_layout()
     output_path = figures_dir / "reuse_ratio_over_time.pdf"
@@ -265,17 +374,9 @@ def _plot_compression_ratio_over_time(metrics: list[StepMetrics], figures_dir: P
     """Plot semantic compression ratio over processing steps."""
     x_values = [metric.step_index for metric in metrics]
     figure, axis = plt.subplots(figsize=FIGURE_SIZE)
-    axis.plot(
-        x_values,
-        [metric.compression_ratio for metric in metrics],
-        marker="D",
-        markevery=MARK_EVERY,
-        linewidth=LINE_WIDTH,
-        label="Compression Ratio",
-    )
+    _plot_series(axis, x_values, [metric.compression_ratio for metric in metrics], marker="D")
     axis.set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
-    axis.set_ylabel(r"Compression Ratio ($\rho_t$)", fontsize=AXIS_LABEL_SIZE)
-    axis.legend(fontsize=LEGEND_SIZE)
+    axis.set_ylabel("Compression Ratio", fontsize=AXIS_LABEL_SIZE)
     _style_axis(axis, metrics)
     figure.tight_layout()
     output_path = figures_dir / "compression_ratio_over_time.pdf"
@@ -288,17 +389,16 @@ def _plot_canonical_density_over_time(metrics: list[StepMetrics], figures_dir: P
     """Plot canonical semantic density over processing steps."""
     x_values = [metric.step_index for metric in metrics]
     figure, axis = plt.subplots(figsize=FIGURE_SIZE)
-    axis.plot(
-        x_values,
-        [metric.canonical_density for metric in metrics],
-        marker="v",
-        markevery=MARK_EVERY,
-        linewidth=LINE_WIDTH,
-        label="Canonical Density",
-    )
+    density_values = [metric.canonical_density for metric in metrics]
+    _plot_series(axis, x_values, density_values, marker="v")
     axis.set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
     axis.set_ylabel("Canonical Density", fontsize=AXIS_LABEL_SIZE)
-    axis.legend(fontsize=LEGEND_SIZE)
+    if density_values:
+        ymin = min(density_values)
+        ymax = max(density_values)
+        if ymax > ymin:
+            padding = (ymax - ymin) * 0.08
+            axis.set_ylim(max(0, ymin - padding), ymax + padding)
     _style_axis(axis, metrics)
     figure.tight_layout()
     output_path = figures_dir / "canonical_density_over_time.pdf"
@@ -351,9 +451,282 @@ def _write_metrics_table(metrics: list[StepMetrics], figures_dir: Path) -> Path:
     return output_path
 
 
+def _write_group_metrics_table(group_metrics: list[GroupMetrics], figures_dir: Path) -> Path:
+    """Write aggregated group-level metrics to CSV."""
+    output_path = figures_dir / "group_metrics_table.csv"
+    with output_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=[
+                "group",
+                "repeat_index",
+                "phase_label",
+                "mean_units",
+                "mean_canonical_new_nodes_added",
+                "mean_canonical_reused_nodes",
+                "mean_canonical_new_edges_added",
+                "mean_provenance_new_records",
+                "mean_reuse_ratio",
+                "mean_compression_ratio",
+                "mean_canonical_density",
+                "std_canonical_new_nodes_added",
+                "std_canonical_reused_nodes",
+                "std_reuse_ratio",
+                "std_compression_ratio",
+            ],
+        )
+        writer.writeheader()
+        for row in group_metrics:
+            writer.writerow(
+                {
+                    "group": row.group,
+                    "repeat_index": row.repeat_index,
+                    "phase_label": row.phase_label,
+                    "mean_units": row.mean_units,
+                    "mean_canonical_new_nodes_added": row.mean_canonical_new_nodes_added,
+                    "mean_canonical_reused_nodes": row.mean_canonical_reused_nodes,
+                    "mean_canonical_new_edges_added": row.mean_canonical_new_edges_added,
+                    "mean_provenance_new_records": row.mean_provenance_new_records,
+                    "mean_reuse_ratio": row.mean_reuse_ratio,
+                    "mean_compression_ratio": row.mean_compression_ratio,
+                    "mean_canonical_density": row.mean_canonical_density,
+                    "std_canonical_new_nodes_added": row.std_canonical_new_nodes_added,
+                    "std_canonical_reused_nodes": row.std_canonical_reused_nodes,
+                    "std_reuse_ratio": row.std_reuse_ratio,
+                    "std_compression_ratio": row.std_compression_ratio,
+                }
+            )
+    return output_path
+
+
+def _write_baseline_comparison_table(
+    baseline_rows: list[dict[str, float | int | str]],
+    figures_dir: Path,
+) -> Path:
+    """Write the append-only baseline comparison table to CSV."""
+    output_path = figures_dir / "baseline_comparison_table.csv"
+    with output_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=[
+                "step_index",
+                "repeat_index",
+                "document_id",
+                "canonical_total_nodes",
+                "canonical_total_edges",
+                "append_only_total_nodes",
+                "append_only_total_edges",
+                "node_savings",
+                "edge_savings",
+            ],
+        )
+        writer.writeheader()
+        writer.writerows(baseline_rows)
+    return output_path
+
+
+def _plot_group_reuse_ratio(group_metrics: list[GroupMetrics], figures_dir: Path) -> Path:
+    """Plot mean reuse ratio by group for repeat 1 and repeat 2 with error bars."""
+    figure, axis = plt.subplots(figsize=FIGURE_SIZE)
+    _plot_repeat_group_bars(
+        axis,
+        group_metrics,
+        value_attr="mean_reuse_ratio",
+        error_attr="std_reuse_ratio",
+        y_label="Mean Reuse Ratio",
+    )
+    axis.set_ylim(0, 1)
+    figure.tight_layout()
+    output_path = figures_dir / "group_reuse_ratio.pdf"
+    figure.savefig(output_path, format="pdf")
+    plt.close(figure)
+    return output_path
+
+
+def _plot_group_new_vs_reused_nodes(group_metrics: list[GroupMetrics], figures_dir: Path) -> Path:
+    """Plot mean canonical new vs reused nodes by group and repeat."""
+    positions = _group_positions()
+    width = 0.16
+    figure, axis = plt.subplots(figsize=FIGURE_SIZE)
+    for offset, (repeat_index, metric_attr, label, hatch) in enumerate(
+        [
+            (1, "mean_canonical_new_nodes_added", "P1 New", GROUP_COMPARISON_HATCHES["P1 New"]),
+            (1, "mean_canonical_reused_nodes", "P1 Reused", GROUP_COMPARISON_HATCHES["P1 Reused"]),
+            (2, "mean_canonical_new_nodes_added", "P2 New", GROUP_COMPARISON_HATCHES["P2 New"]),
+            (2, "mean_canonical_reused_nodes", "P2 Reused", GROUP_COMPARISON_HATCHES["P2 Reused"]),
+        ]
+    ):
+        values = [
+            _group_metric_value(group_metrics, group, repeat_index, metric_attr)
+            for group in GROUP_ORDER
+        ]
+        axis.bar(
+            [position + (offset - 1.5) * width * 0.95 for position in positions],
+            values,
+            width=width,
+            label=label,
+            hatch=hatch,
+            edgecolor="black",
+            linewidth=0.8,
+        )
+    axis.set_xlabel("Group", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel("Mean Node Count", fontsize=AXIS_LABEL_SIZE)
+    axis.set_xticks(positions)
+    axis.set_xticklabels([GROUP_LABELS[group] for group in GROUP_ORDER])
+    _place_legend(axis, ncol=2, loc="upper right")
+    _style_group_axis(axis)
+    figure.tight_layout()
+    output_path = figures_dir / "group_new_vs_reused_nodes.pdf"
+    figure.savefig(output_path, format="pdf")
+    plt.close(figure)
+    return output_path
+
+
+def _plot_group_compression_ratio(group_metrics: list[GroupMetrics], figures_dir: Path) -> Path:
+    """Plot mean compression ratio by group and repeat with error bars."""
+    figure, axis = plt.subplots(figsize=FIGURE_SIZE)
+    _plot_repeat_group_bars(
+        axis,
+        group_metrics,
+        value_attr="mean_compression_ratio",
+        error_attr="std_compression_ratio",
+        y_label="Mean Compression Ratio",
+    )
+    figure.tight_layout()
+    output_path = figures_dir / "group_compression_ratio.pdf"
+    figure.savefig(output_path, format="pdf")
+    plt.close(figure)
+    return output_path
+
+
+def _plot_group_new_edges_and_provenance(group_metrics: list[GroupMetrics], figures_dir: Path) -> Path:
+    """Plot structural growth and provenance accumulation by group and repeat."""
+    positions = _group_positions()
+    width = 0.16
+    figure, axis = plt.subplots(figsize=FIGURE_SIZE)
+    for offset, (repeat_index, metric_attr, label, hatch) in enumerate(
+        [
+            (1, "mean_canonical_new_edges_added", "P1 Edges", GROUP_COMPARISON_HATCHES["P1 Edges"]),
+            (1, "mean_provenance_new_records", "P1 Prov", GROUP_COMPARISON_HATCHES["P1 Prov"]),
+            (2, "mean_canonical_new_edges_added", "P2 Edges", GROUP_COMPARISON_HATCHES["P2 Edges"]),
+            (2, "mean_provenance_new_records", "P2 Prov", GROUP_COMPARISON_HATCHES["P2 Prov"]),
+        ]
+    ):
+        values = [
+            _group_metric_value(group_metrics, group, repeat_index, metric_attr)
+            for group in GROUP_ORDER
+        ]
+        axis.bar(
+            [position + (offset - 1.5) * width * 0.95 for position in positions],
+            values,
+            width=width,
+            label=label,
+            hatch=hatch,
+            edgecolor="black",
+            linewidth=0.8,
+        )
+    axis.set_xlabel("Group", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel("Mean Count", fontsize=AXIS_LABEL_SIZE)
+    axis.set_xticks(positions)
+    axis.set_xticklabels([GROUP_LABELS[group] for group in GROUP_ORDER])
+    _place_legend(axis, ncol=2, loc="upper right")
+    _style_group_axis(axis)
+    figure.tight_layout()
+    output_path = figures_dir / "group_new_edges_and_provenance.pdf"
+    figure.savefig(output_path, format="pdf")
+    plt.close(figure)
+    return output_path
+
+
+def _plot_canonical_vs_append_only_nodes(
+    baseline_rows: list[dict[str, float | int | str]],
+    metrics: list[StepMetrics],
+    figures_dir: Path,
+) -> Path:
+    """Compare canonical node growth against a synthetic append-only baseline."""
+    x_values = [int(row["step_index"]) for row in baseline_rows]
+    figure, axis = plt.subplots(figsize=FIGURE_SIZE)
+    canonical = [int(row["canonical_total_nodes"]) for row in baseline_rows]
+    append_only = [int(row["append_only_total_nodes"]) for row in baseline_rows]
+    _plot_series(axis, x_values, canonical, marker="o", label="Canonical Nodes", linestyle="-")
+    _plot_series(axis, x_values, append_only, marker="s", label="Append-only Nodes", linestyle="--")
+    axis.fill_between(x_values, canonical, append_only, color="0.5", alpha=SAVINGS_FILL_ALPHA)
+    axis.set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel("Cumulative Nodes", fontsize=AXIS_LABEL_SIZE)
+    _place_legend(axis, loc="upper left")
+    _style_axis(axis, metrics)
+    figure.tight_layout()
+    output_path = figures_dir / "canonical_vs_append_only_nodes.pdf"
+    figure.savefig(output_path, format="pdf")
+    plt.close(figure)
+    return output_path
+
+
+def _plot_canonical_vs_append_only_edges(
+    baseline_rows: list[dict[str, float | int | str]],
+    metrics: list[StepMetrics],
+    figures_dir: Path,
+) -> Path:
+    """Compare canonical edge growth against a synthetic append-only baseline."""
+    x_values = [int(row["step_index"]) for row in baseline_rows]
+    figure, axis = plt.subplots(figsize=FIGURE_SIZE)
+    canonical = [int(row["canonical_total_edges"]) for row in baseline_rows]
+    append_only = [int(row["append_only_total_edges"]) for row in baseline_rows]
+    _plot_series(axis, x_values, canonical, marker="o", label="Canonical Edges", linestyle="-")
+    _plot_series(axis, x_values, append_only, marker="s", label="Append-only Edges", linestyle="--")
+    axis.fill_between(x_values, canonical, append_only, color="0.5", alpha=SAVINGS_FILL_ALPHA)
+    axis.set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel("Cumulative Edges", fontsize=AXIS_LABEL_SIZE)
+    _place_legend(axis, loc="upper left")
+    _style_axis(axis, metrics)
+    figure.tight_layout()
+    output_path = figures_dir / "canonical_vs_append_only_edges.pdf"
+    figure.savefig(output_path, format="pdf")
+    plt.close(figure)
+    return output_path
+
+
+def _plot_node_savings_over_time(
+    baseline_rows: list[dict[str, float | int | str]],
+    metrics: list[StepMetrics],
+    figures_dir: Path,
+) -> Path:
+    """Plot node savings of canonical substrate over append-only accumulation."""
+    x_values = [int(row["step_index"]) for row in baseline_rows]
+    figure, axis = plt.subplots(figsize=FIGURE_SIZE)
+    _plot_series(axis, x_values, [int(row["node_savings"]) for row in baseline_rows], marker="o")
+    axis.set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel("Node Savings", fontsize=AXIS_LABEL_SIZE)
+    _style_axis(axis, metrics)
+    figure.tight_layout()
+    output_path = figures_dir / "node_savings_over_time.pdf"
+    figure.savefig(output_path, format="pdf")
+    plt.close(figure)
+    return output_path
+
+
+def _plot_edge_savings_over_time(
+    baseline_rows: list[dict[str, float | int | str]],
+    metrics: list[StepMetrics],
+    figures_dir: Path,
+) -> Path:
+    """Plot edge savings of canonical substrate over append-only accumulation."""
+    x_values = [int(row["step_index"]) for row in baseline_rows]
+    figure, axis = plt.subplots(figsize=FIGURE_SIZE)
+    _plot_series(axis, x_values, [int(row["edge_savings"]) for row in baseline_rows], marker="s")
+    axis.set_xlabel("Processing Step", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel("Edge Savings", fontsize=AXIS_LABEL_SIZE)
+    _style_axis(axis, metrics)
+    figure.tight_layout()
+    output_path = figures_dir / "edge_savings_over_time.pdf"
+    figure.savefig(output_path, format="pdf")
+    plt.close(figure)
+    return output_path
+
+
 def _style_axis(axis: plt.Axes, metrics: list[StepMetrics]) -> None:
     """Apply consistent paper-friendly styling and sparse step ticks."""
-    axis.grid(True, linestyle="--", linewidth=0.5, alpha=0.25)
+    axis.grid(True, linestyle="--", linewidth=0.5, alpha=GRID_ALPHA)
     axis.spines["top"].set_visible(False)
     axis.spines["right"].set_visible(False)
     axis.tick_params(axis="both", labelsize=TICK_LABEL_SIZE)
@@ -362,16 +735,16 @@ def _style_axis(axis: plt.Axes, metrics: list[StepMetrics]) -> None:
     boundary = _repeat_boundary(metrics)
     if boundary is not None:
         # Repeat boundary between repeat 1 and repeat 2.
-        axis.axvline(boundary, color="0.75", linestyle="--", linewidth=0.6)
-        ymax = axis.get_ylim()[1]
-        axis.text(
-            boundary + 0.2,
-            ymax * 0.96,
-            "repeat boundary",
-            color="0.55",
-            fontsize=8,
-            va="top",
-        )
+        axis.axvline(boundary, color=REPEAT_BOUNDARY_COLOR, linestyle="--", linewidth=REPEAT_BOUNDARY_WIDTH)
+
+
+def _style_group_axis(axis: plt.Axes) -> None:
+    """Apply the same paper-friendly styling to grouped evaluation bars."""
+    axis.grid(True, linestyle="--", linewidth=0.5, alpha=GRID_ALPHA)
+    axis.spines["top"].set_visible(False)
+    axis.spines["right"].set_visible(False)
+    axis.tick_params(axis="both", labelsize=TICK_LABEL_SIZE)
+    axis.set_axisbelow(True)
 
 
 def _sparse_step_ticks(step_count: int) -> list[int]:
@@ -393,6 +766,102 @@ def _repeat_boundary(metrics: list[StepMetrics]) -> float | None:
             return metric.step_index - 0.5
         previous_repeat = metric.repeat_index
     return None
+
+
+def _safe_std(values: list[float] | tuple[float, ...] | object) -> float:
+    """Return sample standard deviation with safe zero fallback."""
+    sequence = list(values)
+    return stdev(sequence) if len(sequence) > 1 else 0.0
+
+
+def _group_metric_value(
+    group_metrics: list[GroupMetrics],
+    group: str,
+    repeat_index: int,
+    metric_attr: str,
+) -> float:
+    """Read one aggregated metric by group and repeat."""
+    for row in group_metrics:
+        if row.group == group and row.repeat_index == repeat_index:
+            return float(getattr(row, metric_attr))
+    return 0.0
+
+
+def _plot_repeat_group_bars(
+    axis: plt.Axes,
+    group_metrics: list[GroupMetrics],
+    *,
+    value_attr: str,
+    error_attr: str,
+    y_label: str,
+) -> None:
+    """Plot repeat-1 vs repeat-2 grouped bars with error bars for one metric."""
+    positions = _group_positions()
+    width = 0.24
+    for offset, repeat_index in [(-0.13, 1), (0.13, 2)]:
+        values = [
+            _group_metric_value(group_metrics, group, repeat_index, value_attr)
+            for group in GROUP_ORDER
+        ]
+        errors = [
+            _group_metric_value(group_metrics, group, repeat_index, error_attr)
+            for group in GROUP_ORDER
+        ]
+        axis.bar(
+            [position + offset for position in positions],
+            values,
+            width=width,
+            yerr=errors,
+            capsize=3,
+            label=f"P{repeat_index}",
+            hatch=REPEAT_HATCHES[repeat_index],
+            edgecolor="black",
+            linewidth=BORDER_LINE_WIDTH,
+        )
+    axis.set_xlabel("Group", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel(y_label, fontsize=AXIS_LABEL_SIZE)
+    axis.set_xticks(positions)
+    axis.set_xticklabels([GROUP_LABELS[group] for group in GROUP_ORDER])
+    _place_legend(axis, loc="upper right")
+    _style_group_axis(axis)
+
+
+def _group_positions() -> list[float]:
+    """Return slightly expanded group positions for clearer grouped bars."""
+    return [index * 1.3 for index in range(len(GROUP_ORDER))]
+
+
+def _plot_series(
+    axis: plt.Axes,
+    x_values: list[int],
+    y_values: list[float | int],
+    *,
+    marker: str,
+    label: str | None = None,
+    linestyle: str = "-",
+) -> None:
+    """Draw one consistently styled line series for paper figures."""
+    axis.plot(
+        x_values,
+        y_values,
+        marker=marker,
+        markevery=MARK_EVERY,
+        linewidth=LINE_WIDTH,
+        linestyle=linestyle,
+        label=label,
+    )
+
+
+def _place_legend(axis: plt.Axes, *, ncol: int = 1, loc: str = "upper left") -> None:
+    """Place a compact legend away from dense plot content."""
+    axis.legend(
+        fontsize=LEGEND_SIZE,
+        ncol=ncol,
+        loc=loc,
+        frameon=True,
+        borderpad=0.3,
+        handlelength=1.6,
+    )
 
 
 if __name__ == "__main__":
