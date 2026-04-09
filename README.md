@@ -127,10 +127,34 @@ Run repeated passes on the controlled corpus:
 python3 scripts/run_experiment.py --backend qwen --dataset controlled --repeat 2
 ```
 
+Run the compact prompt variant:
+
+```bash
+python3 scripts/run_experiment.py --backend qwen --dataset controlled --repeat 2 --prompt-mode compact
+```
+
 Run the true append-only baseline on the controlled corpus:
 
 ```bash
 python3 scripts/run_experiment.py --backend qwen --dataset controlled --repeat 2 --merge-mode append_only
+```
+
+Run the weak canonicalization ablation:
+
+```bash
+python3 scripts/run_experiment.py --backend qwen --dataset controlled --repeat 2 --canonicalization-mode weak
+```
+
+Compare full vs compact prompts on a small controlled subset:
+
+```bash
+python3 scripts/compare_prompt_modes.py --backend qwen --dataset controlled --limit 4 --repeat 1
+```
+
+Inspect raw and assembled prompts before running the backend:
+
+```bash
+python3 scripts/inspect_prompts.py --assembled --input data/raw/samples/sample1.txt --threshold-tokens 500
 ```
 
 Use a longer timeout for controlled batch runs if needed:
@@ -174,6 +198,11 @@ Batch and global artifacts:
 - `outputs/qwen/global_provenance.json`: provenance records for repeated support
 - `outputs/qwen/global_canonical_consolidation_debug.json`: canonical-node consolidation diagnostics
 - `outputs/qwen/figures/*.pdf`: publication-oriented diagnostic and comparison plots
+
+Prompt comparison artifacts:
+- `outputs/qwen_compact_prompt/summary.json`: compact-prompt run summary in a separate namespace
+- `outputs/qwen_prompt_mode_compare/prompt_mode_comparison.json`: full-vs-compact comparison report
+- `outputs/qwen_prompt_mode_compare/prompt_mode_comparison.csv`: tabular comparison report
 
 Append-only baseline artifacts:
 - `outputs/qwen_append_only/summary.json`: append-only batch summary

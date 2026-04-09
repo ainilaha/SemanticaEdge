@@ -14,7 +14,7 @@ from src.ingest import read_text_document
 from src.linking import run_linking_stage
 from src.schemas import SemanticUnitRecord
 from src.utils.files import ensure_directory
-from src.utils.prompts import load_prompt
+from src.utils.prompts import load_prompt, resolve_prompt_path
 
 GENERIC_CATEGORY_WORDS = {
     "concept",
@@ -45,6 +45,7 @@ class PipelineRunResult:
     heuristic_warning: str | None
     merge_mode: str
     canonicalization_mode: str
+    prompt_mode: str
     global_new_nodes_added: int | None
     global_reused_nodes: int | None
     global_new_edges_added: int | None
@@ -82,6 +83,7 @@ class PipelineRunner:
         output_namespace: str | None = None,
         merge_mode: str = "canonical",
         canonicalization_mode: str = "full",
+        prompt_mode: str = "full",
         config_snapshot: dict[str, object] | None = None,
     ) -> PipelineRunResult:
         """Run extraction, linking, document-graph build, and global merge for one document."""
@@ -92,8 +94,8 @@ class PipelineRunner:
         profiler = BackendCallProfiler(document_id=document_id, output_dir=backend_dir)
         self.backend.set_profiler(profiler)
 
-        units_prompt = load_prompt(self.prompt_root / "extract_units.md")
-        links_prompt = load_prompt(self.prompt_root / "infer_links.md")
+        units_prompt = load_prompt(resolve_prompt_path(self.prompt_root, "extract_units", prompt_mode))
+        links_prompt = load_prompt(resolve_prompt_path(self.prompt_root, "infer_links", prompt_mode))
         try:
             extraction_stage = run_extraction_stage(
                 self.backend,
@@ -150,6 +152,7 @@ class PipelineRunner:
                 heuristic_warning=heuristic_warning,
                 merge_mode=merge_mode,
                 canonicalization_mode=canonicalization_mode,
+                prompt_mode=prompt_mode,
                 global_new_nodes_added=None if global_merge is None else global_merge.new_nodes_added,
                 global_reused_nodes=None if global_merge is None else global_merge.reused_nodes,
                 global_new_edges_added=None if global_merge is None else global_merge.new_edges_added,

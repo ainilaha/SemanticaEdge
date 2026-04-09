@@ -45,6 +45,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--repeat", type=int, default=1, help="Repeat the same input set multiple times.")
     parser.add_argument("--merge-mode", choices=["canonical", "append_only"], default="canonical")
     parser.add_argument("--canonicalization-mode", choices=sorted(CANONICALIZATION_MODES), default="full")
+    parser.add_argument("--prompt-mode", choices=["full", "compact"], default="full")
     parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     parser.add_argument("--output-root", type=Path, default=None)
     return parser
@@ -56,7 +57,12 @@ def main() -> int:
     config = load_project_config(args.config)
     backend_name = args.backend or config.backend
     output_root = args.output_root or config.output_root
-    output_namespace = _output_namespace(backend_name, args.merge_mode, args.canonicalization_mode)
+    output_namespace = _output_namespace(
+        backend_name,
+        args.merge_mode,
+        args.canonicalization_mode,
+        args.prompt_mode,
+    )
     resolved_dataset = _resolve_dataset(args.input, config.data_root, args.all_samples, args.dataset)
     dataset_name = resolved_dataset.name
 
@@ -109,10 +115,12 @@ def main() -> int:
                     output_namespace=output_namespace,
                     merge_mode=args.merge_mode,
                     canonicalization_mode=args.canonicalization_mode,
+                    prompt_mode=args.prompt_mode,
                     config_snapshot={
                         "backend": backend_name,
                         "merge_mode": args.merge_mode,
                         "canonicalization_mode": args.canonicalization_mode,
+                        "prompt_mode": args.prompt_mode,
                         "model_name": config.model_name,
                         "temperature": config.temperature,
                         "max_retries": config.max_retries,
@@ -161,6 +169,7 @@ def main() -> int:
                     repeat_index,
                     args.merge_mode,
                     args.canonicalization_mode,
+                    args.prompt_mode,
                     prompt_profile_summary=profile_summary,
                 )
                 total_api_calls += int(profile_summary["total_api_calls"])
@@ -178,6 +187,7 @@ def main() -> int:
         "backend": backend_name,
         "merge_mode": args.merge_mode,
         "canonicalization_mode": args.canonicalization_mode,
+        "prompt_mode": args.prompt_mode,
         "dataset": dataset_name,
         "dataset_root": None if resolved_dataset.dataset_root is None else str(resolved_dataset.dataset_root),
         "manifest_path": None if resolved_dataset.manifest_path is None else str(resolved_dataset.manifest_path),
@@ -189,6 +199,7 @@ def main() -> int:
             args.repeat,
             args.merge_mode,
             args.canonicalization_mode,
+            args.prompt_mode,
             args.dataset,
         ),
         "timeout_seconds": config.timeout_seconds,
@@ -233,7 +244,7 @@ def main() -> int:
         print(f"batch_total_new_provenance_records: {total_new_provenance_records}")
         if args.all_samples or args.dataset is not None:
             print(
-                f"repeat_command: {_repeat_command(backend_name, args.repeat, args.merge_mode, args.canonicalization_mode, args.dataset)}"
+                f"repeat_command: {_repeat_command(backend_name, args.repeat, args.merge_mode, args.canonicalization_mode, args.prompt_mode, args.dataset)}"
             )
     print(f"summary_json: {summary_path}")
     _print_profile_summary(
@@ -327,6 +338,7 @@ def _print_result(result: dict[str, object]) -> None:
     print(f"unit_type_distribution: {json.dumps(result['unit_type_distribution'], sort_keys=True)}")
     print(f"graph_validation_passed: {result['graph_validation_passed']}")
     print(f"canonicalization_mode: {result['canonicalization_mode']}")
+    print(f"prompt_mode: {result['prompt_mode']}")
     if result.get('heuristic_warning'):
         print(f"heuristic_warning: {result['heuristic_warning']}")
     if result.get('global_new_nodes_added') is not None:
@@ -368,6 +380,7 @@ def _repeat_command(
     repeat_count: int,
     merge_mode: str,
     canonicalization_mode: str,
+    prompt_mode: str,
     dataset: str | None,
 ) -> str:
     """Build a stable CLI example for repeated sample-set runs."""
@@ -384,14 +397,21 @@ def _repeat_command(
         parts.append(f"--merge-mode {merge_mode}")
     if canonicalization_mode != "full":
         parts.append(f"--canonicalization-mode {canonicalization_mode}")
+    if prompt_mode != "full":
+        parts.append(f"--prompt-mode {prompt_mode}")
     return " ".join(parts)
 
 
-def _output_namespace(backend_name: str, merge_mode: str, canonicalization_mode: str) -> str:
+def _output_namespace(backend_name: str, merge_mode: str, canonicalization_mode: str, prompt_mode: str) -> str:
     """Choose the storage namespace for one backend and merge mode."""
+    suffixes: list[str] = []
     if merge_mode == "canonical" and canonicalization_mode == "weak":
-        return f"{backend_name}_weak_canonical"
-    return backend_name if merge_mode == "canonical" else f"{backend_name}_{merge_mode}"
+        suffixes.append("weak_canonical")
+    elif merge_mode != "canonical":
+        suffixes.append(merge_mode)
+    if prompt_mode == "compact":
+        suffixes.append("compact_prompt")
+    return backend_name if not suffixes else "_".join([backend_name, *suffixes])
 
 
 def _result_to_dict(result: PipelineRunResult, repeat_index: int) -> dict[str, object]:
@@ -409,6 +429,7 @@ def _result_to_dict(result: PipelineRunResult, repeat_index: int) -> dict[str, o
         "heuristic_warning": result.heuristic_warning,
         "merge_mode": result.merge_mode,
         "canonicalization_mode": result.canonicalization_mode,
+        "prompt_mode": result.prompt_mode,
         "global_new_nodes_added": result.global_new_nodes_added,
         "global_reused_nodes": result.global_reused_nodes,
         "global_new_edges_added": result.global_new_edges_added,
@@ -440,6 +461,7 @@ def _failure_result(
     repeat_index: int,
     merge_mode: str,
     canonicalization_mode: str,
+    prompt_mode: str,
     prompt_profile_summary: dict[str, object] | None = None,
 ) -> dict[str, object]:
     """Create a summary entry for a failed document run."""
@@ -468,6 +490,7 @@ def _failure_result(
         "heuristic_warning": None,
         "merge_mode": merge_mode,
         "canonicalization_mode": canonicalization_mode,
+        "prompt_mode": prompt_mode,
         "global_new_nodes_added": None,
         "global_reused_nodes": None,
         "global_new_edges_added": None,
