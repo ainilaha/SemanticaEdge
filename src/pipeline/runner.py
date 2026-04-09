@@ -42,6 +42,7 @@ class PipelineRunResult:
     unit_type_distribution: dict[str, int]
     graph_validation_passed: bool
     heuristic_warning: str | None
+    merge_mode: str
     global_new_nodes_added: int | None
     global_reused_nodes: int | None
     global_new_edges_added: int | None
@@ -53,6 +54,11 @@ class PipelineRunResult:
     provenance_new_records: int | None
     canonical_total_nodes: int | None
     canonical_total_edges: int | None
+    append_only_new_nodes_added: int | None
+    append_only_reused_nodes: int | None
+    append_only_new_edges_added: int | None
+    append_only_total_nodes: int | None
+    append_only_total_edges: int | None
 
 
 @dataclass(slots=True)
@@ -67,12 +73,15 @@ class PipelineRunner:
         input_path: Path,
         output_root: Path,
         *,
+        output_namespace: str | None = None,
+        merge_mode: str = "canonical",
         config_snapshot: dict[str, object] | None = None,
     ) -> PipelineRunResult:
         """Run extraction, linking, document-graph build, and global merge for one document."""
         source_text = read_text_document(input_path)
         document_id = input_path.stem
-        backend_dir = ensure_directory(output_root / self.backend.name / document_id)
+        storage_name = output_namespace or self.backend.name
+        backend_dir = ensure_directory(output_root / storage_name / document_id)
 
         units_prompt = load_prompt(self.prompt_root / "extract_units.md")
         links_prompt = load_prompt(self.prompt_root / "infer_links.md")
@@ -109,7 +118,12 @@ class PipelineRunner:
 
         global_merge = None
         if self.backend.name == "qwen":
-            global_merge = merge_into_global_graph(output_root, self.backend.name, document_stage.graph)
+            global_merge = merge_into_global_graph(
+                output_root,
+                storage_name,
+                document_stage.graph,
+                merge_mode=merge_mode,
+            )
             export_global_merge_debug(backend_dir, global_merge)
 
         return PipelineRunResult(
@@ -123,6 +137,7 @@ class PipelineRunner:
             unit_type_distribution=document_stage.validation_report.unit_type_distribution,
             graph_validation_passed=document_stage.validation_report.graph_validation_passed,
             heuristic_warning=heuristic_warning,
+            merge_mode=merge_mode,
             global_new_nodes_added=None if global_merge is None else global_merge.new_nodes_added,
             global_reused_nodes=None if global_merge is None else global_merge.reused_nodes,
             global_new_edges_added=None if global_merge is None else global_merge.new_edges_added,
@@ -134,6 +149,31 @@ class PipelineRunner:
             provenance_new_records=None if global_merge is None else global_merge.new_provenance_records,
             canonical_total_nodes=None if global_merge is None else global_merge.canonical_total_nodes,
             canonical_total_edges=None if global_merge is None else global_merge.canonical_total_edges,
+            append_only_new_nodes_added=(
+                None
+                if global_merge is None or merge_mode != "append_only"
+                else global_merge.new_nodes_added
+            ),
+            append_only_reused_nodes=(
+                None
+                if global_merge is None or merge_mode != "append_only"
+                else global_merge.reused_nodes
+            ),
+            append_only_new_edges_added=(
+                None
+                if global_merge is None or merge_mode != "append_only"
+                else global_merge.new_edges_added
+            ),
+            append_only_total_nodes=(
+                None
+                if global_merge is None or merge_mode != "append_only"
+                else global_merge.total_nodes
+            ),
+            append_only_total_edges=(
+                None
+                if global_merge is None or merge_mode != "append_only"
+                else global_merge.total_edges
+            ),
         )
 
 

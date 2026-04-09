@@ -115,22 +115,10 @@ Run one sample:
 python3 scripts/run_experiment.py --backend qwen --input data/raw/samples/sample1.txt
 ```
 
-Run all sample documents:
-
-```bash
-python3 scripts/run_experiment.py --backend qwen --all-samples
-```
-
 Run the controlled evaluation corpus:
 
 ```bash
 python3 scripts/run_experiment.py --backend qwen --dataset controlled
-```
-
-Run repeated stability passes on the same sample set:
-
-```bash
-python3 scripts/run_experiment.py --backend qwen --all-samples --repeat 2
 ```
 
 Run repeated passes on the controlled corpus:
@@ -139,23 +127,31 @@ Run repeated passes on the controlled corpus:
 python3 scripts/run_experiment.py --backend qwen --dataset controlled --repeat 2
 ```
 
-Use a longer timeout for batch runs if needed:
+Run the true append-only baseline on the controlled corpus:
+
+```bash
+python3 scripts/run_experiment.py --backend qwen --dataset controlled --repeat 2 --merge-mode append_only
+```
+
+Use a longer timeout for controlled batch runs if needed:
 
 ```bash
 export DASHSCOPE_TIMEOUT_SECONDS=300
-python3 scripts/run_experiment.py --backend qwen --all-samples --repeat 2
+python3 scripts/run_experiment.py --backend qwen --dataset controlled --repeat 2
 ```
 
 Use a custom config or output root:
 
 ```bash
-python3 scripts/run_experiment.py --config configs/default.yaml --output-root outputs --backend qwen --all-samples
+python3 scripts/run_experiment.py --config configs/default.yaml --output-root outputs --backend qwen --dataset controlled --repeat 2
 ```
 
-Generate diagnostic plots from the latest Qwen summary:
+Generate diagnostic and comparison plots from canonical and append-only summaries:
 
 ```bash
-python3 scripts/plot_diagnostics.py
+python3 scripts/plot_diagnostics.py \
+  --summary outputs/qwen/summary.json \
+  --append-summary outputs/qwen_append_only/summary.json
 ```
 
 ## Output Layout
@@ -177,7 +173,13 @@ Batch and global artifacts:
 - `outputs/qwen/global_canonical_graph.json`: canonical semantic graph without duplicate semantic edges
 - `outputs/qwen/global_provenance.json`: provenance records for repeated support
 - `outputs/qwen/global_canonical_consolidation_debug.json`: canonical-node consolidation diagnostics
-- `outputs/qwen/plots/*.pdf`: publication-oriented diagnostic plots
+- `outputs/qwen/figures/*.pdf`: publication-oriented diagnostic and comparison plots
+
+Append-only baseline artifacts:
+- `outputs/qwen_append_only/summary.json`: append-only batch summary
+- `outputs/qwen_append_only/global_graph.json`: append-only global graph without reuse
+- `outputs/qwen_append_only/global_provenance.json`: provenance records tied to append-only node ids
+- `outputs/qwen_append_only/<document_id>/`: per-document append-only outputs in a separate namespace
 
 ## Design Constraints
 - Backend-specific code stays in `src/backends/`

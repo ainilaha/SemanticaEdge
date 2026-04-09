@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import json
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -11,44 +9,43 @@ import networkx as nx
 from networkx.readwrite import json_graph
 
 from src.canonicalization import canonical_edge_key, canonical_node_key, canonical_substrate_key, normalize_canonical_text
+from src.global_merge.append_only import merge_into_append_only_graph
+from src.global_merge.base import (
+    GLOBAL_CANONICAL_CONSOLIDATION_DEBUG_FILENAME,
+    GLOBAL_CANONICAL_GRAPH_FILENAME,
+    GLOBAL_GRAPH_FILENAME,
+    GLOBAL_PROVENANCE_FILENAME,
+    GlobalGraphMergeResult,
+    export_global_merge_debug,
+    load_canonical_graph,
+    load_global_graph,
+    next_global_node_id,
+)
 from src.provenance import load_provenance_records, next_provenance_id, save_provenance_records
-from src.utils.files import ensure_directory, write_json
+from src.utils.files import write_json
 
 
-@dataclass(slots=True)
-class GlobalGraphMergeResult:
-    """Summary of one document update into global semantic and provenance stores."""
+def merge_into_global_graph(
+    output_root: Path,
+    storage_name: str,
+    document_graph: nx.DiGraph,
+    *,
+    merge_mode: str = "canonical",
+) -> GlobalGraphMergeResult:
+    """Apply the update operator U(G, D) in canonical or append-only mode."""
+    if merge_mode == "append_only":
+        return merge_into_append_only_graph(output_root, storage_name, document_graph)
+    if merge_mode != "canonical":
+        raise ValueError(f"Unsupported merge mode: {merge_mode}")
 
-    new_nodes_added: int
-    reused_nodes: int
-    new_edges_added: int
-    total_nodes: int
-    total_edges: int
-    new_canonical_nodes: int
-    reused_canonical_nodes: int
-    new_canonical_edges: int
-    new_provenance_records: int
-    canonical_total_nodes: int
-    canonical_total_edges: int
-    debug_records: list[dict[str, Any]]
+    global_graph_path = output_root / storage_name / GLOBAL_GRAPH_FILENAME
+    canonical_graph_path = output_root / storage_name / GLOBAL_CANONICAL_GRAPH_FILENAME
+    provenance_path = output_root / storage_name / GLOBAL_PROVENANCE_FILENAME
 
-
-GLOBAL_GRAPH_FILENAME = "global_graph.json"
-GLOBAL_CANONICAL_GRAPH_FILENAME = "global_canonical_graph.json"
-GLOBAL_PROVENANCE_FILENAME = "global_provenance.json"
-GLOBAL_CANONICAL_CONSOLIDATION_DEBUG_FILENAME = "global_canonical_consolidation_debug.json"
-
-
-def merge_into_global_graph(output_root: Path, backend_name: str, document_graph: nx.DiGraph) -> GlobalGraphMergeResult:
-    """Apply the update operator U(G, D) to legacy, canonical, and provenance stores."""
-    global_graph_path = output_root / backend_name / GLOBAL_GRAPH_FILENAME
-    canonical_graph_path = output_root / backend_name / GLOBAL_CANONICAL_GRAPH_FILENAME
-    provenance_path = output_root / backend_name / GLOBAL_PROVENANCE_FILENAME
-
-    global_graph = _load_global_graph(global_graph_path)
-    canonical_graph = _load_canonical_graph(canonical_graph_path)
+    global_graph = load_global_graph(global_graph_path)
+    canonical_graph = load_canonical_graph(canonical_graph_path)
     provenance_records = load_provenance_records(provenance_path)
-    consolidation_debug_path = output_root / backend_name / GLOBAL_CANONICAL_CONSOLIDATION_DEBUG_FILENAME
+    consolidation_debug_path = output_root / storage_name / GLOBAL_CANONICAL_CONSOLIDATION_DEBUG_FILENAME
 
     canonical_index = _build_canonical_index(global_graph)
     canonical_substrate_index = _build_canonical_substrate_index(canonical_graph)
@@ -71,7 +68,7 @@ def merge_into_global_graph(output_root: Path, backend_name: str, document_graph
             node_mapping[document_node_id] = existing_node_id
             reused_nodes += 1
             if canonical_node_id is None:
-                canonical_node_id = _next_global_node_id(canonical_graph)
+                canonical_node_id = next_global_node_id(canonical_graph)
                 canonical_graph.add_node(
                     canonical_node_id,
                     **attributes,
@@ -94,14 +91,14 @@ def merge_into_global_graph(output_root: Path, backend_name: str, document_graph
             )
             continue
 
-        global_node_id = _next_global_node_id(global_graph)
+        global_node_id = next_global_node_id(global_graph)
         node_mapping[document_node_id] = global_node_id
         global_graph.add_node(global_node_id, **attributes)
         canonical_index[normalized_canonical_text] = global_node_id
         new_nodes_added += 1
 
         if canonical_node_id is None:
-            canonical_node_id = _next_global_node_id(canonical_graph)
+            canonical_node_id = next_global_node_id(canonical_graph)
             canonical_graph.add_node(
                 canonical_node_id,
                 **attributes,
@@ -180,6 +177,7 @@ def merge_into_global_graph(output_root: Path, backend_name: str, document_graph
     save_provenance_records(provenance_path, provenance_records)
     write_json(consolidation_debug_path, {"records": consolidation_debug_records})
     return GlobalGraphMergeResult(
+        merge_mode="canonical",
         new_nodes_added=new_nodes_added,
         reused_nodes=reused_nodes,
         new_edges_added=new_edges_added,
@@ -193,44 +191,6 @@ def merge_into_global_graph(output_root: Path, backend_name: str, document_graph
         canonical_total_edges=canonical_graph.number_of_edges(),
         debug_records=debug_records,
     )
-
-
-def export_global_merge_debug(output_dir: Path, merge_result: GlobalGraphMergeResult) -> None:
-    """Write per-document global merge diagnostics without altering main artifacts."""
-    write_json(
-        output_dir / "global_merge_debug.json",
-        {
-            "units": merge_result.debug_records,
-            "canonical_update": {
-                "new_canonical_nodes": merge_result.new_canonical_nodes,
-                "reused_canonical_nodes": merge_result.reused_canonical_nodes,
-                "new_canonical_edges": merge_result.new_canonical_edges,
-                "new_provenance_records": merge_result.new_provenance_records,
-                "canonical_total_nodes": merge_result.canonical_total_nodes,
-                "canonical_total_edges": merge_result.canonical_total_edges,
-            },
-        },
-    )
-
-
-def _load_global_graph(path: Path) -> nx.MultiDiGraph:
-    """Load an existing global graph or create a new empty one."""
-    if not path.exists():
-        ensure_directory(path.parent)
-        return nx.MultiDiGraph()
-
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    return nx.MultiDiGraph(json_graph.node_link_graph(payload, directed=True, multigraph=True))
-
-
-def _load_canonical_graph(path: Path) -> nx.MultiDiGraph:
-    """Load the canonical semantic graph or create a new empty substrate graph."""
-    if not path.exists():
-        ensure_directory(path.parent)
-        return nx.MultiDiGraph()
-
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    return nx.MultiDiGraph(json_graph.node_link_graph(payload, directed=True, multigraph=True))
 
 
 def _build_canonical_index(graph: nx.Graph) -> dict[str, str]:
@@ -362,14 +322,3 @@ def _canonical_edge_keys(graph: nx.MultiDiGraph) -> set[tuple[str, str, str]]:
         relation_type = str(attributes.get("relation_type", edge_key))
         edge_keys.add(canonical_edge_key(str(source_id), str(target_id), relation_type))
     return edge_keys
-
-
-def _next_global_node_id(graph: nx.MultiDiGraph) -> str:
-    """Allocate the next stable global node identifier."""
-    max_index = 0
-    for node_id in graph.nodes:
-        if isinstance(node_id, str) and node_id.startswith("g"):
-            suffix = node_id[1:]
-            if suffix.isdigit():
-                max_index = max(max_index, int(suffix))
-    return f"g{max_index + 1}"

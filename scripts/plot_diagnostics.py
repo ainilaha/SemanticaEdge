@@ -1,4 +1,4 @@
-"""python3 scripts/plot_diagnostics.py --summary outputs/qwen/summary.json"""
+"""python3 scripts/plot_diagnostics.py --summary outputs/qwen/summary.json --append-summary outputs/qwen_append_only/summary.json"""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SUMMARY_PATH = PROJECT_ROOT / "outputs" / "qwen" / "summary.json"
+DEFAULT_APPEND_SUMMARY_PATH = PROJECT_ROOT / "outputs" / "qwen_append_only" / "summary.json"
 FIGURE_SIZE = (5, 4)
 AXIS_LABEL_SIZE = 11
 TICK_LABEL_SIZE = 9
@@ -41,6 +42,10 @@ GROUP_COMPARISON_HATCHES = {
     "P1 Prov": "--",
     "P2 Edges": "\\\\",
     "P2 Prov": "oo",
+    "P1 Canonical": "//",
+    "P1 Baseline": "..",
+    "P2 Canonical": "\\\\",
+    "P2 Baseline": "xx",
 }
 GROUP_ORDER = [
     "group_a_core",
@@ -105,6 +110,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Build the CLI parser for diagnostic plotting."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--summary", type=Path, default=DEFAULT_SUMMARY_PATH)
+    parser.add_argument("--append-summary", type=Path, default=DEFAULT_APPEND_SUMMARY_PATH)
     return parser
 
 
@@ -113,11 +119,12 @@ def main() -> int:
     plt.style.use("seaborn-v0_8-whitegrid")
     args = build_parser().parse_args()
     summary = _load_summary(args.summary)
+    append_summary = _load_summary(args.append_summary)
     metrics = _build_step_metrics(summary)
     if not metrics:
         raise SystemExit(f"No document records found in {args.summary}")
     group_metrics = compute_group_metrics(metrics)
-    baseline_rows = compute_append_only_baseline(metrics)
+    baseline_rows = compute_append_only_baseline(metrics, append_summary)
 
     figures_dir = args.summary.parent / "figures"
     figures_dir.mkdir(parents=True, exist_ok=True)
@@ -136,6 +143,7 @@ def main() -> int:
         _plot_group_new_vs_reused_nodes(group_metrics, figures_dir),
         _plot_group_compression_ratio(group_metrics, figures_dir),
         _plot_group_new_edges_and_provenance(group_metrics, figures_dir),
+        _plot_group_reuse_ratio_vs_baseline(group_metrics, baseline_rows, figures_dir),
         _plot_canonical_vs_append_only_nodes(baseline_rows, metrics, figures_dir),
         _plot_canonical_vs_append_only_edges(baseline_rows, metrics, figures_dir),
         _plot_node_savings_over_time(baseline_rows, metrics, figures_dir),
@@ -256,25 +264,55 @@ def compute_group_metrics(metrics: list[StepMetrics]) -> list[GroupMetrics]:
     return rows
 
 
-def compute_append_only_baseline(metrics: list[StepMetrics]) -> list[dict[str, float | int | str]]:
-    """Construct a synthetic append-only baseline from per-document node and edge counts."""
+def compute_append_only_baseline(
+    metrics: list[StepMetrics],
+    append_summary: dict[str, object],
+) -> list[dict[str, float | int | str]]:
+    """Align canonical and true append-only summaries by repeat and document id."""
+    append_documents = append_summary.get("documents", [])
+    if not isinstance(append_documents, list):
+        raise SystemExit("Append-only summary has no valid document list.")
+
+    append_index: dict[tuple[int, str], dict[str, object]] = {}
+    for document in append_documents:
+        if not isinstance(document, dict):
+            continue
+        key = (
+            int(document.get("repeat_index", 0) or 0),
+            str(document.get("document_id", "")),
+        )
+        append_index[key] = document
+
     rows: list[dict[str, float | int | str]] = []
-    append_only_total_nodes = 0
-    append_only_total_edges = 0
     for metric in metrics:
-        append_only_total_nodes += metric.nodes
-        append_only_total_edges += metric.edges
+        key = (metric.repeat_index, metric.document_id)
+        append_document = append_index.get(key)
+        if append_document is None:
+            raise SystemExit(
+                "Append-only summary is missing step "
+                f"(repeat_index={metric.repeat_index}, document_id={metric.document_id})."
+            )
+        append_total_nodes = int(append_document.get("append_only_total_nodes") or 0)
+        append_total_edges = int(append_document.get("append_only_total_edges") or 0)
+        append_reused_nodes = int(append_document.get("append_only_reused_nodes") or 0)
+        if append_reused_nodes != 0:
+            raise SystemExit(
+                "Append-only summary contains reused nodes, which violates the baseline definition "
+                f"for (repeat_index={metric.repeat_index}, document_id={metric.document_id})."
+            )
         rows.append(
             {
                 "step_index": metric.step_index,
                 "repeat_index": metric.repeat_index,
                 "document_id": metric.document_id,
+                "group": metric.group,
                 "canonical_total_nodes": metric.canonical_total_nodes,
                 "canonical_total_edges": metric.canonical_total_edges,
-                "append_only_total_nodes": append_only_total_nodes,
-                "append_only_total_edges": append_only_total_edges,
-                "node_savings": append_only_total_nodes - metric.canonical_total_nodes,
-                "edge_savings": append_only_total_edges - metric.canonical_total_edges,
+                "append_only_total_nodes": append_total_nodes,
+                "append_only_total_edges": append_total_edges,
+                "append_only_reused_nodes": append_reused_nodes,
+                "node_savings": append_total_nodes - metric.canonical_total_nodes,
+                "edge_savings": append_total_edges - metric.canonical_total_edges,
             }
         )
     return rows
@@ -505,23 +543,25 @@ def _write_baseline_comparison_table(
 ) -> Path:
     """Write the append-only baseline comparison table to CSV."""
     output_path = figures_dir / "baseline_comparison_table.csv"
+    fieldnames = [
+        "step_index",
+        "repeat_index",
+        "document_id",
+        "canonical_total_nodes",
+        "canonical_total_edges",
+        "append_only_total_nodes",
+        "append_only_total_edges",
+        "node_savings",
+        "edge_savings",
+    ]
     with output_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(
             handle,
-            fieldnames=[
-                "step_index",
-                "repeat_index",
-                "document_id",
-                "canonical_total_nodes",
-                "canonical_total_edges",
-                "append_only_total_nodes",
-                "append_only_total_edges",
-                "node_savings",
-                "edge_savings",
-            ],
+            fieldnames=fieldnames,
         )
         writer.writeheader()
-        writer.writerows(baseline_rows)
+        for row in baseline_rows:
+            writer.writerow({field: row[field] for field in fieldnames})
     return output_path
 
 
@@ -538,6 +578,74 @@ def _plot_group_reuse_ratio(group_metrics: list[GroupMetrics], figures_dir: Path
     axis.set_ylim(0, 1)
     figure.tight_layout()
     output_path = figures_dir / "group_reuse_ratio.pdf"
+    figure.savefig(output_path, format="pdf")
+    plt.close(figure)
+    return output_path
+
+
+def _plot_group_reuse_ratio_vs_baseline(
+    group_metrics: list[GroupMetrics],
+    baseline_rows: list[dict[str, float | int | str]],
+    figures_dir: Path,
+) -> Path:
+    """Compare canonical reuse ratio against the true append-only baseline by group."""
+    positions = _group_positions()
+    width = 0.16
+    baseline_values = _baseline_group_reuse_values(baseline_rows)
+    figure, axis = plt.subplots(figsize=FIGURE_SIZE)
+    for offset, (repeat_index, values, label, hatch) in enumerate(
+        [
+            (
+                1,
+                [
+                    _group_metric_value(group_metrics, group, 1, "mean_reuse_ratio")
+                    for group in GROUP_ORDER
+                ],
+                "P1 Canonical",
+                GROUP_COMPARISON_HATCHES["P1 Canonical"],
+            ),
+            (
+                1,
+                [baseline_values.get((group, 1), 0.0) for group in GROUP_ORDER],
+                "P1 Baseline",
+                GROUP_COMPARISON_HATCHES["P1 Baseline"],
+            ),
+            (
+                2,
+                [
+                    _group_metric_value(group_metrics, group, 2, "mean_reuse_ratio")
+                    for group in GROUP_ORDER
+                ],
+                "P2 Canonical",
+                GROUP_COMPARISON_HATCHES["P2 Canonical"],
+            ),
+            (
+                2,
+                [baseline_values.get((group, 2), 0.0) for group in GROUP_ORDER],
+                "P2 Baseline",
+                GROUP_COMPARISON_HATCHES["P2 Baseline"],
+            ),
+        ]
+    ):
+        del repeat_index
+        axis.bar(
+            [position + (offset - 1.5) * width * 0.95 for position in positions],
+            values,
+            width=width,
+            label=label,
+            hatch=hatch,
+            edgecolor="black",
+            linewidth=0.8,
+        )
+    axis.set_xlabel("Group", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylabel("Mean Reuse Ratio", fontsize=AXIS_LABEL_SIZE)
+    axis.set_ylim(0, 1)
+    axis.set_xticks(positions)
+    axis.set_xticklabels([GROUP_LABELS[group] for group in GROUP_ORDER])
+    _place_legend(axis, ncol=2, loc="upper right")
+    _style_group_axis(axis)
+    figure.tight_layout()
+    output_path = figures_dir / "group_reuse_ratio_vs_baseline.pdf"
     figure.savefig(output_path, format="pdf")
     plt.close(figure)
     return output_path
@@ -785,6 +893,21 @@ def _group_metric_value(
         if row.group == group and row.repeat_index == repeat_index:
             return float(getattr(row, metric_attr))
     return 0.0
+
+
+def _baseline_group_reuse_values(
+    baseline_rows: list[dict[str, float | int | str]],
+) -> dict[tuple[str, int], float]:
+    """Aggregate true append-only reuse ratios by group and repeat."""
+    grouped: dict[tuple[str, int], list[float]] = {}
+    for row in baseline_rows:
+        group = str(row["group"])
+        repeat_index = int(row["repeat_index"])
+        grouped.setdefault((group, repeat_index), []).append(0.0)
+    return {
+        key: mean(values)
+        for key, values in grouped.items()
+    }
 
 
 def _plot_repeat_group_bars(
