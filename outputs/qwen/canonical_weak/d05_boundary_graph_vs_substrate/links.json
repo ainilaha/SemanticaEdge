@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "While the first unit states that a graph can be used as a semantic substrate, the second unit claims that not every graph is a canonical substrate for knowledge reuse, which implies a contradiction.",
+      "relation_type": "contradicts",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "The claim that not every graph is a canonical substrate for knowledge reuse (u2) supports the idea that the broader term should not always collapse into the narrower one (u3).",
+      "relation_type": "supports",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

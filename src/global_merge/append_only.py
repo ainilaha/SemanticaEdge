@@ -18,7 +18,11 @@ from src.provenance import load_provenance_records, next_provenance_id, save_pro
 from src.utils.files import write_json
 
 
-def merge_into_append_only_graph(output_root: Path, storage_name: str, document_graph: nx.DiGraph) -> GlobalGraphMergeResult:
+def merge_into_append_only_graph(
+    output_root: Path,
+    storage_name: str | Path,
+    document_graph: nx.DiGraph,
+) -> GlobalGraphMergeResult:
     """Append one document graph to a naive global store with fresh nodes and edges."""
     global_graph_path = output_root / storage_name / GLOBAL_GRAPH_FILENAME
     provenance_path = output_root / storage_name / GLOBAL_PROVENANCE_FILENAME

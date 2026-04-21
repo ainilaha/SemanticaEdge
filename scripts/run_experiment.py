@@ -18,6 +18,7 @@ from src.canonicalization import CANONICALIZATION_MODES
 from src.pipeline import PipelineRunResult, PipelineRunner
 from src.utils import load_project_config
 from src.utils.files import ensure_directory, write_json
+from src.utils.output_paths import resolve_run_namespace, resolve_run_output_dir
 
 
 @dataclass(slots=True)
@@ -57,11 +58,18 @@ def main() -> int:
     config = load_project_config(args.config)
     backend_name = args.backend or config.backend
     output_root = args.output_root or config.output_root
-    output_namespace = _output_namespace(
-        backend_name,
-        args.merge_mode,
-        args.canonicalization_mode,
-        args.prompt_mode,
+    output_namespace = resolve_run_namespace(
+        backend=backend_name,
+        merge_mode=args.merge_mode,
+        canonicalization_mode=args.canonicalization_mode,
+        prompt_mode=args.prompt_mode,
+    )
+    run_output_dir = resolve_run_output_dir(
+        output_root,
+        backend=backend_name,
+        merge_mode=args.merge_mode,
+        canonicalization_mode=args.canonicalization_mode,
+        prompt_mode=args.prompt_mode,
     )
     resolved_dataset = _resolve_dataset(args.input, config.data_root, args.all_samples, args.dataset)
     dataset_name = resolved_dataset.name
@@ -135,7 +143,8 @@ def main() -> int:
                         "repeat": args.repeat,
                         "repeat_index": repeat_index,
                         "output_root": str(output_root),
-                        "output_namespace": output_namespace,
+                        "output_namespace": str(output_namespace),
+                        "run_output_dir": str(run_output_dir),
                         "data_root": str(config.data_root),
                         "input": str(input_path),
                         "config_path": str(args.config),
@@ -160,7 +169,7 @@ def main() -> int:
                 all_profile_records.extend(result.prompt_profile_records)
             except Exception as exc:
                 had_failures = True
-                failed_output_dir = output_root / output_namespace / input_path.stem
+                failed_output_dir = run_output_dir / input_path.stem
                 profile_summary, profile_records = _load_profile_artifacts(failed_output_dir)
                 result_dict = _failure_result(
                     input_path,
@@ -231,7 +240,26 @@ def main() -> int:
         },
         "documents": results,
     }
-    summary_path = ensure_directory(output_root / output_namespace) / "summary.json"
+    run_config_snapshot = {
+        "backend": backend_name,
+        "dataset": dataset_name,
+        "dataset_root": None if resolved_dataset.dataset_root is None else str(resolved_dataset.dataset_root),
+        "manifest_path": None if resolved_dataset.manifest_path is None else str(resolved_dataset.manifest_path),
+        "merge_mode": args.merge_mode,
+        "canonicalization_mode": args.canonicalization_mode,
+        "prompt_mode": args.prompt_mode,
+        "model_name": config.model_name,
+        "temperature": config.temperature,
+        "max_retries": config.max_retries,
+        "timeout_seconds": config.timeout_seconds,
+        "repeat": args.repeat,
+        "output_root": str(output_root),
+        "run_output_dir": str(run_output_dir),
+        "config_path": str(args.config),
+    }
+    run_dir = ensure_directory(run_output_dir)
+    write_json(run_dir / "config_snapshot.json", run_config_snapshot)
+    summary_path = run_dir / "summary.json"
     write_json(summary_path, summary)
     if backend_name == "qwen":
         print(f"batch_total_reused_nodes: {total_reused_nodes}")
@@ -247,6 +275,7 @@ def main() -> int:
                 f"repeat_command: {_repeat_command(backend_name, args.repeat, args.merge_mode, args.canonicalization_mode, args.prompt_mode, args.dataset)}"
             )
     print(f"summary_json: {summary_path}")
+    print(f"resolved_output_dir: {run_output_dir}")
     _print_profile_summary(
         total_api_calls=total_api_calls,
         total_prompt_chars=total_prompt_chars,
@@ -400,18 +429,6 @@ def _repeat_command(
     if prompt_mode != "full":
         parts.append(f"--prompt-mode {prompt_mode}")
     return " ".join(parts)
-
-
-def _output_namespace(backend_name: str, merge_mode: str, canonicalization_mode: str, prompt_mode: str) -> str:
-    """Choose the storage namespace for one backend and merge mode."""
-    suffixes: list[str] = []
-    if merge_mode == "canonical" and canonicalization_mode == "weak":
-        suffixes.append("weak_canonical")
-    elif merge_mode != "canonical":
-        suffixes.append(merge_mode)
-    if prompt_mode == "compact":
-        suffixes.append("compact_prompt")
-    return backend_name if not suffixes else "_".join([backend_name, *suffixes])
 
 
 def _result_to_dict(result: PipelineRunResult, repeat_index: int) -> dict[str, object]:

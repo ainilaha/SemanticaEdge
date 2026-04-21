@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. Stable canonical text makes node reuse deterministic across repeated runs.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. It also reduces accidental node fragmentation.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    }
+  ]
+}

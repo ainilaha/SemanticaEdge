@@ -1,0 +1,28 @@
+{
+  "units": [
+    {
+      "canonical_text": "linked semantic units support incremental wiki construction",
+      "description": "Linked semantic units facilitate the gradual building of a wiki.",
+      "label": "Linked Semantic Units Support Wiki Construction",
+      "source_span": "Linked semantic units support incremental wiki construction.",
+      "unit_id": "u1",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "wiki page summarizes cluster of validated propositions",
+      "description": "A wiki page can provide a summary of a group of validated propositions.",
+      "label": "Wiki Page Summarizes Propositions",
+      "source_span": "A wiki page can summarize a cluster of validated propositions instead of copying raw source text.",
+      "unit_id": "u2",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "summarize propositions keeps wiki grounded in substrate",
+      "description": "Summarizing validated propositions helps keep the wiki connected to its original source material.",
+      "label": "Summarizing Keeps Wiki Grounded",
+      "source_span": "This keeps the wiki grounded in the substrate.",
+      "unit_id": "u3",
+      "unit_type": "observation"
+    }
+  ]
+}

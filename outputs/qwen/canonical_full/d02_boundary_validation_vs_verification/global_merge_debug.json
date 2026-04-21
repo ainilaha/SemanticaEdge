@@ -1,0 +1,34 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 97,
+    "canonical_total_nodes": 115,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 3
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "validation checks graph artifacts for structural rules",
+      "matched_canonical_node_id": "g77",
+      "matched_global_node_id": "g77",
+      "node_action": "reused",
+      "normalized_canonical_text": "validation checks graph artifacts for structural rules"
+    },
+    {
+      "canonical_text": "verification checks graph for intended semantics",
+      "matched_canonical_node_id": "g78",
+      "matched_global_node_id": "g78",
+      "node_action": "reused",
+      "normalized_canonical_text": "verification checks graph for intended semantics"
+    },
+    {
+      "canonical_text": "validation and verification are related tasks",
+      "matched_canonical_node_id": "g79",
+      "matched_global_node_id": "g79",
+      "node_action": "reused",
+      "normalized_canonical_text": "validation and verification are related tasks"
+    }
+  ]
+}

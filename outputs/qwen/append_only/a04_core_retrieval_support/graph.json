@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "a04_core_retrieval_support",
+    "title": "a04_core_retrieval_support"
+  },
+  "links": [
+    {
+      "evidence": "A query can follow typed edges instead of relying on raw paragraph co-occurrence. This makes retrieval more interpretable.",
+      "relation_type": "causes",
+      "source": "u2",
+      "target": "u3"
+    },
+    {
+      "evidence": "Explicit relation types improve retrieval from a semantic graph. A query can follow typed edges instead of relying on raw paragraph co-occurrence.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "query follows typed edges",
+      "description": "A query can use typed edges in the semantic graph to find information.",
+      "id": "u2",
+      "label": "Query Method",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "explicit relation types improve retrieval from semantic graph",
+      "description": "Explicitly defining relation types in a semantic graph enhances the ability to retrieve information.",
+      "id": "u1",
+      "label": "Relation Types and Retrieval",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "typed edges make retrieval more interpretable",
+      "description": "Using typed edges in queries makes the retrieval process more understandable and meaningful.",
+      "id": "u3",
+      "label": "Interpretable Retrieval",
+      "unit_type": "observation"
+    }
+  ]
+}

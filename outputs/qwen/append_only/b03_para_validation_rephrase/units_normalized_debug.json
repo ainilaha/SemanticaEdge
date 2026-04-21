@@ -1,0 +1,52 @@
+{
+  "units": [
+    {
+      "canonical_text": "structural checking occurs before graph artifact emission",
+      "description": "Before any graph artifact is emitted, structural checking has to occur.",
+      "label": "Structural Checking Before Emission",
+      "source_span": "0-48",
+      "unit_id": "1",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "identifiers must be well formed",
+      "description": "Identifiers must be well formed as part of the structural checking.",
+      "label": "Well-Formed Identifiers",
+      "source_span": "50-79",
+      "unit_id": "2",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "links must point to valid units",
+      "description": "Links must point to valid units as part of the structural checking.",
+      "label": "Valid Unit Links",
+      "source_span": "81-111",
+      "unit_id": "3",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "relation labels must be allowed",
+      "description": "Relation labels must be allowed as part of the structural checking.",
+      "label": "Allowed Relation Labels",
+      "source_span": "113-143",
+      "unit_id": "4",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "stop failures upstream avoids contamination by invalid edges",
+      "description": "By stopping those failures upstream, the substrate avoids contamination by invalid edges.",
+      "label": "Upstream Failure Prevention",
+      "source_span": "145-206",
+      "unit_id": "5",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "operational stability follows from constraint",
+      "description": "Operational stability follows from that constraint.",
+      "label": "Operational Stability",
+      "source_span": "208-247",
+      "unit_id": "6",
+      "unit_type": "observation"
+    }
+  ]
+}

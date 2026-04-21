@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-1d73de6d-5e9c-93f7-980b-57ca00d889c3",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"validation checks unit identifiers, link endpoints, and allowed relation types\",\n      \"label\": \"Validation Process\",\n      \"description\": \"The validation process should check unit identifiers, link endpoints, and allowed relation types before graph export.\",\n      \"source_span\": \"Validation should check unit identifiers, link endpoints, and allowed relation types before graph export.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"saving configuration snapshots with outputs supports reproducibility\",\n      \"label\": \"Saving Configuration Snapshots\",\n      \"description\": \"Saving configuration snapshots with outputs supports reproducibility, which adds audit value without changing graph semantics.\",\n      \"source_span\": \"Saving configuration snapshots with outputs supports reproducibility. This adds audit value without changing graph semantics.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776103683,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 200,
+    "prompt_tokens": 1366,
+    "total_tokens": 1566,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 1024
+    }
+  }
+}

@@ -1,0 +1,3 @@
+document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
+d07_boundary_partial_overlap_retrieval,extraction,qwen,6540,1635,1143,286,15.400393,True,0,
+d07_boundary_partial_overlap_retrieval,linking,qwen,3097,775,406,102,6.540997,True,0,

@@ -1,0 +1,44 @@
+{
+  "units": [
+    {
+      "canonical_text": "accepted update leaves provenance trace",
+      "description": "Every accepted update leaves a trace of its provenance.",
+      "label": "Update Provenance Trace Observation",
+      "source_span": "Every accepted update still leaves a provenance trace",
+      "unit_id": "u5",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "match and retain material in canonical form",
+      "description": "Method to match and retain material that is already in canonical form.",
+      "label": "Material Matching and Retention Method",
+      "source_span": "Material already present in canonical form should be matched and retained",
+      "unit_id": "u3",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "substrate not rebuilt from nothing",
+      "description": "The substrate is not completely rebuilt from scratch.",
+      "label": "Substrate Rebuilding Observation",
+      "source_span": "the substrate is not rebuilt from nothing",
+      "unit_id": "u2",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "document introduced through U(G, D)",
+      "description": "A method for introducing a document using the U(G, D) process.",
+      "label": "Document Introduction Method",
+      "source_span": "When a document is introduced through U(G, D)",
+      "unit_id": "u1",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "novel meaning warrants additional structure",
+      "description": "Only genuinely novel meaning justifies the addition of new structure.",
+      "label": "Novel Meaning Claim",
+      "source_span": "whereas only genuinely novel meaning warrants additional structure",
+      "unit_id": "u4",
+      "unit_type": "claim"
+    }
+  ]
+}

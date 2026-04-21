@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-13080a92-012a-91fb-a0ed-dfcccf6cb605",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"typed edges support retrieval in semantic graph\",\n      \"label\": \"Typed Edges Support Retrieval\",\n      \"description\": \"Typed edges can support retrieval in a semantic graph.\",\n      \"source_span\": \"0-47\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"typed edges enable retrieval workflows in some systems\",\n      \"label\": \"Typed Edges Enable Workflows\",\n      \"description\": \"In some systems, typed edges also enable retrieval workflows.\",\n      \"source_span\": \"50-98\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"two statements are close but not always identical\",\n      \"label\": \"Statements Not Always Identical\",\n      \"description\": \"The two statements are close, but they are not always identical.\",\n      \"source_span\": \"100-149\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776140301,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 237,
+    "prompt_tokens": 1364,
+    "total_tokens": 1601,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}

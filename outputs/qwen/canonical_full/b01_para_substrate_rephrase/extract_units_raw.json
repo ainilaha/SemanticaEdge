@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-33042173-05ee-9051-b89a-0491692e2392",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"reusability is easier to assess with persistent graph identities\",\n      \"label\": \"Reusability Assessment\",\n      \"description\": \"Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities.\",\n      \"source_span\": \"Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"substrate treats normalized assertions as persistent graph identities\",\n      \"label\": \"Substrate Method\",\n      \"description\": \"The substrate treats normalized assertions as persistent graph identities, which aids in assessing reusability.\",\n      \"source_span\": \"the substrate treats normalized assertions as persistent graph identities\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"document-specific support is kept in provenance records\",\n      \"label\": \"Provenance Record Keeping\",\n      \"description\": \"Document-specific support is maintained in provenance records rather than being fused into the persistent graph identities.\",\n      \"source_span\": \"document-specific support is kept in provenance records\"\n    },\n    {\n      \"unit_id\": \"u4\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"architecture separates stable meaning from source trace\",\n      \"label\": \"Architecture Claim\",\n      \"description\": \"The architecture separates stable meaning from the source trace, keeping document-specific support in provenance records.\",\n      \"source_span\": \"The architecture therefore separates stable meaning from source trace.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776100031,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 361,
+    "prompt_tokens": 1376,
+    "total_tokens": 1737,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 1024
+    }
+  }
+}

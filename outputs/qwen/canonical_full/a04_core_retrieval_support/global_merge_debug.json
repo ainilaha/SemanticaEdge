@@ -1,0 +1,36 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 70,
+    "canonical_total_nodes": 100,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 2,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 1
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "explicit relation types improve retrieval from semantic graph",
+      "matched_canonical_node_id": "g11",
+      "matched_global_node_id": "g11",
+      "node_action": "reused",
+      "normalized_canonical_text": "explicit relation types improve retrieval from semantic graph"
+    },
+    {
+      "assigned_global_node_id": "g99",
+      "canonical_text": "query follows typed edges",
+      "matched_canonical_node_id": "g99",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "query follows typed edges"
+    },
+    {
+      "assigned_global_node_id": "g100",
+      "canonical_text": "retrieval becomes more interpretable",
+      "matched_canonical_node_id": "g100",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "retrieval becomes more interpretable"
+    }
+  ]
+}

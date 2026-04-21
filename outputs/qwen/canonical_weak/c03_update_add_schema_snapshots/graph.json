@@ -1,0 +1,32 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "c03_update_add_schema_snapshots",
+    "title": "c03_update_add_schema_snapshots"
+  },
+  "links": [
+    {
+      "evidence": "The validation process (u1) and saving configuration snapshots (u2) both contribute to the overall quality and reproducibility of the graph, suggesting a supportive relationship.",
+      "relation_type": "supports",
+      "source": "u1",
+      "target": "u2"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "sav configuration snapshots with outputs supports reproducibility",
+      "description": "Saving configuration snapshots with outputs supports reproducibility, which adds audit value without changing graph semantics.",
+      "id": "u2",
+      "label": "Saving Configuration Snapshots",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types",
+      "description": "The validation process should check unit identifiers, link endpoints, and allowed relation types before graph export.",
+      "id": "u1",
+      "label": "Validation Process",
+      "unit_type": "method"
+    }
+  ]
+}

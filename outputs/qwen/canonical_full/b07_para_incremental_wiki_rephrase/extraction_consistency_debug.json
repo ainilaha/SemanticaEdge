@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "pages assembled from clusters of propositions",
+      "original_canonical_text": "pages assembled from clusters of propositions",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "incremental wiki authoring driven by validated and connected graph units",
+      "original_canonical_text": "incremental wiki authoring driven by validated and connected graph units",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "wiki remains anchored to evidence through arrangement",
+      "original_canonical_text": "wiki remains anchored to evidence through arrangement",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 105,
+    "canonical_total_nodes": 122,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 3
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "graph refresh recomputes artifacts without adding new information",
+      "matched_canonical_node_id": "g96",
+      "matched_global_node_id": "g96",
+      "node_action": "reused",
+      "normalized_canonical_text": "graph refresh recomputes artifacts without adding new information"
+    },
+    {
+      "canonical_text": "graph update adds new information to substrate",
+      "matched_canonical_node_id": "g94",
+      "matched_global_node_id": "g94",
+      "node_action": "reused",
+      "normalized_canonical_text": "graph update adds new information to substrate"
+    },
+    {
+      "canonical_text": "actions are related but not interchangeable",
+      "matched_canonical_node_id": "g95",
+      "matched_global_node_id": "g95",
+      "node_action": "reused",
+      "normalized_canonical_text": "actions are related but not interchangeable"
+    }
+  ]
+}

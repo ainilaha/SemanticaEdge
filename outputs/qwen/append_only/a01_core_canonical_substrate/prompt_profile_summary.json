@@ -1,0 +1,16 @@
+{
+  "aggregate": {
+    "mean_latency_sec_per_call": 14.566764,
+    "mean_prompt_tokens_est_per_call": 1249.0,
+    "mean_response_tokens_est_per_call": 246.0,
+    "total_api_calls": 2,
+    "total_latency_sec": 29.133529,
+    "total_prompt_chars": 9989,
+    "total_prompt_tokens_est": 2498,
+    "total_repair_calls": 0,
+    "total_response_chars": 1967,
+    "total_response_tokens_est": 492
+  },
+  "document_id": "a01_core_canonical_substrate",
+  "token_estimation_method": "approx_chars_div_4"
+}

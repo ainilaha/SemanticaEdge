@@ -19,8 +19,9 @@ from src.backends import GPTBackend, QwenBackend
 from src.pipeline import PipelineRunResult, PipelineRunner
 from src.utils import load_project_config
 from src.utils.files import ensure_directory, write_json
+from src.utils.output_paths import resolve_comparison_output_dir, resolve_run_namespace
 
-from scripts.run_experiment import _output_namespace, _validate_controlled_corpus
+from scripts.run_experiment import _validate_controlled_corpus
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -51,7 +52,13 @@ def main() -> int:
     )
     runner = PipelineRunner(backend=backend, prompt_root=config.prompt_root)
 
-    compare_root = ensure_directory(output_root / f"{backend_name}_prompt_mode_compare")
+    compare_root = ensure_directory(
+        resolve_comparison_output_dir(
+            output_root,
+            backend=backend_name,
+            comparison_name="prompt_mode_compare",
+        )
+    )
     report_rows: list[dict[str, object]] = []
     mode_aggregates: dict[str, dict[str, object]] = {}
 
@@ -76,26 +83,32 @@ def main() -> int:
 
     json_path = compare_root / "prompt_mode_comparison.json"
     csv_path = compare_root / "prompt_mode_comparison.csv"
+    comparison_config = {
+        "backend": backend_name,
+        "dataset": args.dataset,
+        "dataset_root": str(dataset_root),
+        "manifest_path": str(manifest_path),
+        "merge_mode": args.merge_mode,
+        "canonicalization_mode": args.canonicalization_mode,
+        "repeat": args.repeat,
+        "limit": len(input_paths),
+        "comparison_output_dir": str(compare_root),
+    }
     write_json(
         json_path,
         {
-            "backend": backend_name,
-            "dataset": args.dataset,
-            "dataset_root": str(dataset_root),
-            "manifest_path": str(manifest_path),
-            "merge_mode": args.merge_mode,
-            "canonicalization_mode": args.canonicalization_mode,
-            "repeat": args.repeat,
-            "limit": len(input_paths),
+            **comparison_config,
             "comparison": report_rows,
         },
     )
+    write_json(compare_root / "config_snapshot.json", comparison_config)
     _write_csv(csv_path, report_rows)
 
     print(f"dataset_root: {dataset_root}")
     print(f"manifest_path: {manifest_path}")
     print(f"comparison_json: {json_path}")
     print(f"comparison_csv: {csv_path}")
+    print(f"resolved_output_dir: {compare_root}")
     print("comparison_rows:")
     for row in report_rows:
         print(json.dumps(row, sort_keys=True))
@@ -140,7 +153,12 @@ def _run_mode(
     config_path: Path,
 ) -> list[PipelineRunResult]:
     """Run one prompt mode across the selected subset."""
-    output_namespace = _output_namespace(backend_name, merge_mode, canonicalization_mode, prompt_mode)
+    output_namespace = resolve_run_namespace(
+        backend=backend_name,
+        merge_mode=merge_mode,
+        canonicalization_mode=canonicalization_mode,
+        prompt_mode=prompt_mode,
+    )
     results: list[PipelineRunResult] = []
     for repeat_index in range(1, repeat + 1):
         for input_path in input_paths:

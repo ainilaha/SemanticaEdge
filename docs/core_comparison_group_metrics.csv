@@ -1,0 +1,9 @@
+condition,group,documents,mean_new_nodes_per_doc,mean_reused_nodes_per_doc,reuse_ratio,mean_new_edges_per_doc,total_new_nodes,total_reused_nodes,total_new_edges,node_savings_vs_append_only_per_doc,edge_savings_vs_append_only_per_doc
+weak_canonical_current,core,16,1.625,1.4375,0.46938775510204084,1.3125,26,23,21,1.5,0.75
+weak_canonical_current,paraphrase,16,3.0,0.9375,0.23809523809523808,2.5,48,15,40,0.8125,0.1875
+weak_canonical_current,updates,16,1.5625,1.5625,0.5,1.6875,25,25,27,1.5625,0.1875
+weak_canonical_current,boundary,16,1.625,1.4375,0.46938775510204084,1.625,26,23,26,1.5625,0.375
+append_only_current,core,16,3.125,0.0,0.0,2.0625,50,0,33,0,0
+append_only_current,paraphrase,16,3.8125,0.0,0.0,2.6875,61,0,43,0,0
+append_only_current,updates,16,3.125,0.0,0.0,1.875,50,0,30,0,0
+append_only_current,boundary,16,3.1875,0.0,0.0,2.0,51,0,32,0,0

@@ -1,0 +1,10 @@
+{
+  "links": [
+    {
+      "evidence": "The claim that batch experiments need timeout control for long-running backend calls is supported by the observation that stable timeout settings make repeated evaluation more reliable.",
+      "relation_type": "supports",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

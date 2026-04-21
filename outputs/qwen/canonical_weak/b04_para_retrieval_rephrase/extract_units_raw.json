@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-e00ef8a6-e934-9f38-8335-79c0d2d6d6cb",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"typed relations improve graph-based retrieval dependability\",\n      \"label\": \"Typed Relations and Retrieval Dependability\",\n      \"description\": \"Graph-based retrieval becomes more dependable once relations are typed.\",\n      \"source_span\": \"Graph-based retrieval becomes more dependable once relations are typed.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"query moves along semantically specified connections\",\n      \"label\": \"Query Movement in Typed Graphs\",\n      \"description\": \"Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections.\",\n      \"source_span\": \"Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"semantically specified connections result in easier to explain representation\",\n      \"label\": \"Easier Explanation of Representation\",\n      \"description\": \"The result is a representation whose behavior is easier to explain.\",\n      \"source_span\": \"The result is a representation whose behavior is easier to explain.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776103514,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 283,
+    "prompt_tokens": 1378,
+    "total_tokens": 1661,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 1024
+    }
+  }
+}

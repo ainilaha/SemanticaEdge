@@ -1,0 +1,28 @@
+{
+  "units": [
+    {
+      "canonical_text": "canonical relation does not carry documentary justification",
+      "description": "The canonical relation itself should not carry the documentary justification.",
+      "label": "Canonical Relation and Justification",
+      "source_span": "0-56",
+      "unit_id": "u1",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "several sources warrant same semantic connection over time",
+      "description": "Over time, several sources may warrant the same semantic connection, so that justification is better handled as provenance.",
+      "label": "Sources and Semantic Connection",
+      "source_span": "57-143",
+      "unit_id": "u2",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "separate semantic edge and its source trail for clean preservation of historical support",
+      "description": "Historical support is preserved cleanly when the semantic edge and its source trail are separated.",
+      "label": "Separation for Preservation",
+      "source_span": "144-229",
+      "unit_id": "u3",
+      "unit_type": "method"
+    }
+  ]
+}

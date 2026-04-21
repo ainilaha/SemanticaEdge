@@ -1,0 +1,3 @@
+document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
+a04_core_retrieval_support,extraction,qwen,6560,1640,1147,287,18.436955,True,0,
+a04_core_retrieval_support,linking,qwen,3121,781,542,136,8.795476,True,0,

@@ -1,0 +1,51 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "c05_update_add_alias_handling",
+    "title": "c05_update_add_alias_handling"
+  },
+  "links": [
+    {
+      "evidence": "Both units describe methods for normalizing and handling semantic equivalence, with the first unit providing a broader context that supports the specific method of alias handling.",
+      "relation_type": "supports",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "The update described in u3 adds a practical reuse rule, which enables the method of canonical text field normalization described in u1.",
+      "relation_type": "enables",
+      "source": "u3",
+      "target": "u1"
+    },
+    {
+      "evidence": "The update described in u3 adds a practical reuse rule, which also enables the method of alias handling for wording variants as described in u2.",
+      "relation_type": "enables",
+      "source": "u3",
+      "target": "u2"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "canonical text field normalizes semantically equivalent mentions",
+      "description": "A canonical text field is used to normalize different mentions that have the same meaning.",
+      "id": "u1",
+      "label": "Canonical Text Field Normalization",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "alias handling maps minor wording variants onto same canonical node when meaning preserved",
+      "description": "Alias handling ensures that slight variations in wording are mapped to the same canonical node, provided the meaning remains the same.",
+      "id": "u2",
+      "label": "Alias Handling for Wording Variants",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "update adds practical reuse rule",
+      "description": "The update introduces a new rule that enhances the practical reuse of canonical nodes.",
+      "id": "u3",
+      "label": "Update Adds Reuse Rule",
+      "unit_type": "observation"
+    }
+  ]
+}

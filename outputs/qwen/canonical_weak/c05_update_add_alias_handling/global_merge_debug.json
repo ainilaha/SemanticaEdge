@@ -1,0 +1,35 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 90,
+    "canonical_total_nodes": 116,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 1,
+    "new_provenance_records": 3,
+    "reused_canonical_nodes": 2
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "canonical text field normalizes semantically equivalent mentions",
+      "matched_canonical_node_id": "g14",
+      "matched_global_node_id": "g14",
+      "node_action": "reused",
+      "normalized_canonical_text": "canonical text field normalizes semantically equivalent mentions"
+    },
+    {
+      "assigned_global_node_id": "g116",
+      "canonical_text": "alias handling maps minor wording variants onto same canonical node when meaning is preserved",
+      "matched_canonical_node_id": "g116",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "alias handling maps minor wording variants onto same canonical node when meaning is preserved"
+    },
+    {
+      "canonical_text": "update adds practical reuse rule",
+      "matched_canonical_node_id": "g65",
+      "matched_global_node_id": "g65",
+      "node_action": "reused",
+      "normalized_canonical_text": "update adds practical reuse rule"
+    }
+  ]
+}

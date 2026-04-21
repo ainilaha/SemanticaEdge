@@ -1,0 +1,34 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 72,
+    "canonical_total_nodes": 100,
+    "new_canonical_edges": 0,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 3
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "canonical text field normalizes semantically equivalent mentions",
+      "matched_canonical_node_id": "g14",
+      "matched_global_node_id": "g14",
+      "node_action": "reused",
+      "normalized_canonical_text": "canonical text field normalizes semantically equivalent mentions"
+    },
+    {
+      "canonical_text": "stable canonical text reduces accidental node fragmentation",
+      "matched_canonical_node_id": "g15",
+      "matched_global_node_id": "g15",
+      "node_action": "reused",
+      "normalized_canonical_text": "stable canonical text reduces accidental node fragmentation"
+    },
+    {
+      "canonical_text": "stable canonical text makes node reuse deterministic across repeated runs",
+      "matched_canonical_node_id": "g16",
+      "matched_global_node_id": "g16",
+      "node_action": "reused",
+      "normalized_canonical_text": "stable canonical text makes node reuse deterministic across repeated runs"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "units": [
+    {
+      "canonical_text": "validation checks graph artifacts for structural rules",
+      "description": "The process of checking whether graph artifacts satisfy structural rules.",
+      "label": "Validation",
+      "source_span": "0-36",
+      "unit_id": "u1",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "verification checks graph for intended semantics",
+      "description": "The process of checking whether the graph matches intended semantics.",
+      "label": "Verification",
+      "source_span": "38-75",
+      "unit_id": "u2",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "validation and verification are related tasks",
+      "description": "Validation and verification are related, but they should not always merge.",
+      "label": "Related Tasks",
+      "source_span": "77-114",
+      "unit_id": "u3",
+      "unit_type": "observation"
+    }
+  ]
+}

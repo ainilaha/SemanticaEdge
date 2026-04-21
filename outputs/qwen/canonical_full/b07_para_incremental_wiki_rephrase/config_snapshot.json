@@ -1,0 +1,21 @@
+{
+  "backend": "qwen",
+  "canonicalization_mode": "full",
+  "config_path": "configs/default.yaml",
+  "data_root": "data/raw/samples",
+  "dataset": "controlled",
+  "dataset_root": "data/raw/controlled_corpus",
+  "input": "data/raw/controlled_corpus/group_b_paraphrase/b07_para_incremental_wiki_rephrase.txt",
+  "manifest_path": "data/raw/controlled_corpus/manifest.json",
+  "max_retries": 2,
+  "merge_mode": "canonical",
+  "model_name": "qwen-max",
+  "output_namespace": "qwen/runs/canonical_full",
+  "output_root": "outputs",
+  "prompt_mode": "full",
+  "repeat": 2,
+  "repeat_index": 2,
+  "run_output_dir": "outputs/qwen/runs/canonical_full",
+  "temperature": 0.0,
+  "timeout_seconds": 180
+}

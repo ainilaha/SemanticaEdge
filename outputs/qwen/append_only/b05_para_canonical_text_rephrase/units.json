@@ -1,0 +1,28 @@
+{
+  "units": [
+    {
+      "canonical_text": "consistent rendering of semantic item across runs increases node reuse predictability",
+      "description": "The consistent rendering of the same semantic item across different runs makes node reuse more predictable.",
+      "label": "Node Reuse Predictability",
+      "source_span": "Because the same semantic item is rendered consistently across runs, node reuse becomes more predictable.",
+      "unit_id": "u2",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "consistent rendering reduces fragmentation",
+      "description": "Fragmentation is reduced because the same semantic item is consistently rendered across runs.",
+      "label": "Fragmentation Reduction",
+      "source_span": "Fragmentation is reduced for the same reason.",
+      "unit_id": "u3",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "normalization of equivalent mentions into one canonical form creates stable identity",
+      "description": "Stable identity is a result of normalizing semantically equivalent mentions into a single canonical form.",
+      "label": "Stable Identity from Normalization",
+      "source_span": "Stable identity emerges from the normalization of equivalent mentions into one canonical form.",
+      "unit_id": "u1",
+      "unit_type": "observation"
+    }
+  ]
+}

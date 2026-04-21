@@ -1,0 +1,36 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 92,
+    "canonical_total_nodes": 118,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 2,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 1
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "contradictions between units should be represented explicitly",
+      "matched_canonical_node_id": "g18",
+      "matched_global_node_id": "g18",
+      "node_action": "reused",
+      "normalized_canonical_text": "contradictions between units should be represented explicitly"
+    },
+    {
+      "assigned_global_node_id": "g117",
+      "canonical_text": "review tools prioritize explicit contradiction edges for human inspection",
+      "matched_canonical_node_id": "g117",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "review tools prioritize explicit contradiction edges for human inspection"
+    },
+    {
+      "assigned_global_node_id": "g118",
+      "canonical_text": "prioritization adds new workflow on top of canonical relation",
+      "matched_canonical_node_id": "g118",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "prioritization adds new workflow on top of canonical relation"
+    }
+  ]
+}

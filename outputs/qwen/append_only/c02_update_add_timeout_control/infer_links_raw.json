@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-5cdb8a92-89c7-9fdd-aba5-212938df5b70",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u2\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"supports\",\n      \"evidence\": \"The need for timeout control in batch experiments (u2) is supported by the observation that stable timeout settings make repeated evaluation more reliable (u3).\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776140044,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 78,
+    "prompt_tokens": 749,
+    "total_tokens": 827,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    }
+  }
+}

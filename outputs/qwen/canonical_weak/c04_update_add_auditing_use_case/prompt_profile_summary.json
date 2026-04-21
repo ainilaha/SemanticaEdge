@@ -1,0 +1,16 @@
+{
+  "aggregate": {
+    "mean_latency_sec_per_call": 10.790033,
+    "mean_prompt_tokens_est_per_call": 1216.0,
+    "mean_response_tokens_est_per_call": 196.0,
+    "total_api_calls": 2,
+    "total_latency_sec": 21.580067,
+    "total_prompt_chars": 9723,
+    "total_prompt_tokens_est": 2432,
+    "total_repair_calls": 0,
+    "total_response_chars": 1564,
+    "total_response_tokens_est": 392
+  },
+  "document_id": "c04_update_add_auditing_use_case",
+  "token_estimation_method": "approx_chars_div_4"
+}

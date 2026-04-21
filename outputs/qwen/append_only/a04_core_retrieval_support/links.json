@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "Explicit relation types improve retrieval from a semantic graph. A query can follow typed edges instead of relying on raw paragraph co-occurrence.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "A query can follow typed edges instead of relying on raw paragraph co-occurrence. This makes retrieval more interpretable.",
+      "relation_type": "causes",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

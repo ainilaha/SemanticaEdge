@@ -1,0 +1,37 @@
+{
+  "append_only_update": {
+    "new_edges_added": 2,
+    "new_nodes_added": 3,
+    "new_provenance_records": 2,
+    "reused_nodes": 0,
+    "total_edges": 128,
+    "total_nodes": 202
+  },
+  "merge_mode": "append_only",
+  "units": [
+    {
+      "assigned_global_node_id": "g200",
+      "canonical_text": "typed relations improve retrieval from substrate",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g201",
+      "canonical_text": "better ranking improves retrieval outcomes",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g202",
+      "canonical_text": "statements overlap but are not strictly equivalent",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    }
+  ]
+}

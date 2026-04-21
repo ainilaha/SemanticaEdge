@@ -80,7 +80,7 @@ class PipelineRunner:
         input_path: Path,
         output_root: Path,
         *,
-        output_namespace: str | None = None,
+        output_namespace: str | Path | None = None,
         merge_mode: str = "canonical",
         canonicalization_mode: str = "full",
         prompt_mode: str = "full",
@@ -89,7 +89,7 @@ class PipelineRunner:
         """Run extraction, linking, document-graph build, and global merge for one document."""
         source_text = read_text_document(input_path)
         document_id = input_path.stem
-        storage_name = output_namespace or self.backend.name
+        storage_name = Path(output_namespace) if output_namespace is not None else Path(self.backend.name)
         backend_dir = ensure_directory(output_root / storage_name / document_id)
         profiler = BackendCallProfiler(document_id=document_id, output_dir=backend_dir)
         self.backend.set_profiler(profiler)

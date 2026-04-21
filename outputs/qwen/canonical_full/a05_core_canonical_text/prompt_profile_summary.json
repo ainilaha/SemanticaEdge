@@ -1,0 +1,16 @@
+{
+  "aggregate": {
+    "mean_latency_sec_per_call": 13.086229,
+    "mean_prompt_tokens_est_per_call": 1243.5,
+    "mean_response_tokens_est_per_call": 242.5,
+    "total_api_calls": 2,
+    "total_latency_sec": 26.172459,
+    "total_prompt_chars": 9943,
+    "total_prompt_tokens_est": 2487,
+    "total_repair_calls": 0,
+    "total_response_chars": 1936,
+    "total_response_tokens_est": 485
+  },
+  "document_id": "a05_core_canonical_text",
+  "token_estimation_method": "approx_chars_div_4"
+}

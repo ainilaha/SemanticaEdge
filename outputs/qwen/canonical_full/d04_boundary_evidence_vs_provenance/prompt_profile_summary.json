@@ -1,0 +1,16 @@
+{
+  "aggregate": {
+    "mean_latency_sec_per_call": 9.549622,
+    "mean_prompt_tokens_est_per_call": 1177.0,
+    "mean_response_tokens_est_per_call": 181.0,
+    "total_api_calls": 2,
+    "total_latency_sec": 19.099245,
+    "total_prompt_chars": 9414,
+    "total_prompt_tokens_est": 2354,
+    "total_repair_calls": 0,
+    "total_response_chars": 1447,
+    "total_response_tokens_est": 362
+  },
+  "document_id": "d04_boundary_evidence_vs_provenance",
+  "token_estimation_method": "approx_chars_div_4"
+}

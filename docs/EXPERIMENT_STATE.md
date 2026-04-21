@@ -28,7 +28,7 @@ Purpose:
 - canonical graph plus provenance accumulation
 
 Primary outputs:
-- [outputs/qwen](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen)
+- [outputs/qwen/runs/canonical_full](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_full)
 
 ### B. Append-Only Baseline
 Command:
@@ -42,7 +42,7 @@ Purpose:
 - every extracted relation becomes a fresh global edge
 
 Primary outputs:
-- [outputs/qwen_append_only](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen_append_only)
+- [outputs/qwen/runs/append_only](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/append_only)
 
 ### C. Weak Canonicalization Ablation
 Command:
@@ -55,7 +55,7 @@ Purpose:
 - preserve merge/update structure while weakening normalization and canonical-key construction
 
 Primary outputs:
-- [outputs/qwen_weak_canonical](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen_weak_canonical)
+- [outputs/qwen/runs/canonical_weak](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_weak)
 
 ### D. Prompt Profiling Enabled
 Prompt/response profiling is instrumented for every backend API call.
@@ -95,18 +95,34 @@ Related code and prompts:
 - Qwen latency is high and should be treated as a first-class profiling target; recent profiling work indicates roughly double-digit seconds per call in live use, often around 15 seconds on average
 - prompt length is not obviously the dominant latency factor; compact prompts reduce token load substantially, but network/model latency remains a major component
 
+
+## Output Layout
+```text
+outputs/
+  <backend>/
+    runs/
+      canonical_full/
+      canonical_weak/
+      append_only/
+      compact_prompt/
+    comparisons/
+      prompt_mode_compare/
+```
+
+`runs/` contains actual experiment executions. `comparisons/` contains derived comparison artifacts such as full-vs-compact prompt reports.
+
 ## Output Locations
-- canonical outputs: [outputs/qwen](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen)
-- append-only baseline: [outputs/qwen_append_only](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen_append_only)
-- weak canonicalization ablation: [outputs/qwen_weak_canonical](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen_weak_canonical)
+- canonical outputs: [outputs/qwen/runs/canonical_full](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_full)
+- append-only baseline: [outputs/qwen/runs/append_only](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/append_only)
+- weak canonicalization ablation: [outputs/qwen/runs/canonical_weak](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_weak)
 - figures:
-  - [outputs/qwen/figures](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/figures)
+  - [outputs/qwen/runs/canonical_full/figures](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_full/figures)
   - append-only and other mode-specific figures may also be generated under sibling output namespaces when needed
 
 Common artifact families:
-- per-document artifacts under `outputs/<namespace>/<document_id>/`
-- run summary under `outputs/<namespace>/summary.json`
-- global graph artifacts under `outputs/<namespace>/`
+- per-document artifacts under `outputs/<backend>/runs/<condition>/<document_id>/`
+- run summary under `outputs/<backend>/runs/<condition>/summary.json`
+- global graph artifacts under `outputs/<backend>/runs/<condition>/`
 
 ## Main Paper Figures
 - `canonical_new_vs_reused_nodes.pdf`
@@ -116,7 +132,7 @@ Common artifact families:
 - `group_reuse_ratio_vs_baseline.pdf`
 
 Current figure directory:
-- [outputs/qwen/figures](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/figures)
+- [outputs/qwen/runs/canonical_full/figures](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_full/figures)
 
 ## What Is Still Missing (Critical)
 - weak vs full vs append comparison analysis at the group level

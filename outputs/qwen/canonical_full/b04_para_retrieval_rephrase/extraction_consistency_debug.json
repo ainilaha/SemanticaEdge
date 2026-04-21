@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "unit_1": "unit_1",
+    "unit_2": "unit_2",
+    "unit_3": "unit_3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "typed relations improve graph-based retrieval dependability",
+      "original_canonical_text": "typed relations improve graph-based retrieval dependability",
+      "reason": "unique_unit",
+      "unit_id": "unit_1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "query moves along semantically specified connections",
+      "original_canonical_text": "query moves along semantically specified connections",
+      "reason": "unique_unit",
+      "unit_id": "unit_2"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "semantically specified connections result in easier to explain representation",
+      "original_canonical_text": "semantically specified connections result in easier to explain representation",
+      "reason": "unique_unit",
+      "unit_id": "unit_3"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "b05_para_canonical_text_rephrase",
+    "title": "b05_para_canonical_text_rephrase"
+  },
+  "links": [
+    {
+      "evidence": "Normalization of equivalent mentions into one canonical form (u1) enables the consistent rendering of semantic items across runs, which in turn increases the predictability of node reuse (u2).",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "Normalization of equivalent mentions into one canonical form (u1) also enables the consistent rendering of semantic items across runs, which reduces fragmentation (u3).",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "consistent rendering of semantic items across runs increases predictability of node reuse",
+      "description": "The consistent rendering of the same semantic item across different runs makes node reuse more predictable.",
+      "id": "u2",
+      "label": "Consistent Rendering and Node Reuse",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "consistent rendering reduces fragmentation",
+      "description": "Fragmentation is reduced due to the consistent rendering of the same semantic item across different runs.",
+      "id": "u3",
+      "label": "Consistent Rendering and Fragmentation",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "normalization of equivalent mentions into one canonical form creates stable identity",
+      "description": "Stable identity is a result of normalizing semantically equivalent mentions into a single, canonical form.",
+      "id": "u1",
+      "label": "Normalization and Stable Identity",
+      "unit_type": "observation"
+    }
+  ]
+}

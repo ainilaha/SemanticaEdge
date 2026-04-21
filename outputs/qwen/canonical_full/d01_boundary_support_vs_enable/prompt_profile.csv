@@ -1,0 +1,3 @@
+document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
+d01_boundary_support_vs_enable,extraction,qwen,6554,1639,933,234,7.627589,True,0,
+d01_boundary_support_vs_enable,linking,qwen,2901,726,409,103,6.252311,True,0,

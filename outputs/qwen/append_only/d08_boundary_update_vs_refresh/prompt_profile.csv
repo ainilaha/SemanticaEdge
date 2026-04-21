@@ -1,0 +1,3 @@
+document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
+d08_boundary_update_vs_refresh,extraction,qwen,6547,1637,940,235,21.299996,True,0,
+d08_boundary_update_vs_refresh,linking,qwen,2901,726,377,95,6.803294,True,0,

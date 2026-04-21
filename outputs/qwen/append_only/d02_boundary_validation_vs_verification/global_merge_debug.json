@@ -1,0 +1,37 @@
+{
+  "append_only_update": {
+    "new_edges_added": 2,
+    "new_nodes_added": 3,
+    "new_provenance_records": 2,
+    "reused_nodes": 0,
+    "total_edges": 118,
+    "total_nodes": 186
+  },
+  "merge_mode": "append_only",
+  "units": [
+    {
+      "assigned_global_node_id": "g184",
+      "canonical_text": "validation and verification are related but should not always merge",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g185",
+      "canonical_text": "validation checks graph artifacts satisfy structural rules",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g186",
+      "canonical_text": "verification checks graph matches intended semantics",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    }
+  ]
+}

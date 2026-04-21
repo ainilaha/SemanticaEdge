@@ -1,0 +1,65 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "b05_para_canonical_text_rephrase",
+    "title": "b05_para_canonical_text_rephrase"
+  },
+  "links": [
+    {
+      "evidence": "Because the same semantic item is rendered consistently across runs, node reuse becomes more predictable.",
+      "relation_type": "enables",
+      "source": "u3",
+      "target": "u4"
+    },
+    {
+      "evidence": "Fragmentation is reduced for the same reason.",
+      "relation_type": "causes",
+      "source": "u3",
+      "target": "u5"
+    },
+    {
+      "evidence": "Stable identity emerges from the normalization of equivalent mentions into one canonical form.",
+      "relation_type": "causes",
+      "source": "u1",
+      "target": "u2"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "same semantic item rendered consistently across runs",
+      "description": "The same semantic item is consistently represented in multiple runs.",
+      "id": "u3",
+      "label": "Consistent Rendering",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "fragmentation is reduced",
+      "description": "Fragmentation in the graph is reduced because of consistent rendering and normalization.",
+      "id": "u5",
+      "label": "Reduced Fragmentation",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "node reuse becomes more predictable",
+      "description": "Node reuse in the graph becomes more predictable due to consistent rendering.",
+      "id": "u4",
+      "label": "Predictable Node Reuse",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "normalization of equivalent mentions into one canonical form",
+      "description": "The process of converting semantically equivalent mentions into a single, consistent canonical form.",
+      "id": "u1",
+      "label": "Normalization of Mentions",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "stable identity emerges from normalization",
+      "description": "The stable identity is a result of the normalization process.",
+      "id": "u2",
+      "label": "Stable Identity Emergence",
+      "unit_type": "observation"
+    }
+  ]
+}

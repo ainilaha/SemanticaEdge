@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "graph update operator applies document to substrate",
+      "original_canonical_text": "graph update operator applies document to substrate",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "provenance appended for every supported update",
+      "original_canonical_text": "provenance appended for every supported update",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "operator reuses matching canonical nodes",
+      "original_canonical_text": "operator reuses matching canonical nodes",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    }
+  ]
+}

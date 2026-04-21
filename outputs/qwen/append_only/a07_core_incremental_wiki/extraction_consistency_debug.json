@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "wiki page summarizes cluster of validated propositions",
+      "original_canonical_text": "wiki page summarizes cluster of validated propositions",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "linked semantic units support incremental wiki construction",
+      "original_canonical_text": "linked semantic units support incremental wiki construction",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "summarize propositions keeps wiki grounded in substrate",
+      "original_canonical_text": "summarize propositions keeps wiki grounded in substrate",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "a01_core_canonical_substrate",
+    "title": "a01_core_canonical_substrate"
+  },
+  "links": [
+    {
+      "evidence": "Separate provenance records keep document-level evidence outside the canonical node layer. This separation makes graph reuse easier to evaluate.",
+      "relation_type": "causes",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "canonical semantic substrate stores normalized propositions as stable graph nodes",
+      "description": "A method where a canonical semantic substrate is used to store normalized propositions as stable graph nodes.",
+      "id": "u1",
+      "label": "Canonical Semantic Substrate Method",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "separate provenance records keep document-level evidence outside canonical node layer",
+      "description": "A method where separate provenance records are used to keep document-level evidence outside the canonical node layer.",
+      "id": "u2",
+      "label": "Provenance Record Method",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "separation makes graph reuse easier to evaluate",
+      "description": "An observation that the separation of provenance records and canonical nodes makes it easier to evaluate graph reuse.",
+      "id": "u3",
+      "label": "Separation Observation",
+      "unit_type": "observation"
+    }
+  ]
+}

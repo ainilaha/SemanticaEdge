@@ -1,0 +1,3 @@
+document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
+a07_core_incremental_wiki,extraction,qwen,6578,1645,1107,277,14.677716,True,0,
+a07_core_incremental_wiki,linking,qwen,3099,775,576,144,8.441362,True,0,

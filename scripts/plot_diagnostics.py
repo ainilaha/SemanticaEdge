@@ -1,10 +1,11 @@
-"""python3 scripts/plot_diagnostics.py --summary outputs/qwen/summary.json --append-summary outputs/qwen_append_only/summary.json"""
+"""python3 scripts/plot_diagnostics.py --summary outputs/qwen/canonical_full/summary.json --append-summary outputs/qwen/append_only/summary.json"""
 
 from __future__ import annotations
 
 import argparse
 import csv
 import json
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from statistics import mean, stdev
@@ -12,8 +13,25 @@ from statistics import mean, stdev
 import matplotlib.pyplot as plt
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SUMMARY_PATH = PROJECT_ROOT / "outputs" / "qwen" / "summary.json"
-DEFAULT_APPEND_SUMMARY_PATH = PROJECT_ROOT / "outputs" / "qwen_append_only" / "summary.json"
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.utils.output_paths import legacy_run_summary_candidates, resolve_run_output_dir
+
+DEFAULT_SUMMARY_PATH = resolve_run_output_dir(
+    PROJECT_ROOT / "outputs",
+    backend="qwen",
+    merge_mode="canonical",
+    canonicalization_mode="full",
+    prompt_mode="full",
+) / "summary.json"
+DEFAULT_APPEND_SUMMARY_PATH = resolve_run_output_dir(
+    PROJECT_ROOT / "outputs",
+    backend="qwen",
+    merge_mode="append_only",
+    canonicalization_mode="full",
+    prompt_mode="full",
+) / "summary.json"
 FIGURE_SIZE = (5, 4)
 TWO_PANEL_FIGURE_SIZE = (5, 6.5)
 AXIS_LABEL_SIZE = 11
@@ -135,7 +153,8 @@ def main() -> int:
     group_metrics = compute_group_metrics(metrics)
     append_validation = _validate_append_only_summary(args.append_summary, summary, metrics)
 
-    figures_dir = args.summary.parent / "figures"
+    resolved_summary_path = _resolve_summary_path_with_fallback(args.summary)
+    figures_dir = _resolve_figures_dir(resolved_summary_path)
     figures_dir.mkdir(parents=True, exist_ok=True)
 
     # Main-paper figures: directly support the core paper narrative.
@@ -220,16 +239,67 @@ def main() -> int:
 
 def _load_summary(path: Path) -> dict[str, object]:
     """Load the experiment summary JSON."""
-    if not path.exists():
+    resolved_path = _resolve_summary_path_with_fallback(path)
+    if not resolved_path.exists():
         raise SystemExit(f"Missing summary file: {path}")
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(resolved_path.read_text(encoding="utf-8"))
 
 
 def _load_optional_summary(path: Path) -> dict[str, object] | None:
     """Load an optional summary file if it exists."""
-    if not path.exists():
+    resolved_path = _resolve_summary_path_with_fallback(path)
+    if not resolved_path.exists():
         return None
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(resolved_path.read_text(encoding="utf-8"))
+
+
+def _resolve_summary_path_with_fallback(path: Path) -> Path:
+    """Resolve a summary path, falling back to known legacy locations with a warning."""
+    if path.exists():
+        return path
+    relative = path
+    try:
+        relative = path.resolve().relative_to(PROJECT_ROOT)
+    except ValueError:
+        pass
+    output_root = PROJECT_ROOT / "outputs"
+    fallback_specs = {
+        Path("outputs/qwen/canonical_full/summary.json"): {
+            "backend": "qwen",
+            "merge_mode": "canonical",
+            "canonicalization_mode": "full",
+            "prompt_mode": "full",
+        },
+        Path("outputs/qwen/append_only/summary.json"): {
+            "backend": "qwen",
+            "merge_mode": "append_only",
+            "canonicalization_mode": "full",
+            "prompt_mode": "full",
+        },
+    }
+    spec = fallback_specs.get(relative)
+    if spec is None:
+        return path
+    for candidate in legacy_run_summary_candidates(output_root, **spec):
+        if candidate.exists():
+            print(f"warning: using legacy summary path {candidate} for missing {path}")
+            return candidate
+    return path
+
+
+def _resolve_figures_dir(summary_path: Path) -> Path:
+    """Resolve the shared figures directory under the active output root."""
+    resolved = summary_path.resolve()
+    parents = resolved.parents
+    if len(parents) >= 4 and parents[1].name == "runs":
+        return parents[3] / "figures"
+    if len(parents) >= 2 and parents[1].name == "outputs":
+        return parents[1] / "figures"
+    if len(parents) >= 3:
+        return parents[2] / "figures"
+    if len(parents) >= 2:
+        return parents[1] / "figures"
+    return summary_path.parent / "figures"
 
 
 def _build_step_metrics(summary: dict[str, object]) -> list[StepMetrics]:

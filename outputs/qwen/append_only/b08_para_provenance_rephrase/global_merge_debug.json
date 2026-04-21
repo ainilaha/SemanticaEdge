@@ -1,0 +1,45 @@
+{
+  "append_only_update": {
+    "new_edges_added": 3,
+    "new_nodes_added": 4,
+    "new_provenance_records": 3,
+    "reused_nodes": 0,
+    "total_edges": 100,
+    "total_nodes": 158
+  },
+  "merge_mode": "append_only",
+  "units": [
+    {
+      "assigned_global_node_id": "g155",
+      "canonical_text": "canonical relation should not carry documentary justification",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g156",
+      "canonical_text": "justification is better handled as provenance",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g157",
+      "canonical_text": "historical support is preserved cleanly when semantic edge and source trail are separated",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g158",
+      "canonical_text": "several sources may warrant same semantic connection over time",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    }
+  ]
+}

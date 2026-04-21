@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-6eb070e1-984c-913e-98e8-74706f8330f7",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"causes\",\n      \"evidence\": \"When a document is introduced through U(G, D), the substrate is not rebuilt from nothing.\"\n    },\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"When a document is introduced through U(G, D), material already present in canonical form should be matched and retained.\"\n    },\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u4\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"When a document is introduced through U(G, D), only genuinely novel meaning warrants additional structure.\"\n    },\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u5\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"When a document is introduced through U(G, D), every accepted update still leaves a provenance trace.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776139823,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 247,
+    "prompt_tokens": 904,
+    "total_tokens": 1151,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}

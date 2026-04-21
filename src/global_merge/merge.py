@@ -27,7 +27,7 @@ from src.utils.files import write_json
 
 def merge_into_global_graph(
     output_root: Path,
-    storage_name: str,
+    storage_name: str | Path,
     document_graph: nx.DiGraph,
     *,
     merge_mode: str = "canonical",

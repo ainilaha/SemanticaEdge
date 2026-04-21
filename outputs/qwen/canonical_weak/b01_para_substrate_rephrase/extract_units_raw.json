@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-d107ce7f-212f-9008-b691-d6436a7bbf16",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"substrate treats normalized assertions as persistent graph identities\",\n      \"label\": \"normalized assertions as identities\",\n      \"description\": \"The substrate in the system treats normalized assertions as persistent graph identities, which makes it easier to assess reusability.\",\n      \"source_span\": \"Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"document-specific support kept in provenance records\",\n      \"label\": \"support in provenance records\",\n      \"description\": \"Document-specific support is not fused into the identities but is instead kept in provenance records.\",\n      \"source_span\": \"Rather than being fused into those identities, document-specific support is kept in provenance records.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"architecture separates stable meaning from source trace\",\n      \"label\": \"separation of meaning and trace\",\n      \"description\": \"The architecture of the system separates stable meaning from the source trace, enhancing the clarity and reusability of the data.\",\n      \"source_span\": \"The architecture therefore separates stable meaning from source trace.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776103422,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 294,
+    "prompt_tokens": 1376,
+    "total_tokens": 1670,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "a06_core_contradiction_modeling",
+    "title": "a06_core_contradiction_modeling"
+  },
+  "links": [
+    {
+      "evidence": "The claim that contradictions between units should be represented explicitly is supported by the observation that an explicit contradiction edge is easier to audit than a vague association.",
+      "relation_type": "supports",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "The claim that contradictions between units should be represented explicitly enables the benefit of aiding in the processes of validation and review, as stated in the text.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "explicit contradiction edge is easier to audit than vague association",
+      "description": "The text observes that an explicit contradiction edge is more straightforward to audit compared to a vague association.",
+      "id": "u2",
+      "label": "Auditability of Explicit Contradiction Edges",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "contradictions between units should be represented explicitly",
+      "description": "The text claims that contradictions between units should be clearly and explicitly represented.",
+      "id": "u1",
+      "label": "Explicit Representation of Contradictions",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "explicit representation helps validation and review",
+      "description": "The text claims that explicit representation of contradictions aids in the processes of validation and review.",
+      "id": "u3",
+      "label": "Benefits of Explicit Representation",
+      "unit_type": "claim"
+    }
+  ]
+}

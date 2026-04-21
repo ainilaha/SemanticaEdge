@@ -1,0 +1,28 @@
+{
+  "units": [
+    {
+      "canonical_text": "evidence remains attached to provenance records",
+      "description": "Evidence should remain attached to provenance records rather than canonical edges.",
+      "label": "Evidence Attachment",
+      "source_span": "0-45",
+      "unit_id": "u1",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "canonical relation supported by multiple documents",
+      "description": "The same canonical relation may be supported by multiple documents.",
+      "label": "Canonical Relation Support",
+      "source_span": "46-93",
+      "unit_id": "u2",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "provenance preserves trace without duplicating semantic structure",
+      "description": "Provenance preserves that trace without duplicating semantic structure.",
+      "label": "Provenance Method",
+      "source_span": "94-147",
+      "unit_id": "u3",
+      "unit_type": "method"
+    }
+  ]
+}

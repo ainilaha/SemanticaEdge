@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "The operator (described in u1) should reuse matching canonical nodes and add only genuinely new semantic content (as stated in u2).",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "A graph update operator (described in u1) leads to the provenance being appended for every supported update (as stated in u3).",
+      "relation_type": "causes",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    }
+  ]
+}

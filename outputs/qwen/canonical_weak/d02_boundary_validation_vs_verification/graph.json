@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "d02_boundary_validation_vs_verification",
+    "title": "d02_boundary_validation_vs_verification"
+  },
+  "links": [
+    {
+      "evidence": "Validation and verification are related, but they should not always merge.",
+      "relation_type": "related_to",
+      "source": "u3",
+      "target": "u1"
+    },
+    {
+      "evidence": "Validation and verification are related, but they should not always merge.",
+      "relation_type": "related_to",
+      "source": "u3",
+      "target": "u2"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "validation checks graph artifacts for structural rules",
+      "description": "The process of checking whether graph artifacts satisfy structural rules.",
+      "id": "u1",
+      "label": "Validation",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "verification checks graph for intended semantics",
+      "description": "The process of checking whether the graph matches intended semantics.",
+      "id": "u2",
+      "label": "Verification",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "validation and verification are related tasks",
+      "description": "Validation and verification are related, but they should not always merge.",
+      "id": "u3",
+      "label": "Related Tasks",
+      "unit_type": "observation"
+    }
+  ]
+}

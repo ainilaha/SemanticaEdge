@@ -1,0 +1,37 @@
+{
+  "append_only_update": {
+    "new_edges_added": 2,
+    "new_nodes_added": 3,
+    "new_provenance_records": 2,
+    "reused_nodes": 0,
+    "total_edges": 77,
+    "total_nodes": 124
+  },
+  "merge_mode": "append_only",
+  "units": [
+    {
+      "assigned_global_node_id": "g122",
+      "canonical_text": "wiki page summarizes cluster of validated propositions",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g123",
+      "canonical_text": "linked semantic units support incremental wiki construction",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g124",
+      "canonical_text": "summarize propositions keeps wiki grounded in substrate",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    }
+  ]
+}

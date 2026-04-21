@@ -1,0 +1,44 @@
+{
+  "document_id": "b07_para_incremental_wiki_rephrase",
+  "links": [
+    {
+      "evidence": "Incremental wiki authoring can be driven by a graph whose units have already been validated and connected. In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone. The wiki remains anchored to evidence through that arrangement.",
+      "relation_type": "supports",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ],
+  "title": "b07_para_incremental_wiki_rephrase",
+  "units": [
+    {
+      "canonical_text": "pages assembled from clusters of propositions",
+      "description": "In the described setting, wiki pages are constructed from clusters of propositions rather than being derived from raw passages alone.",
+      "label": "Page Assembly Observation",
+      "source_span": "In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone.",
+      "unit_id": "u2",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "incremental wiki authoring driven by validated and connected graph units",
+      "description": "A method where incremental wiki authoring is facilitated by using a graph whose units have already been validated and connected.",
+      "label": "Incremental Wiki Authoring Method",
+      "source_span": "Incremental wiki authoring can be driven by a graph whose units have already been validated and connected.",
+      "unit_id": "u1",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "wiki remains anchored to evidence through arrangement",
+      "description": "The wiki maintains its connection to evidence through the described arrangement of assembling pages from clusters of propositions.",
+      "label": "Wiki Anchoring Claim",
+      "source_span": "The wiki remains anchored to evidence through that arrangement.",
+      "unit_id": "u3",
+      "unit_type": "claim"
+    }
+  ]
+}

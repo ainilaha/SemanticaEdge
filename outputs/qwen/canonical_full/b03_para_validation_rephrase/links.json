@@ -1,0 +1,28 @@
+{
+  "links": [
+    {
+      "evidence": "Before any graph artifact is emitted, structural checking has to occur: identifiers must be well formed, links must point to valid units, and relation labels must be allowed.",
+      "relation_type": "part_of",
+      "source_unit_id": "1",
+      "target_unit_id": "2"
+    },
+    {
+      "evidence": "Before any graph artifact is emitted, structural checking has to occur: identifiers must be well formed, links must point to valid units, and relation labels must be allowed.",
+      "relation_type": "part_of",
+      "source_unit_id": "1",
+      "target_unit_id": "3"
+    },
+    {
+      "evidence": "Before any graph artifact is emitted, structural checking has to occur: identifiers must be well formed, links must point to valid units, and relation labels must be allowed.",
+      "relation_type": "part_of",
+      "source_unit_id": "1",
+      "target_unit_id": "4"
+    },
+    {
+      "evidence": "By stopping those failures upstream, the substrate avoids contamination by invalid edges. Operational stability follows from that constraint.",
+      "relation_type": "causes",
+      "source_unit_id": "5",
+      "target_unit_id": "6"
+    }
+  ]
+}

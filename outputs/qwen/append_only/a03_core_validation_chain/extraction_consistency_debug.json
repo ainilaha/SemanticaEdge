@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export",
+      "original_canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "prevent malformed semantic edges keeps downstream analysis stable",
+      "original_canonical_text": "prevent malformed semantic edges keeps downstream analysis stable",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "early validation prevents malformed semantic edges from entering substrate",
+      "original_canonical_text": "early validation prevents malformed semantic edges from entering substrate",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    }
+  ]
+}

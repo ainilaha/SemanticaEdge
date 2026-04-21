@@ -1,0 +1,37 @@
+{
+  "append_only_update": {
+    "new_edges_added": 2,
+    "new_nodes_added": 3,
+    "new_provenance_records": 2,
+    "reused_nodes": 0,
+    "total_edges": 122,
+    "total_nodes": 192
+  },
+  "merge_mode": "append_only",
+  "units": [
+    {
+      "assigned_global_node_id": "g190",
+      "canonical_text": "evidence is textual justification for relation or unit",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g191",
+      "canonical_text": "provenance records source of evidence",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g192",
+      "canonical_text": "evidence and provenance should remain distinct",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    }
+  ]
+}

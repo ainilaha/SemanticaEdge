@@ -1,0 +1,10 @@
+{
+  "links": [
+    {
+      "evidence": "A claim may interpret that observation.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    }
+  ]
+}

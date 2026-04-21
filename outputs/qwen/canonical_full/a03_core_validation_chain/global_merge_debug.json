@@ -1,0 +1,34 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 68,
+    "canonical_total_nodes": 98,
+    "new_canonical_edges": 1,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 3
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "early validation prevents malformed semantic edges from entering substrate",
+      "matched_canonical_node_id": "g8",
+      "matched_global_node_id": "g8",
+      "node_action": "reused",
+      "normalized_canonical_text": "early validation prevents malformed semantic edges from entering substrate"
+    },
+    {
+      "canonical_text": "prevent malformed edges keeps downstream analysis stable",
+      "matched_canonical_node_id": "g9",
+      "matched_global_node_id": "g9",
+      "node_action": "reused",
+      "normalized_canonical_text": "prevent malformed edges keeps downstream analysis stable"
+    },
+    {
+      "canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export",
+      "matched_canonical_node_id": "g62",
+      "matched_global_node_id": "g62",
+      "node_action": "reused",
+      "normalized_canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export"
+    }
+  ]
+}

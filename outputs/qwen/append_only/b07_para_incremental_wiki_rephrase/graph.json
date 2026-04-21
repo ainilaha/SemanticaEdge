@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "b07_para_incremental_wiki_rephrase",
+    "title": "b07_para_incremental_wiki_rephrase"
+  },
+  "links": [
+    {
+      "evidence": "Incremental wiki authoring can be driven by a graph whose units have already been validated and connected. In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone. The wiki remains anchored to evidence through that arrangement.",
+      "relation_type": "causes",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "graph drives incremental wiki authoring",
+      "description": "Incremental wiki authoring can be driven by a graph whose units have already been validated and connected.",
+      "id": "u1",
+      "label": "Graph-driven Wiki Authoring",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "arrangement anchors wiki to evidence",
+      "description": "The wiki remains anchored to evidence through that arrangement.",
+      "id": "u3",
+      "label": "Wiki Anchored to Evidence",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "pages assemble from proposition clusters",
+      "description": "In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone.",
+      "id": "u2",
+      "label": "Page Assembly from Propositions",
+      "unit_type": "observation"
+    }
+  ]
+}

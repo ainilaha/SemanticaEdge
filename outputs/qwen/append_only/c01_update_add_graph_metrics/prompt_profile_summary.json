@@ -1,0 +1,16 @@
+{
+  "aggregate": {
+    "mean_latency_sec_per_call": 12.706969,
+    "mean_prompt_tokens_est_per_call": 1197.5,
+    "mean_response_tokens_est_per_call": 193.0,
+    "total_api_calls": 2,
+    "total_latency_sec": 25.413938,
+    "total_prompt_chars": 9576,
+    "total_prompt_tokens_est": 2395,
+    "total_repair_calls": 0,
+    "total_response_chars": 1543,
+    "total_response_tokens_est": 386
+  },
+  "document_id": "c01_update_add_graph_metrics",
+  "token_estimation_method": "approx_chars_div_4"
+}

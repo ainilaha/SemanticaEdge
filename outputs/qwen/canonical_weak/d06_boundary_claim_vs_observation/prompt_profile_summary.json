@@ -1,0 +1,16 @@
+{
+  "aggregate": {
+    "mean_latency_sec_per_call": 14.856364,
+    "mean_prompt_tokens_est_per_call": 1160.0,
+    "mean_response_tokens_est_per_call": 173.5,
+    "total_api_calls": 2,
+    "total_latency_sec": 29.712728,
+    "total_prompt_chars": 9279,
+    "total_prompt_tokens_est": 2320,
+    "total_repair_calls": 0,
+    "total_response_chars": 1387,
+    "total_response_tokens_est": 347
+  },
+  "document_id": "d06_boundary_claim_vs_observation",
+  "token_estimation_method": "approx_chars_div_4"
+}

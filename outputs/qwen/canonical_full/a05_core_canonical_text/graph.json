@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "a05_core_canonical_text",
+    "title": "a05_core_canonical_text"
+  },
+  "links": [
+    {
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. Stable canonical text makes node reuse deterministic across repeated runs.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. It also reduces accidental node fragmentation.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "canonical text field normalizes semantically equivalent mentions",
+      "description": "A canonical text field is used to normalize semantically equivalent mentions, ensuring that different forms of the same concept are treated uniformly.",
+      "id": "u1",
+      "label": "Canonical Text Field Normalization",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "stable canonical text reduces accidental node fragmentation",
+      "description": "The use of stable canonical text helps in reducing the accidental fragmentation of nodes, leading to a more cohesive and consistent graph structure.",
+      "id": "u3",
+      "label": "Reduction in Node Fragmentation",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "stable canonical text makes node reuse deterministic across repeated runs",
+      "description": "Stable canonical text ensures that nodes can be reused consistently across multiple runs, making the process deterministic.",
+      "id": "u2",
+      "label": "Deterministic Node Reuse",
+      "unit_type": "observation"
+    }
+  ]
+}

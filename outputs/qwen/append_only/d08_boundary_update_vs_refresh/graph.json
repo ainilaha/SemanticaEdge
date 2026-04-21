@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "d08_boundary_update_vs_refresh",
+    "title": "d08_boundary_update_vs_refresh"
+  },
+  "links": [
+    {
+      "evidence": "The actions are related but not interchangeable.",
+      "relation_type": "related_to",
+      "source": "u1",
+      "target": "u3"
+    },
+    {
+      "evidence": "The actions are related but not interchangeable.",
+      "relation_type": "related_to",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "graph update adds new information to substrate",
+      "description": "A graph update involves adding new information to the substrate.",
+      "id": "u1",
+      "label": "Graph Update",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "actions are related but not interchangeable",
+      "description": "The actions of graph update and graph refresh are related but not interchangeable.",
+      "id": "u3",
+      "label": "Actions Relationship",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "graph refresh recomputes artifacts without adding new information",
+      "description": "A graph refresh may recompute artifacts without adding new information.",
+      "id": "u2",
+      "label": "Graph Refresh",
+      "unit_type": "method"
+    }
+  ]
+}

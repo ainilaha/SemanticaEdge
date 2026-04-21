@@ -1,0 +1,22 @@
+{
+  "links": [
+    {
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. Alias handling should map minor wording variants onto the same canonical node when meaning is preserved.",
+      "relation_type": "supports",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "This update adds a practical reuse rule. A canonical text field normalizes semantically equivalent mentions.",
+      "relation_type": "enables",
+      "source_unit_id": "u3",
+      "target_unit_id": "u1"
+    },
+    {
+      "evidence": "This update adds a practical reuse rule. Alias handling should map minor wording variants onto the same canonical node when meaning is preserved.",
+      "relation_type": "enables",
+      "source_unit_id": "u3",
+      "target_unit_id": "u2"
+    }
+  ]
+}

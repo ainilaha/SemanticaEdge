@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "Contradictions between units should be represented explicitly. An explicit contradiction edge is easier to audit than a vague association.",
+      "relation_type": "supports",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "An explicit contradiction edge is easier to audit than a vague association. This helps validation and review.",
+      "relation_type": "supports",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

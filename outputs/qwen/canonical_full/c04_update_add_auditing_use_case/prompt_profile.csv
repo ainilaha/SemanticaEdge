@@ -1,0 +1,3 @@
+document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
+c04_update_add_auditing_use_case,extraction,qwen,6585,1647,1319,330,13.233707,True,0,
+c04_update_add_auditing_use_case,linking,qwen,3315,829,636,159,8.032639,True,0,

@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "canonical semantic substrate stores normalized propositions as stable graph nodes",
+      "original_canonical_text": "canonical semantic substrate stores normalized propositions as stable graph nodes",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "separation makes graph reuse easier to evaluate",
+      "original_canonical_text": "separation makes graph reuse easier to evaluate",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "separate provenance records keep document-level evidence outside canonical node layer",
+      "original_canonical_text": "separate provenance records keep document-level evidence outside canonical node layer",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "links": [
+    {
+      "evidence": "The validation process (u1) and saving configuration snapshots (u2) both contribute to the overall quality and reproducibility of the graph, suggesting a supportive relationship.",
+      "relation_type": "supports",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 95,
+    "canonical_total_nodes": 115,
+    "new_canonical_edges": 0,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 0,
+    "reused_canonical_nodes": 3
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "typed edges support retrieval in semantic graph",
+      "matched_canonical_node_id": "g74",
+      "matched_global_node_id": "g74",
+      "node_action": "reused",
+      "normalized_canonical_text": "typed edges support retrieval in semantic graph"
+    },
+    {
+      "canonical_text": "typed edges enable retrieval workflows in some systems",
+      "matched_canonical_node_id": "g75",
+      "matched_global_node_id": "g75",
+      "node_action": "reused",
+      "normalized_canonical_text": "typed edges enable retrieval workflows in some systems"
+    },
+    {
+      "canonical_text": "two statements are close but not always identical",
+      "matched_canonical_node_id": "g76",
+      "matched_global_node_id": "g76",
+      "node_action": "reused",
+      "normalized_canonical_text": "two statements are close but not always identical"
+    }
+  ]
+}

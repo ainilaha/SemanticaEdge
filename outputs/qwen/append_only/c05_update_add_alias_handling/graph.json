@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "c05_update_add_alias_handling",
+    "title": "c05_update_add_alias_handling"
+  },
+  "links": [
+    {
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. Alias handling should map minor wording variants onto the same canonical node when meaning is preserved.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "This update adds a practical reuse rule. Alias handling should map minor wording variants onto the same canonical node when meaning is preserved.",
+      "relation_type": "supports",
+      "source": "u3",
+      "target": "u2"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "canonical text field normalizes semantically equivalent mentions",
+      "description": "A canonical text field is used to normalize semantically equivalent mentions.",
+      "id": "u1",
+      "label": "Normalization of Mentions",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "alias handling maps minor wording variants onto same canonical node when meaning is preserved",
+      "description": "Alias handling should map minor wording variants onto the same canonical node, provided that the meaning is preserved.",
+      "id": "u2",
+      "label": "Alias Handling",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "update adds practical reuse rule",
+      "description": "This update adds a practical reuse rule.",
+      "id": "u3",
+      "label": "Update Outcome",
+      "unit_type": "observation"
+    }
+  ]
+}

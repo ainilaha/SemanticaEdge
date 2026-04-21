@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "c06_update_add_contradiction_review",
+    "title": "c06_update_add_contradiction_review"
+  },
+  "links": [
+    {
+      "evidence": "The explicit representation of contradictions (u1) enables the prioritization of these contradiction edges by review tools (u2).",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "The prioritization of explicit contradiction edges for human inspection (u2) causes the addition of a new workflow on top of the canonical relation (u3).",
+      "relation_type": "causes",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "contradictions between units should be represented explicitly",
+      "description": "The text claims that contradictions between semantic units should be made explicit.",
+      "id": "u1",
+      "label": "Explicit Representation of Contradictions",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "review tools prioritize explicit contradiction edges for human inspection",
+      "description": "Review tools can focus on highlighting and prioritizing the inspection of explicit contradiction edges.",
+      "id": "u2",
+      "label": "Prioritization of Contradiction Edges",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "prioritization adds new workflow on top of canonical relation",
+      "description": "The prioritization of contradiction edges introduces a new workflow that builds upon the existing canonical relation.",
+      "id": "u3",
+      "label": "Addition of New Workflow",
+      "unit_type": "observation"
+    }
+  ]
+}

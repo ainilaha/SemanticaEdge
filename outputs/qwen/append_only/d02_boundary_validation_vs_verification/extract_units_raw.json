@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-eb0ac441-9a5b-9dd6-84da-ca5a3f01c590",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"validation checks graph artifacts satisfy structural rules\",\n      \"label\": \"Validation\",\n      \"description\": \"The process of checking whether graph artifacts meet the required structural rules.\",\n      \"source_span\": \"Validation checks whether graph artifacts satisfy structural rules.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"verification checks graph matches intended semantics\",\n      \"label\": \"Verification\",\n      \"description\": \"The process of ensuring that the graph aligns with the intended semantic meaning.\",\n      \"source_span\": \"Verification checks whether the graph matches intended semantics.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"validation and verification are related but should not always merge\",\n      \"label\": \"Relation between Validation and Verification\",\n      \"description\": \"Observation that validation and verification, while related, should not be combined in all cases.\",\n      \"source_span\": \"These tasks are related, but they should not always merge.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776140334,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 250,
+    "prompt_tokens": 1360,
+    "total_tokens": 1610,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}

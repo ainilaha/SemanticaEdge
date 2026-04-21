@@ -1,0 +1,3 @@
+document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
+a03_core_validation_chain,extraction,qwen,6597,1650,1140,285,18.293409,True,0,
+a03_core_validation_chain,linking,qwen,3144,786,444,111,5.918389,True,0,

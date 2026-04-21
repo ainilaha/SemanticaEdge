@@ -1,0 +1,28 @@
+{
+  "units": [
+    {
+      "canonical_text": "explicit relation types improve retrieval from semantic graph",
+      "description": "Explicitly defining relation types in a semantic graph enhances the ability to retrieve information.",
+      "label": "Relation Types and Retrieval",
+      "source_span": "Explicit relation types improve retrieval from a semantic graph.",
+      "unit_id": "u1",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "query follows typed edges",
+      "description": "A query can use typed edges in the semantic graph to find information.",
+      "label": "Query Method",
+      "source_span": "A query can follow typed edges instead of relying on raw paragraph co-occurrence.",
+      "unit_id": "u2",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "typed edges make retrieval more interpretable",
+      "description": "Using typed edges in queries makes the retrieval process more understandable and meaningful.",
+      "label": "Interpretable Retrieval",
+      "source_span": "This makes retrieval more interpretable.",
+      "unit_id": "u3",
+      "unit_type": "observation"
+    }
+  ]
+}

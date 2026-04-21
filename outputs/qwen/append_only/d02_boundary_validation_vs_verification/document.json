@@ -1,0 +1,44 @@
+{
+  "document_id": "d02_boundary_validation_vs_verification",
+  "links": [
+    {
+      "evidence": "These tasks are related, but they should not always merge.",
+      "relation_type": "related_to",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    },
+    {
+      "evidence": "These tasks are related, but they should not always merge.",
+      "relation_type": "related_to",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ],
+  "title": "d02_boundary_validation_vs_verification",
+  "units": [
+    {
+      "canonical_text": "validation and verification are related but should not always merge",
+      "description": "Observation that validation and verification, while related, should not be combined in all cases.",
+      "label": "Relation between Validation and Verification",
+      "source_span": "These tasks are related, but they should not always merge.",
+      "unit_id": "u3",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "validation checks graph artifacts satisfy structural rules",
+      "description": "The process of checking whether graph artifacts meet the required structural rules.",
+      "label": "Validation",
+      "source_span": "Validation checks whether graph artifacts satisfy structural rules.",
+      "unit_id": "u1",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "verification checks graph matches intended semantics",
+      "description": "The process of ensuring that the graph aligns with the intended semantic meaning.",
+      "label": "Verification",
+      "source_span": "Verification checks whether the graph matches intended semantics.",
+      "unit_id": "u2",
+      "unit_type": "method"
+    }
+  ]
+}

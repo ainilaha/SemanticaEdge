@@ -1,0 +1,3 @@
+document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
+d02_boundary_validation_vs_verification,extraction,qwen,6565,1642,1201,301,13.283834,True,0,
+d02_boundary_validation_vs_verification,linking,qwen,3180,795,397,100,14.37756,True,0,

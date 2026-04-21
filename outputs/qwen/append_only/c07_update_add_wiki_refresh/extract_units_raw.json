@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-c4fead53-7f45-903a-90f0-cab9f444b2d3",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"linked semantic units support incremental wiki construction\",\n      \"label\": \"Linked Semantic Units Support Wiki Construction\",\n      \"description\": \"The use of linked semantic units facilitates the incremental building of a wiki.\",\n      \"source_span\": \"0-46\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"reused node gains new provenance\",\n      \"label\": \"Reused Node Gains New Provenance\",\n      \"description\": \"When a node is reused, it may acquire new provenance information.\",\n      \"source_span\": \"50-80\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"wiki page may need refresh when node gains new provenance\",\n      \"label\": \"Wiki Page Refresh on Provenance Update\",\n      \"description\": \"A wiki page might require an update if the corresponding node acquires new provenance.\",\n      \"source_span\": \"82-129\"\n    },\n    {\n      \"unit_id\": \"u4\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"provenance updates matter even when canonical structure stays unchanged\",\n      \"label\": \"Provenance Updates Matter Regardless of Structure\",\n      \"description\": \"Updates to provenance are significant even if the canonical structure remains the same.\",\n      \"source_span\": \"131-200\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776140148,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 342,
+    "prompt_tokens": 1369,
+    "total_tokens": 1711,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 1024
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "links": [
+    {
+      "evidence": "The operator should reuse matching canonical nodes and add only genuinely new semantic content.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "The operator should reuse matching canonical nodes and add only genuinely new semantic content.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    },
+    {
+      "evidence": "Provenance is appended for every supported update.",
+      "relation_type": "causes",
+      "source_unit_id": "u1",
+      "target_unit_id": "u4"
+    }
+  ]
+}

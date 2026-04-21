@@ -1,0 +1,22 @@
+{
+  "links": [
+    {
+      "evidence": "The statement that the canonical relation should not carry documentary justification (u1) is supported by the idea that justification is better handled as provenance (u3).",
+      "relation_type": "supports",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    },
+    {
+      "evidence": "The notion that the canonical relation should not carry documentary justification (u1) enables the preservation of historical support when the semantic edge and its source trail are separated (u4).",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u4"
+    },
+    {
+      "evidence": "The observation that over time, several sources may warrant the same semantic connection (u2) causes the handling of justification as provenance (u3).",
+      "relation_type": "causes",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "append_only_update": {
+    "new_edges_added": 4,
+    "new_nodes_added": 6,
+    "new_provenance_records": 4,
+    "reused_nodes": 0,
+    "total_edges": 89,
+    "total_nodes": 142
+  },
+  "merge_mode": "append_only",
+  "units": [
+    {
+      "assigned_global_node_id": "g137",
+      "canonical_text": "structural checking occurs before graph artifact emission",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g138",
+      "canonical_text": "relation labels must be allowed",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g139",
+      "canonical_text": "stop failures upstream avoids contamination by invalid edges",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g140",
+      "canonical_text": "operational stability follows from constraint",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g141",
+      "canonical_text": "identifiers must be well formed",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g142",
+      "canonical_text": "links must point to valid units",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    }
+  ]
+}

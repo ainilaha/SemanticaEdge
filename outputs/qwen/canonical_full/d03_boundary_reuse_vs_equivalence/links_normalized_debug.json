@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "Reuse and equivalence are connected, but they are not the same claim.",
+      "relation_type": "part_of",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    },
+    {
+      "evidence": "Reuse and equivalence are connected, but they are not the same claim.",
+      "relation_type": "part_of",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

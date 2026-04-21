@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-8b1fa01a-3102-92b4-82bf-815e374f7737",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"contradictions between units should be represented explicitly\",\n      \"label\": \"Explicit Representation of Contradictions\",\n      \"description\": \"The text claims that contradictions between semantic units should be made explicit.\",\n      \"source_span\": \"Contradictions between units should be represented explicitly.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"review tools prioritize explicit contradiction edges for human inspection\",\n      \"label\": \"Prioritization of Contradiction Edges\",\n      \"description\": \"Review tools can focus on highlighting and prioritizing the inspection of explicit contradiction edges.\",\n      \"source_span\": \"Review tools can prioritize explicit contradiction edges for human inspection.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"prioritization adds new workflow on top of canonical relation\",\n      \"label\": \"Addition of New Workflow\",\n      \"description\": \"The prioritization of contradiction edges introduces a new workflow that builds upon the existing canonical relation.\",\n      \"source_span\": \"This adds a new workflow on top of the same canonical relation.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776103754,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 274,
+    "prompt_tokens": 1364,
+    "total_tokens": 1638,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 1024
+    }
+  }
+}

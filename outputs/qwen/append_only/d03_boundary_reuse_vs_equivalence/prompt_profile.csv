@@ -1,0 +1,3 @@
+document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
+d03_boundary_reuse_vs_equivalence,extraction,qwen,6570,1643,1159,290,14.079261,True,0,
+d03_boundary_reuse_vs_equivalence,linking,qwen,3143,786,419,105,6.454259,True,0,

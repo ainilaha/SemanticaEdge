@@ -1,0 +1,45 @@
+{
+  "append_only_update": {
+    "new_edges_added": 2,
+    "new_nodes_added": 4,
+    "new_provenance_records": 2,
+    "reused_nodes": 0,
+    "total_edges": 113,
+    "total_nodes": 180
+  },
+  "merge_mode": "append_only",
+  "units": [
+    {
+      "assigned_global_node_id": "g177",
+      "canonical_text": "linked semantic units support incremental wiki construction",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g178",
+      "canonical_text": "provenance updates matter even when canonical structure stays unchanged",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g179",
+      "canonical_text": "reused node gains new provenance",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g180",
+      "canonical_text": "wiki page may need refresh when node gains new provenance",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    }
+  ]
+}

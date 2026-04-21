@@ -1,0 +1,34 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 101,
+    "canonical_total_nodes": 122,
+    "new_canonical_edges": 0,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 3
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "graph used as semantic substrate",
+      "matched_canonical_node_id": "g85",
+      "matched_global_node_id": "g85",
+      "node_action": "reused",
+      "normalized_canonical_text": "graph used as semantic substrate"
+    },
+    {
+      "canonical_text": "not every graph is canonical substrate for knowledge reuse",
+      "matched_canonical_node_id": "g86",
+      "matched_global_node_id": "g86",
+      "node_action": "reused",
+      "normalized_canonical_text": "not every graph is canonical substrate for knowledge reuse"
+    },
+    {
+      "canonical_text": "broader term should not collapse into narrower one",
+      "matched_canonical_node_id": "g87",
+      "matched_global_node_id": "g87",
+      "node_action": "reused",
+      "normalized_canonical_text": "broader term should not collapse into narrower one"
+    }
+  ]
+}

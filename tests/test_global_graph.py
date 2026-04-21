@@ -10,6 +10,7 @@ from networkx.readwrite import json_graph
 from src.graph.builder import build_semantic_graph
 from src.graph.global_graph import merge_into_global_graph
 from src.schemas import DocumentRecord, LinkRecord, SemanticUnitRecord
+from src.utils.output_paths import resolve_run_namespace
 from src.utils.files import write_json
 
 
@@ -120,13 +121,21 @@ def test_weak_canonicalization_reuses_less_than_full_mode() -> None:
 
         first_result = merge_into_global_graph(
             root,
-            "qwen_weak_canonical",
+            resolve_run_namespace(
+                backend="qwen",
+                merge_mode="canonical",
+                canonicalization_mode="weak",
+            ),
             build_semantic_graph(doc1),
             canonicalization_mode="weak",
         )
         second_result = merge_into_global_graph(
             root,
-            "qwen_weak_canonical",
+            resolve_run_namespace(
+                backend="qwen",
+                merge_mode="canonical",
+                canonicalization_mode="weak",
+            ),
             build_semantic_graph(doc2),
             canonicalization_mode="weak",
         )

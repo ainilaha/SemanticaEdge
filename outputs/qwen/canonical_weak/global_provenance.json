@@ -1,0 +1,1364 @@
+{
+  "records": [
+    {
+      "canonical_source_node_id": "g1",
+      "canonical_target_node_id": "g2",
+      "document_id": "a01_core_canonical_substrate",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A canonical semantic substrate stores normalized propositions as stable graph nodes. Separate provenance records keep document-level evidence outside the canonical node layer.",
+      "provenance_id": "p1",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g2",
+      "canonical_target_node_id": "g3",
+      "document_id": "a01_core_canonical_substrate",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Separate provenance records keep document-level evidence outside the canonical node layer. This separation makes graph reuse easier to evaluate.",
+      "provenance_id": "p2",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g4",
+      "canonical_target_node_id": "g6",
+      "document_id": "a02_core_update_operator",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "The operator should reuse matching canonical nodes and add only genuinely new semantic content.",
+      "provenance_id": "p3",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g4",
+      "canonical_target_node_id": "g7",
+      "document_id": "a02_core_update_operator",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "The operator should reuse matching canonical nodes and add only genuinely new semantic content.",
+      "provenance_id": "p4",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g4",
+      "canonical_target_node_id": "g5",
+      "document_id": "a02_core_update_operator",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u4",
+      "evidence": "Provenance is appended for every supported update.",
+      "provenance_id": "p5",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g8",
+      "canonical_target_node_id": "g10",
+      "document_id": "a03_core_validation_chain",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Early validation prevents malformed semantic edges from entering the substrate.",
+      "provenance_id": "p6",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g10",
+      "canonical_target_node_id": "g9",
+      "document_id": "a03_core_validation_chain",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Preventing malformed edges from entering the substrate ensures that downstream analysis remains stable.",
+      "provenance_id": "p7",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g11",
+      "canonical_target_node_id": "g13",
+      "document_id": "a04_core_retrieval_support",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A query can follow typed edges instead of relying on raw paragraph co-occurrence.",
+      "provenance_id": "p8",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g13",
+      "canonical_target_node_id": "g12",
+      "document_id": "a04_core_retrieval_support",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "This makes retrieval more interpretable.",
+      "provenance_id": "p9",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g14",
+      "canonical_target_node_id": "g16",
+      "document_id": "a05_core_canonical_text",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. Stable canonical text makes node reuse deterministic across repeated runs.",
+      "provenance_id": "p10",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g14",
+      "canonical_target_node_id": "g15",
+      "document_id": "a05_core_canonical_text",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. It also reduces accidental node fragmentation.",
+      "provenance_id": "p11",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g18",
+      "canonical_target_node_id": "g17",
+      "document_id": "a06_core_contradiction_modeling",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "The claim that contradictions should be represented explicitly is supported by the observation that an explicit contradiction edge is easier to audit than a vague association.",
+      "provenance_id": "p12",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g18",
+      "canonical_target_node_id": "g19",
+      "document_id": "a06_core_contradiction_modeling",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "The claim that contradictions should be represented explicitly enables the benefit of helping validation and review processes as stated in the text.",
+      "provenance_id": "p13",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g20",
+      "canonical_target_node_id": "g21",
+      "document_id": "a07_core_incremental_wiki",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Linked semantic units support incremental wiki construction. A wiki page can summarize a cluster of validated propositions instead of copying raw source text.",
+      "provenance_id": "p14",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g21",
+      "canonical_target_node_id": "g22",
+      "document_id": "a07_core_incremental_wiki",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "A wiki page can summarize a cluster of validated propositions instead of copying raw source text. This keeps the wiki grounded in the substrate.",
+      "provenance_id": "p15",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g23",
+      "canonical_target_node_id": "g25",
+      "document_id": "a08_core_evidence_trace",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "Evidence should remain attached to provenance records rather than canonical edges. Provenance preserves that trace without duplicating semantic structure.",
+      "provenance_id": "p16",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g24",
+      "canonical_target_node_id": "g25",
+      "document_id": "a08_core_evidence_trace",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The same canonical relation may be supported by multiple documents. Provenance preserves that trace without duplicating semantic structure.",
+      "provenance_id": "p17",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g26",
+      "canonical_target_node_id": "g28",
+      "document_id": "b01_para_substrate_rephrase",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Rather than being fused into those identities, document-specific support is kept in provenance records. The architecture therefore separates stable meaning from source trace.",
+      "provenance_id": "p18",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g27",
+      "canonical_target_node_id": "g26",
+      "document_id": "b01_para_substrate_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities. Rather than being fused into those identities, document-specific support is kept in provenance records.",
+      "provenance_id": "p19",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g32",
+      "canonical_target_node_id": "g31",
+      "document_id": "b02_para_update_operator_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "When a document is introduced through U(G, D), the substrate is not rebuilt from nothing.",
+      "provenance_id": "p20",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g32",
+      "canonical_target_node_id": "g30",
+      "document_id": "b02_para_update_operator_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "When a document is introduced through U(G, D), Material already present in canonical form should be matched and retained",
+      "provenance_id": "p21",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g32",
+      "canonical_target_node_id": "g33",
+      "document_id": "b02_para_update_operator_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u4",
+      "evidence": "When a document is introduced through U(G, D), whereas only genuinely novel meaning warrants additional structure.",
+      "provenance_id": "p22",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g32",
+      "canonical_target_node_id": "g29",
+      "document_id": "b02_para_update_operator_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u5",
+      "evidence": "When a document is introduced through U(G, D), Every accepted update still leaves a provenance trace.",
+      "provenance_id": "p23",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g34",
+      "canonical_target_node_id": "g38",
+      "document_id": "b03_para_validation_rephrase",
+      "document_source_unit_id": "1",
+      "document_target_unit_id": "2",
+      "evidence": "Before any graph artifact is emitted, structural checking has to occur: identifiers must be well formed, links must point to valid units, and relation labels must be allowed.",
+      "provenance_id": "p24",
+      "relation_type": "part_of"
+    },
+    {
+      "canonical_source_node_id": "g34",
+      "canonical_target_node_id": "g39",
+      "document_id": "b03_para_validation_rephrase",
+      "document_source_unit_id": "1",
+      "document_target_unit_id": "3",
+      "evidence": "Before any graph artifact is emitted, structural checking has to occur: identifiers must be well formed, links must point to valid units, and relation labels must be allowed.",
+      "provenance_id": "p25",
+      "relation_type": "part_of"
+    },
+    {
+      "canonical_source_node_id": "g34",
+      "canonical_target_node_id": "g35",
+      "document_id": "b03_para_validation_rephrase",
+      "document_source_unit_id": "1",
+      "document_target_unit_id": "4",
+      "evidence": "Before any graph artifact is emitted, structural checking has to occur: identifiers must be well formed, links must point to valid units, and relation labels must be allowed.",
+      "provenance_id": "p26",
+      "relation_type": "part_of"
+    },
+    {
+      "canonical_source_node_id": "g36",
+      "canonical_target_node_id": "g37",
+      "document_id": "b03_para_validation_rephrase",
+      "document_source_unit_id": "5",
+      "document_target_unit_id": "6",
+      "evidence": "By stopping those failures upstream, the substrate avoids contamination by invalid edges. Operational stability follows from that constraint.",
+      "provenance_id": "p27",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g40",
+      "canonical_target_node_id": "g41",
+      "document_id": "b04_para_retrieval_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Graph-based retrieval becomes more dependable once relations are typed. Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections.",
+      "provenance_id": "p28",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g41",
+      "canonical_target_node_id": "g42",
+      "document_id": "b04_para_retrieval_rephrase",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections. The result is a representation whose behavior is easier to explain.",
+      "provenance_id": "p29",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g45",
+      "canonical_target_node_id": "g43",
+      "document_id": "b05_para_canonical_text_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Because the same semantic item is rendered consistently across runs, node reuse becomes more predictable.",
+      "provenance_id": "p30",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g45",
+      "canonical_target_node_id": "g44",
+      "document_id": "b05_para_canonical_text_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "Fragmentation is reduced for the same reason.",
+      "provenance_id": "p31",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g46",
+      "canonical_target_node_id": "g48",
+      "document_id": "b06_para_contradiction_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "If two semantic units are in conflict, the graph should encode that conflict overtly rather than leaving it implicit in a generic association. Such explicit representation is more auditable.",
+      "provenance_id": "p32",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g48",
+      "canonical_target_node_id": "g47",
+      "document_id": "b06_para_contradiction_rephrase",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Such explicit representation is more auditable. Review therefore becomes easier once contradiction is modeled directly.",
+      "provenance_id": "p33",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g49",
+      "canonical_target_node_id": "g50",
+      "document_id": "b07_para_incremental_wiki_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Incremental wiki authoring can be driven by a graph whose units have already been validated and connected. In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone.",
+      "provenance_id": "p34",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g50",
+      "canonical_target_node_id": "g51",
+      "document_id": "b07_para_incremental_wiki_rephrase",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "pages are assembled from clusters of propositions instead of being derived from raw passages alone. The wiki remains anchored to evidence through that arrangement.",
+      "provenance_id": "p35",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g52",
+      "canonical_target_node_id": "g55",
+      "document_id": "b08_para_provenance_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "The canonical relation itself should not carry the documentary justification. So that justification is better handled as provenance.",
+      "provenance_id": "p36",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g54",
+      "canonical_target_node_id": "g55",
+      "document_id": "b08_para_provenance_rephrase",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Over time, several sources may warrant the same semantic connection, so that justification is better handled as provenance.",
+      "provenance_id": "p37",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g55",
+      "canonical_target_node_id": "g53",
+      "document_id": "b08_para_provenance_rephrase",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u4",
+      "evidence": "So that justification is better handled as provenance. Historical support is preserved cleanly when the semantic edge and its source trail are separated.",
+      "provenance_id": "p38",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g1",
+      "canonical_target_node_id": "g56",
+      "document_id": "c01_update_add_graph_metrics",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A canonical semantic substrate stores normalized propositions as stable graph nodes, which allows for the use of graph metrics to summarize how reuse changes over time.",
+      "provenance_id": "p39",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g56",
+      "canonical_target_node_id": "g57",
+      "document_id": "c01_update_add_graph_metrics",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Graph metrics can summarize how reuse changes over time, and one such metric is the node reuse rate, which is useful for incremental evaluation.",
+      "provenance_id": "p40",
+      "relation_type": "defines"
+    },
+    {
+      "canonical_source_node_id": "g58",
+      "canonical_target_node_id": "g59",
+      "document_id": "c02_update_add_timeout_control",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The need for timeout control in batch experiments (u2) is supported by the claim that stable timeout settings make repeated evaluation more reliable (u3).",
+      "provenance_id": "p41",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g60",
+      "canonical_target_node_id": "g61",
+      "document_id": "c03_update_add_schema_snapshots",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "This adds audit value without changing graph semantics",
+      "provenance_id": "p42",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g8",
+      "canonical_target_node_id": "g60",
+      "document_id": "c03_update_add_schema_snapshots",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Saving configuration snapshots with outputs supports reproducibility",
+      "provenance_id": "p43",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g11",
+      "canonical_target_node_id": "g62",
+      "document_id": "c04_update_add_auditing_use_case",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "Explicit relation types improve retrieval from a semantic graph. Auditing and retrieval can reuse the same graph structure.",
+      "provenance_id": "p44",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g63",
+      "canonical_target_node_id": "g62",
+      "document_id": "c04_update_add_auditing_use_case",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The same typed edges also support auditing because the reason for traversal is explicit. Auditing and retrieval can reuse the same graph structure.",
+      "provenance_id": "p45",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g14",
+      "canonical_target_node_id": "g64",
+      "document_id": "c05_update_add_alias_handling",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. Alias handling should map minor wording variants onto the same canonical node when meaning is preserved.",
+      "provenance_id": "p46",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g65",
+      "canonical_target_node_id": "g14",
+      "document_id": "c05_update_add_alias_handling",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u1",
+      "evidence": "This update adds a practical reuse rule. A canonical text field normalizes semantically equivalent mentions.",
+      "provenance_id": "p47",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g65",
+      "canonical_target_node_id": "g64",
+      "document_id": "c05_update_add_alias_handling",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u2",
+      "evidence": "This update adds a practical reuse rule. Alias handling should map minor wording variants onto the same canonical node when meaning is preserved.",
+      "provenance_id": "p48",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g18",
+      "canonical_target_node_id": "g66",
+      "document_id": "c06_update_add_contradiction_review",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "The explicit representation of contradictions (u1) enables the review tools to prioritize these contradiction edges for human inspection (u2).",
+      "provenance_id": "p49",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g66",
+      "canonical_target_node_id": "g67",
+      "document_id": "c06_update_add_contradiction_review",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Prioritizing contradiction edges for human inspection (u2) causes the addition of a new workflow on top of the same canonical relation (u3).",
+      "provenance_id": "p50",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g20",
+      "canonical_target_node_id": "g70",
+      "document_id": "c07_update_add_wiki_refresh",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "Linked semantic units support incremental wiki construction. When a reused node gains new provenance, the corresponding wiki page may need a refresh.",
+      "provenance_id": "p51",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g69",
+      "canonical_target_node_id": "g70",
+      "document_id": "c07_update_add_wiki_refresh",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "When a reused node gains new provenance, the corresponding wiki page may need a refresh.",
+      "provenance_id": "p52",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g69",
+      "canonical_target_node_id": "g68",
+      "document_id": "c07_update_add_wiki_refresh",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u4",
+      "evidence": "Provenance updates therefore matter even when canonical structure stays unchanged.",
+      "provenance_id": "p53",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g23",
+      "canonical_target_node_id": "g71",
+      "document_id": "c08_update_add_multi_source_support",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Evidence should remain attached to provenance records rather than canonical edges. A canonical relation may accumulate support from multiple sources over time.",
+      "provenance_id": "p54",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g71",
+      "canonical_target_node_id": "g72",
+      "document_id": "c08_update_add_multi_source_support",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "A canonical relation may accumulate support from multiple sources over time. Multi-source support strengthens confidence without adding duplicate edges.",
+      "provenance_id": "p55",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g73",
+      "canonical_target_node_id": "g75",
+      "document_id": "d01_boundary_support_vs_enable",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "The two statements are close, but they are not always identical.",
+      "provenance_id": "p56",
+      "relation_type": "describes"
+    },
+    {
+      "canonical_source_node_id": "g74",
+      "canonical_target_node_id": "g75",
+      "document_id": "d01_boundary_support_vs_enable",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The two statements are close, but they are not always identical.",
+      "provenance_id": "p57",
+      "relation_type": "describes"
+    },
+    {
+      "canonical_source_node_id": "g76",
+      "canonical_target_node_id": "g77",
+      "document_id": "d02_boundary_validation_vs_verification",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "Validation is mentioned as one of the related tasks in the sentence: 'These tasks are related, but they should not always merge.'",
+      "provenance_id": "p58",
+      "relation_type": "part_of"
+    },
+    {
+      "canonical_source_node_id": "g78",
+      "canonical_target_node_id": "g77",
+      "document_id": "d02_boundary_validation_vs_verification",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Verification is also mentioned as one of the related tasks in the sentence: 'These tasks are related, but they should not always merge.'",
+      "provenance_id": "p59",
+      "relation_type": "part_of"
+    },
+    {
+      "canonical_source_node_id": "g79",
+      "canonical_target_node_id": "g80",
+      "document_id": "d03_boundary_reuse_vs_equivalence",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "Reuse and equivalence are connected, but they are not the same claim.",
+      "provenance_id": "p60",
+      "relation_type": "related_to"
+    },
+    {
+      "canonical_source_node_id": "g81",
+      "canonical_target_node_id": "g80",
+      "document_id": "d03_boundary_reuse_vs_equivalence",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Reuse and equivalence are connected, but they are not the same claim.",
+      "provenance_id": "p61",
+      "relation_type": "related_to"
+    },
+    {
+      "canonical_source_node_id": "g85",
+      "canonical_target_node_id": "g86",
+      "document_id": "d05_boundary_graph_vs_substrate",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "The first unit states that a graph can be used as a semantic substrate, while the second unit clarifies that not every graph is suitable for this purpose, which contradicts the general statement in the first unit.",
+      "provenance_id": "p62",
+      "relation_type": "contradicts"
+    },
+    {
+      "canonical_source_node_id": "g86",
+      "canonical_target_node_id": "g87",
+      "document_id": "d05_boundary_graph_vs_substrate",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The second unit mentions that not every graph is a canonical substrate for knowledge reuse, supporting the third unit's claim that the broader term (graph) should not always collapse into the narrower one (canonical substrate).",
+      "provenance_id": "p63",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g88",
+      "canonical_target_node_id": "g90",
+      "document_id": "d06_boundary_claim_vs_observation",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "These units often connect, but they should not always merge.",
+      "provenance_id": "p64",
+      "relation_type": "describes"
+    },
+    {
+      "canonical_source_node_id": "g89",
+      "canonical_target_node_id": "g88",
+      "document_id": "d06_boundary_claim_vs_observation",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A claim may interpret that observation.",
+      "provenance_id": "p65",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g94",
+      "canonical_target_node_id": "g95",
+      "document_id": "d08_boundary_update_vs_refresh",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "The actions are related but not interchangeable.",
+      "provenance_id": "p66",
+      "relation_type": "related_to"
+    },
+    {
+      "canonical_source_node_id": "g96",
+      "canonical_target_node_id": "g95",
+      "document_id": "d08_boundary_update_vs_refresh",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The actions are related but not interchangeable.",
+      "provenance_id": "p67",
+      "relation_type": "related_to"
+    },
+    {
+      "canonical_source_node_id": "g1",
+      "canonical_target_node_id": "g2",
+      "document_id": "a01_core_canonical_substrate",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A canonical semantic substrate stores normalized propositions as stable graph nodes. Separate provenance records keep document-level evidence outside the canonical node layer.",
+      "provenance_id": "p68",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g2",
+      "canonical_target_node_id": "g3",
+      "document_id": "a01_core_canonical_substrate",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Separate provenance records keep document-level evidence outside the canonical node layer. This separation makes graph reuse easier to evaluate.",
+      "provenance_id": "p69",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g4",
+      "canonical_target_node_id": "g6",
+      "document_id": "a02_core_update_operator",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "The operator should reuse matching canonical nodes and add only genuinely new semantic content.",
+      "provenance_id": "p70",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g4",
+      "canonical_target_node_id": "g98",
+      "document_id": "a02_core_update_operator",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "The operator should reuse matching canonical nodes and add only genuinely new semantic content.",
+      "provenance_id": "p71",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g4",
+      "canonical_target_node_id": "g97",
+      "document_id": "a02_core_update_operator",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u4",
+      "evidence": "Provenance is appended for every supported update.",
+      "provenance_id": "p72",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g10",
+      "canonical_target_node_id": "g99",
+      "document_id": "a03_core_validation_chain",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "This keeps downstream analysis stable.",
+      "provenance_id": "p73",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g8",
+      "canonical_target_node_id": "g10",
+      "document_id": "a03_core_validation_chain",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Early validation prevents malformed semantic edges from entering the substrate.",
+      "provenance_id": "p74",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g11",
+      "canonical_target_node_id": "g13",
+      "document_id": "a04_core_retrieval_support",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A query can follow typed edges instead of relying on raw paragraph co-occurrence.",
+      "provenance_id": "p75",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g13",
+      "canonical_target_node_id": "g100",
+      "document_id": "a04_core_retrieval_support",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "This makes retrieval more interpretable.",
+      "provenance_id": "p76",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g14",
+      "canonical_target_node_id": "g16",
+      "document_id": "a05_core_canonical_text",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. Stable canonical text makes node reuse deterministic across repeated runs.",
+      "provenance_id": "p77",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g14",
+      "canonical_target_node_id": "g15",
+      "document_id": "a05_core_canonical_text",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. It also reduces accidental node fragmentation.",
+      "provenance_id": "p78",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g17",
+      "canonical_target_node_id": "g19",
+      "document_id": "a06_core_contradiction_modeling",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The auditable nature of explicit contradictions (u2) enables the process of validation and review (u3), as stated in the text.",
+      "provenance_id": "p79",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g18",
+      "canonical_target_node_id": "g17",
+      "document_id": "a06_core_contradiction_modeling",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "The explicit representation of contradictions (u1) is directly supported by the observation that an explicit contradiction edge is easier to audit than a vague association (u2).",
+      "provenance_id": "p80",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g20",
+      "canonical_target_node_id": "g21",
+      "document_id": "a07_core_incremental_wiki",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Linked semantic units support incremental wiki construction. A wiki page can summarize a cluster of validated propositions instead of copying raw source text.",
+      "provenance_id": "p81",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g21",
+      "canonical_target_node_id": "g101",
+      "document_id": "a07_core_incremental_wiki",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "A wiki page can summarize a cluster of validated propositions instead of copying raw source text. This keeps the wiki grounded in the substrate.",
+      "provenance_id": "p82",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g23",
+      "canonical_target_node_id": "g25",
+      "document_id": "a08_core_evidence_trace",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "Evidence should remain attached to provenance records rather than canonical edges. Provenance preserves that trace without duplicating semantic structure.",
+      "provenance_id": "p83",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g24",
+      "canonical_target_node_id": "g25",
+      "document_id": "a08_core_evidence_trace",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The same canonical relation may be supported by multiple documents. Provenance preserves that trace without duplicating semantic structure.",
+      "provenance_id": "p84",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g26",
+      "canonical_target_node_id": "g28",
+      "document_id": "b01_para_substrate_rephrase",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Rather than being fused into those identities, document-specific support is kept in provenance records. The architecture therefore separates stable meaning from source trace.",
+      "provenance_id": "p85",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g102",
+      "canonical_target_node_id": "g28",
+      "document_id": "b01_para_substrate_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities. The architecture therefore separates stable meaning from source trace.",
+      "provenance_id": "p86",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g32",
+      "canonical_target_node_id": "g31",
+      "document_id": "b02_para_update_operator_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "When a document is introduced through U(G, D), the substrate is not rebuilt from nothing.",
+      "provenance_id": "p87",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g32",
+      "canonical_target_node_id": "g30",
+      "document_id": "b02_para_update_operator_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "When a document is introduced through U(G, D), Material already present in canonical form should be matched and retained",
+      "provenance_id": "p88",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g32",
+      "canonical_target_node_id": "g33",
+      "document_id": "b02_para_update_operator_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u4",
+      "evidence": "When a document is introduced through U(G, D), whereas only genuinely novel meaning warrants additional structure.",
+      "provenance_id": "p89",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g32",
+      "canonical_target_node_id": "g103",
+      "document_id": "b02_para_update_operator_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u5",
+      "evidence": "When a document is introduced through U(G, D), Every accepted update still leaves a provenance trace.",
+      "provenance_id": "p90",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g34",
+      "canonical_target_node_id": "g38",
+      "document_id": "b03_para_validation_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "identifiers must be well formed",
+      "provenance_id": "p91",
+      "relation_type": "part_of"
+    },
+    {
+      "canonical_source_node_id": "g34",
+      "canonical_target_node_id": "g39",
+      "document_id": "b03_para_validation_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "links must point to valid units",
+      "provenance_id": "p92",
+      "relation_type": "part_of"
+    },
+    {
+      "canonical_source_node_id": "g34",
+      "canonical_target_node_id": "g35",
+      "document_id": "b03_para_validation_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u4",
+      "evidence": "relation labels must be allowed",
+      "provenance_id": "p93",
+      "relation_type": "part_of"
+    },
+    {
+      "canonical_source_node_id": "g36",
+      "canonical_target_node_id": "g37",
+      "document_id": "b03_para_validation_rephrase",
+      "document_source_unit_id": "u5",
+      "document_target_unit_id": "u6",
+      "evidence": "By stopping those failures upstream, the substrate avoids contamination by invalid edges. Operational stability follows from that constraint.",
+      "provenance_id": "p94",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g40",
+      "canonical_target_node_id": "g41",
+      "document_id": "b04_para_retrieval_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Graph-based retrieval becomes more dependable once relations are typed. Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections.",
+      "provenance_id": "p95",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g41",
+      "canonical_target_node_id": "g42",
+      "document_id": "b04_para_retrieval_rephrase",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections. The result is a representation whose behavior is easier to explain.",
+      "provenance_id": "p96",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g104",
+      "canonical_target_node_id": "g106",
+      "document_id": "b05_para_canonical_text_rephrase",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u4",
+      "evidence": "Because the same semantic item is rendered consistently across runs, node reuse becomes more predictable.",
+      "provenance_id": "p97",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g104",
+      "canonical_target_node_id": "g105",
+      "document_id": "b05_para_canonical_text_rephrase",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u5",
+      "evidence": "Fragmentation is reduced for the same reason.",
+      "provenance_id": "p98",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g107",
+      "canonical_target_node_id": "g108",
+      "document_id": "b05_para_canonical_text_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Stable identity emerges from the normalization of equivalent mentions into one canonical form.",
+      "provenance_id": "p99",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g46",
+      "canonical_target_node_id": "g48",
+      "document_id": "b06_para_contradiction_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "If two semantic units are in conflict, the graph should encode that conflict overtly rather than leaving it implicit in a generic association. Such explicit representation is more auditable.",
+      "provenance_id": "p100",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g48",
+      "canonical_target_node_id": "g109",
+      "document_id": "b06_para_contradiction_rephrase",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Such explicit representation is more auditable. Review therefore becomes easier once contradiction is modeled directly.",
+      "provenance_id": "p101",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g110",
+      "canonical_target_node_id": "g112",
+      "document_id": "b07_para_incremental_wiki_rephrase",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The wiki remains anchored to evidence through that arrangement.",
+      "provenance_id": "p102",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g111",
+      "canonical_target_node_id": "g110",
+      "document_id": "b07_para_incremental_wiki_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone.",
+      "provenance_id": "p103",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g52",
+      "canonical_target_node_id": "g55",
+      "document_id": "b08_para_provenance_rephrase",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "The canonical relation itself should not carry the documentary justification. Over time, several sources may warrant the same semantic connection, so that justification is better handled as provenance.",
+      "provenance_id": "p104",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g55",
+      "canonical_target_node_id": "g53",
+      "document_id": "b08_para_provenance_rephrase",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u4",
+      "evidence": "so that justification is better handled as provenance. Historical support is preserved cleanly when the semantic edge and its source trail are separated.",
+      "provenance_id": "p105",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g113",
+      "canonical_target_node_id": "g55",
+      "document_id": "b08_para_provenance_rephrase",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Over time, several sources may warrant the same semantic connection, so that justification is better handled as provenance.",
+      "provenance_id": "p106",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g1",
+      "canonical_target_node_id": "g114",
+      "document_id": "c01_update_add_graph_metrics",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A canonical semantic substrate stores normalized propositions as stable graph nodes. Graph metrics can summarize how reuse changes over time.",
+      "provenance_id": "p107",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g114",
+      "canonical_target_node_id": "g57",
+      "document_id": "c01_update_add_graph_metrics",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Graph metrics can summarize how reuse changes over time. Node reuse rate is one useful metric for incremental evaluation.",
+      "provenance_id": "p108",
+      "relation_type": "defines"
+    },
+    {
+      "canonical_source_node_id": "g58",
+      "canonical_target_node_id": "g59",
+      "document_id": "c02_update_add_timeout_control",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The claim that batch experiments need timeout control for long-running backend calls is supported by the observation that stable timeout settings make repeated evaluation more reliable.",
+      "provenance_id": "p109",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g115",
+      "canonical_target_node_id": "g60",
+      "document_id": "c03_update_add_schema_snapshots",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "The validation process (u1) and saving configuration snapshots (u2) both contribute to the overall quality and reproducibility of the graph, suggesting a supportive relationship.",
+      "provenance_id": "p110",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g11",
+      "canonical_target_node_id": "g63",
+      "document_id": "c04_update_add_auditing_use_case",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "The same typed edges also support auditing because the reason for traversal is explicit.",
+      "provenance_id": "p111",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g63",
+      "canonical_target_node_id": "g62",
+      "document_id": "c04_update_add_auditing_use_case",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Auditing and retrieval can reuse the same graph structure.",
+      "provenance_id": "p112",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g14",
+      "canonical_target_node_id": "g116",
+      "document_id": "c05_update_add_alias_handling",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A canonical text field normalizes semantically equivalent mentions. Alias handling should map minor wording variants onto the same canonical node when meaning is preserved.",
+      "provenance_id": "p113",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g65",
+      "canonical_target_node_id": "g14",
+      "document_id": "c05_update_add_alias_handling",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u1",
+      "evidence": "This update adds a practical reuse rule. A canonical text field normalizes semantically equivalent mentions.",
+      "provenance_id": "p114",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g65",
+      "canonical_target_node_id": "g116",
+      "document_id": "c05_update_add_alias_handling",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u2",
+      "evidence": "This update adds a practical reuse rule. Alias handling should map minor wording variants onto the same canonical node when meaning is preserved.",
+      "provenance_id": "p115",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g18",
+      "canonical_target_node_id": "g117",
+      "document_id": "c06_update_add_contradiction_review",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "The explicit representation of contradictions (u1) enables the prioritization of these contradiction edges by review tools (u2).",
+      "provenance_id": "p116",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g117",
+      "canonical_target_node_id": "g118",
+      "document_id": "c06_update_add_contradiction_review",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The prioritization of explicit contradiction edges for human inspection (u2) causes the addition of a new workflow on top of the canonical relation (u3).",
+      "provenance_id": "p117",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g20",
+      "canonical_target_node_id": "g69",
+      "document_id": "c07_update_add_wiki_refresh",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Linked semantic units support incremental wiki construction. When a reused node gains new provenance, the corresponding wiki page may need a refresh.",
+      "provenance_id": "p118",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g69",
+      "canonical_target_node_id": "g119",
+      "document_id": "c07_update_add_wiki_refresh",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "When a reused node gains new provenance, the corresponding wiki page may need a refresh. Provenance updates therefore matter even when canonical structure stays unchanged.",
+      "provenance_id": "p119",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g23",
+      "canonical_target_node_id": "g71",
+      "document_id": "c08_update_add_multi_source_support",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Evidence should remain attached to provenance records rather than canonical edges. A canonical relation may accumulate support from multiple sources over time.",
+      "provenance_id": "p120",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g71",
+      "canonical_target_node_id": "g72",
+      "document_id": "c08_update_add_multi_source_support",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "A canonical relation may accumulate support from multiple sources over time. Multi-source support strengthens confidence without adding duplicate edges.",
+      "provenance_id": "p121",
+      "relation_type": "causes"
+    },
+    {
+      "canonical_source_node_id": "g73",
+      "canonical_target_node_id": "g74",
+      "document_id": "d01_boundary_support_vs_enable",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "Both statements discuss the role of typed edges in retrieval, suggesting a thematic connection.",
+      "provenance_id": "p122",
+      "relation_type": "related_to"
+    },
+    {
+      "canonical_source_node_id": "g75",
+      "canonical_target_node_id": "g73",
+      "document_id": "d01_boundary_support_vs_enable",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u1",
+      "evidence": "The third statement describes the relationship between the first and second statements, indicating their similarity and differences.",
+      "provenance_id": "p123",
+      "relation_type": "describes"
+    },
+    {
+      "canonical_source_node_id": "g75",
+      "canonical_target_node_id": "g74",
+      "document_id": "d01_boundary_support_vs_enable",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u2",
+      "evidence": "The third statement also describes the relationship between the first and second statements, indicating their similarity and differences.",
+      "provenance_id": "p124",
+      "relation_type": "describes"
+    },
+    {
+      "canonical_source_node_id": "g77",
+      "canonical_target_node_id": "g120",
+      "document_id": "d02_boundary_validation_vs_verification",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u1",
+      "evidence": "Validation and verification are related, but they should not always merge.",
+      "provenance_id": "p125",
+      "relation_type": "related_to"
+    },
+    {
+      "canonical_source_node_id": "g77",
+      "canonical_target_node_id": "g121",
+      "document_id": "d02_boundary_validation_vs_verification",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u2",
+      "evidence": "Validation and verification are related, but they should not always merge.",
+      "provenance_id": "p126",
+      "relation_type": "related_to"
+    },
+    {
+      "canonical_source_node_id": "g79",
+      "canonical_target_node_id": "g80",
+      "document_id": "d03_boundary_reuse_vs_equivalence",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "Reuse and equivalence are connected, but they are not the same claim.",
+      "provenance_id": "p127",
+      "relation_type": "related_to"
+    },
+    {
+      "canonical_source_node_id": "g81",
+      "canonical_target_node_id": "g80",
+      "document_id": "d03_boundary_reuse_vs_equivalence",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "Reuse and equivalence are connected, but they are not the same claim.",
+      "provenance_id": "p128",
+      "relation_type": "related_to"
+    },
+    {
+      "canonical_source_node_id": "g82",
+      "canonical_target_node_id": "g84",
+      "document_id": "d04_boundary_evidence_vs_provenance",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u3",
+      "evidence": "The terms are close, but they should remain distinct.",
+      "provenance_id": "p129",
+      "relation_type": "describes"
+    },
+    {
+      "canonical_source_node_id": "g122",
+      "canonical_target_node_id": "g84",
+      "document_id": "d04_boundary_evidence_vs_provenance",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The terms are close, but they should remain distinct.",
+      "provenance_id": "p130",
+      "relation_type": "describes"
+    },
+    {
+      "canonical_source_node_id": "g85",
+      "canonical_target_node_id": "g86",
+      "document_id": "d05_boundary_graph_vs_substrate",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "While the first unit states that a graph can be used as a semantic substrate, the second unit claims that not every graph is a canonical substrate for knowledge reuse, which implies a contradiction.",
+      "provenance_id": "p131",
+      "relation_type": "contradicts"
+    },
+    {
+      "canonical_source_node_id": "g86",
+      "canonical_target_node_id": "g87",
+      "document_id": "d05_boundary_graph_vs_substrate",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "The claim that not every graph is a canonical substrate for knowledge reuse (u2) supports the idea that the broader term should not always collapse into the narrower one (u3).",
+      "provenance_id": "p132",
+      "relation_type": "supports"
+    },
+    {
+      "canonical_source_node_id": "g89",
+      "canonical_target_node_id": "g88",
+      "document_id": "d06_boundary_claim_vs_observation",
+      "document_source_unit_id": "u1",
+      "document_target_unit_id": "u2",
+      "evidence": "A claim may interpret that observation.",
+      "provenance_id": "p133",
+      "relation_type": "enables"
+    },
+    {
+      "canonical_source_node_id": "g92",
+      "canonical_target_node_id": "g93",
+      "document_id": "d07_boundary_partial_overlap_retrieval",
+      "document_source_unit_id": "u2",
+      "document_target_unit_id": "u3",
+      "evidence": "These statements overlap, yet they are not strictly equivalent.",
+      "provenance_id": "p134",
+      "relation_type": "describes"
+    },
+    {
+      "canonical_source_node_id": "g95",
+      "canonical_target_node_id": "g94",
+      "document_id": "d08_boundary_update_vs_refresh",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u1",
+      "evidence": "The actions are related but not interchangeable.",
+      "provenance_id": "p135",
+      "relation_type": "describes"
+    },
+    {
+      "canonical_source_node_id": "g95",
+      "canonical_target_node_id": "g96",
+      "document_id": "d08_boundary_update_vs_refresh",
+      "document_source_unit_id": "u3",
+      "document_target_unit_id": "u2",
+      "evidence": "The actions are related but not interchangeable.",
+      "provenance_id": "p136",
+      "relation_type": "describes"
+    }
+  ]
+}

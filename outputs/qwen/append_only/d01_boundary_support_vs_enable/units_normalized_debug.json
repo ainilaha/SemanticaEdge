@@ -1,0 +1,28 @@
+{
+  "units": [
+    {
+      "canonical_text": "typed edges support retrieval in semantic graph",
+      "description": "Typed edges can support retrieval in a semantic graph.",
+      "label": "Typed Edges Support Retrieval",
+      "source_span": "0-47",
+      "unit_id": "u1",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "typed edges enable retrieval workflows in some systems",
+      "description": "In some systems, typed edges also enable retrieval workflows.",
+      "label": "Typed Edges Enable Workflows",
+      "source_span": "50-98",
+      "unit_id": "u2",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "two statements are close but not always identical",
+      "description": "The two statements are close, but they are not always identical.",
+      "label": "Statements Not Always Identical",
+      "source_span": "100-149",
+      "unit_id": "u3",
+      "unit_type": "claim"
+    }
+  ]
+}

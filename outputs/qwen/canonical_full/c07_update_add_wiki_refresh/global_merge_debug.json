@@ -1,0 +1,42 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 93,
+    "canonical_total_nodes": 115,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 1,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 3
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "linked semantic units support incremental wiki construction",
+      "matched_canonical_node_id": "g21",
+      "matched_global_node_id": "g21",
+      "node_action": "reused",
+      "normalized_canonical_text": "linked semantic units support incremental wiki construction"
+    },
+    {
+      "canonical_text": "provenance updates matter even when canonical structure stays unchanged",
+      "matched_canonical_node_id": "g69",
+      "matched_global_node_id": "g69",
+      "node_action": "reused",
+      "normalized_canonical_text": "provenance updates matter even when canonical structure stays unchanged"
+    },
+    {
+      "canonical_text": "reused node gains new provenance",
+      "matched_canonical_node_id": "g70",
+      "matched_global_node_id": "g70",
+      "node_action": "reused",
+      "normalized_canonical_text": "reused node gains new provenance"
+    },
+    {
+      "assigned_global_node_id": "g115",
+      "canonical_text": "wiki page may need refresh",
+      "matched_canonical_node_id": "g115",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "wiki page may need refresh"
+    }
+  ]
+}

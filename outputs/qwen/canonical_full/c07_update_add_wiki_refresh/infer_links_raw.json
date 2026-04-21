@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-6e2cda4c-8f8a-955c-8a55-e67ac0d6bfe6",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u2\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"causes\",\n      \"evidence\": \"When a reused node gains new provenance, the corresponding wiki page may need a refresh.\"\n    },\n    {\n      \"source_unit_id\": \"u4\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"supports\",\n      \"evidence\": \"Provenance updates matter even when canonical structure stays unchanged, implying that any change in provenance (like a reused node gaining new provenance) is significant.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776100363,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 136,
+    "prompt_tokens": 820,
+    "total_tokens": 956,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  }
+}

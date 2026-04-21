@@ -1,0 +1,34 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 70,
+    "canonical_total_nodes": 100,
+    "new_canonical_edges": 0,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 3
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "linked semantic units support incremental wiki construction",
+      "matched_canonical_node_id": "g21",
+      "matched_global_node_id": "g21",
+      "node_action": "reused",
+      "normalized_canonical_text": "linked semantic units support incremental wiki construction"
+    },
+    {
+      "canonical_text": "wiki page summarizes cluster of validated propositions",
+      "matched_canonical_node_id": "g20",
+      "matched_global_node_id": "g20",
+      "node_action": "reused",
+      "normalized_canonical_text": "wiki page summarizes cluster of validated propositions"
+    },
+    {
+      "canonical_text": "summarize propositions keeps wiki grounded in substrate",
+      "matched_canonical_node_id": "g22",
+      "matched_global_node_id": "g22",
+      "node_action": "reused",
+      "normalized_canonical_text": "summarize propositions keeps wiki grounded in substrate"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "contradictions between units should be represented explicitly",
+      "original_canonical_text": "contradictions between units should be represented explicitly",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "review tools prioritize explicit contradiction edges for human inspection",
+      "original_canonical_text": "review tools prioritize explicit contradiction edges for human inspection",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "prioritization adds new workflow on top of canonical relation",
+      "original_canonical_text": "prioritization adds new workflow on top of canonical relation",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    }
+  ]
+}

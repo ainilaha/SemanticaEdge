@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "graph encodes conflict overtly",
+      "original_canonical_text": "graph encodes conflict overtly",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "review becomes easier with direct contradiction modeling",
+      "original_canonical_text": "review becomes easier with direct contradiction modeling",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "explicit representation is more auditable",
+      "original_canonical_text": "explicit representation is more auditable",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    }
+  ]
+}

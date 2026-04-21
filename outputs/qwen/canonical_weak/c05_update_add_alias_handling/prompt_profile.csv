@@ -1,0 +1,3 @@
+document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
+c05_update_add_alias_handling,extraction,qwen,6586,1647,1465,367,16.127968,True,0,
+c05_update_add_alias_handling,linking,qwen,3465,867,829,208,10.454768,True,0,

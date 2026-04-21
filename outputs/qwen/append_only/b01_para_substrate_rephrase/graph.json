@@ -1,0 +1,52 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "b01_para_substrate_rephrase",
+    "title": "b01_para_substrate_rephrase"
+  },
+  "links": [
+    {
+      "evidence": "Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "The architecture therefore separates stable meaning from source trace. Rather than being fused into those identities, document-specific support is kept in provenance records.",
+      "relation_type": "supports",
+      "source": "u4",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "document-specific support is kept in provenance records",
+      "description": "Rather than being fused into those identities, document-specific support is kept in provenance records.",
+      "id": "u3",
+      "label": "Document-Specific Support",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "reusability is easier to assess with persistent graph identities",
+      "description": "Reusability is easier to assess when the substrate treats normalized assertions as persistent graph identities.",
+      "id": "u1",
+      "label": "Reusability Assessment",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "architecture separates stable meaning from source trace",
+      "description": "The architecture therefore separates stable meaning from source trace.",
+      "id": "u4",
+      "label": "Architecture Design",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "substrate treats normalized assertions as persistent graph identities",
+      "description": "The substrate treats normalized assertions as persistent graph identities, which aids in assessing reusability.",
+      "id": "u2",
+      "label": "Substrate Method",
+      "unit_type": "method"
+    }
+  ]
+}

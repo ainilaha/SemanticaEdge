@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "b08_para_provenance_rephrase",
+    "title": "b08_para_provenance_rephrase"
+  },
+  "links": [
+    {
+      "evidence": "The canonical relation itself should not carry the documentary justification. Over time, several sources may warrant the same semantic connection, so that justification is better handled as provenance.",
+      "relation_type": "supports",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "Over time, several sources may warrant the same semantic connection, so that justification is better handled as provenance. Historical support is preserved cleanly when the semantic edge and its source trail are separated.",
+      "relation_type": "enables",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "canonical relation does not carry documentary justification",
+      "description": "The canonical relation itself should not carry the documentary justification.",
+      "id": "u1",
+      "label": "Canonical Relation and Justification",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "separate semantic edge and its source trail for clean preservation of historical support",
+      "description": "Historical support is preserved cleanly when the semantic edge and its source trail are separated.",
+      "id": "u3",
+      "label": "Separation for Preservation",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "several sources warrant same semantic connection over time",
+      "description": "Over time, several sources may warrant the same semantic connection, so that justification is better handled as provenance.",
+      "id": "u2",
+      "label": "Sources and Semantic Connection",
+      "unit_type": "observation"
+    }
+  ]
+}

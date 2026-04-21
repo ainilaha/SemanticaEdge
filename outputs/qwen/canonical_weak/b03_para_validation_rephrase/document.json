@@ -1,0 +1,80 @@
+{
+  "document_id": "b03_para_validation_rephrase",
+  "links": [
+    {
+      "evidence": "identifiers must be well formed",
+      "relation_type": "part_of",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "links must point to valid units",
+      "relation_type": "part_of",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    },
+    {
+      "evidence": "relation labels must be allowed",
+      "relation_type": "part_of",
+      "source_unit_id": "u1",
+      "target_unit_id": "u4"
+    },
+    {
+      "evidence": "By stopping those failures upstream, the substrate avoids contamination by invalid edges. Operational stability follows from that constraint.",
+      "relation_type": "causes",
+      "source_unit_id": "u5",
+      "target_unit_id": "u6"
+    }
+  ],
+  "title": "b03_para_validation_rephrase",
+  "units": [
+    {
+      "canonical_text": "structural checking occurs before graph artifact emission",
+      "description": "Before any graph artifact is emitted, structural checking has to occur.",
+      "label": "Structural Checking",
+      "source_span": "Before any graph artifact is emitted, structural checking has to occur:",
+      "unit_id": "u1",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "stop failures upstream avoids contamination by invalid edges",
+      "description": "By stopping those failures upstream, the substrate avoids contamination by invalid edges.",
+      "label": "Avoiding Contamination",
+      "source_span": "By stopping those failures upstream, the substrate avoids contamination by invalid edges.",
+      "unit_id": "u5",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "identifiers must be well formed",
+      "description": "Identifiers must be well formed as part of the structural checking.",
+      "label": "Well-Formed Identifiers",
+      "source_span": "identifiers must be well formed",
+      "unit_id": "u2",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "links must point to valid units",
+      "description": "Links must point to valid units as part of the structural checking.",
+      "label": "Valid Links",
+      "source_span": "links must point to valid units",
+      "unit_id": "u3",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "operational stability follows from constraint",
+      "description": "Operational stability follows from that constraint.",
+      "label": "Operational Stability",
+      "source_span": "Operational stability follows from that constraint.",
+      "unit_id": "u6",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "relation labels must be allowed",
+      "description": "Relation labels must be allowed as part of the structural checking.",
+      "label": "Allowed Relation Labels",
+      "source_span": "relation labels must be allowed",
+      "unit_id": "u4",
+      "unit_type": "observation"
+    }
+  ]
+}

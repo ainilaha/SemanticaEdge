@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-8387aee7-a020-921a-a744-b8414206e296",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"explicit relation types improve retrieval from semantic graph\",\n      \"label\": \"Relation Types Improve Retrieval\",\n      \"description\": \"Explicitly defining relation types in a semantic graph enhances the ability to retrieve information.\",\n      \"source_span\": \"0-45\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"query follows typed edges\",\n      \"label\": \"Query Follows Typed Edges\",\n      \"description\": \"A query can navigate through the graph by following edges that are explicitly typed.\",\n      \"source_span\": \"47-78\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"retrieval becomes more interpretable\",\n      \"label\": \"Retrieval More Interpretable\",\n      \"description\": \"The use of typed edges makes the retrieval process more understandable and meaningful.\",\n      \"source_span\": \"80-116\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776099916,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 244,
+    "prompt_tokens": 1364,
+    "total_tokens": 1608,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 1024
+    }
+  }
+}

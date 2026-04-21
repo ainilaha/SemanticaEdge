@@ -1,0 +1,34 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 87,
+    "canonical_total_nodes": 112,
+    "new_canonical_edges": 1,
+    "new_canonical_nodes": 0,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 3
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "canonical_text": "audit and retrieval reuse same graph structure",
+      "matched_canonical_node_id": "g63",
+      "matched_global_node_id": "g63",
+      "node_action": "reused",
+      "normalized_canonical_text": "audit and retrieval reuse same graph structure"
+    },
+    {
+      "canonical_text": "explicit relation types improve retrieval from semantic graph",
+      "matched_canonical_node_id": "g11",
+      "matched_global_node_id": "g11",
+      "node_action": "reused",
+      "normalized_canonical_text": "explicit relation types improve retrieval from semantic graph"
+    },
+    {
+      "canonical_text": "typed edges support auditing because traversal reason is explicit",
+      "matched_canonical_node_id": "g64",
+      "matched_global_node_id": "g64",
+      "node_action": "reused",
+      "normalized_canonical_text": "typed edges support auditing because traversal reason is explicit"
+    }
+  ]
+}

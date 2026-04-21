@@ -1,0 +1,52 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "c07_update_add_wiki_refresh",
+    "title": "c07_update_add_wiki_refresh"
+  },
+  "links": [
+    {
+      "evidence": "Updates to provenance are significant even if the canonical structure remains the same, which implies that gaining new provenance (as in u2) is a notable event.",
+      "relation_type": "supports",
+      "source": "u4",
+      "target": "u2"
+    },
+    {
+      "evidence": "A wiki page might require an update if the corresponding node acquires new provenance.",
+      "relation_type": "causes",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "linked semantic units support incremental wiki construction",
+      "description": "The use of linked semantic units facilitates the incremental building of a wiki.",
+      "id": "u1",
+      "label": "Linked Semantic Units Support Wiki Construction",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "provenance updates matter even when canonical structure stays unchanged",
+      "description": "Updates to provenance are significant even if the canonical structure remains the same.",
+      "id": "u4",
+      "label": "Provenance Updates Matter Regardless of Structure",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "reused node gains new provenance",
+      "description": "When a node is reused, it may acquire new provenance information.",
+      "id": "u2",
+      "label": "Reused Node Gains New Provenance",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "wiki page may need refresh when node gains new provenance",
+      "description": "A wiki page might require an update if the corresponding node acquires new provenance.",
+      "id": "u3",
+      "label": "Wiki Page Refresh on Provenance Update",
+      "unit_type": "claim"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 73,
+    "canonical_total_nodes": 103,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 3,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 1
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "assigned_global_node_id": "g101",
+      "canonical_text": "document-specific support is kept in provenance records",
+      "matched_canonical_node_id": "g101",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "document-specific support is kept in provenance records"
+    },
+    {
+      "assigned_global_node_id": "g102",
+      "canonical_text": "reusability is easier to assess with persistent graph identities",
+      "matched_canonical_node_id": "g102",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "reusability is easier to assess with persistent graph identities"
+    },
+    {
+      "canonical_text": "architecture separates stable meaning from source trace",
+      "matched_canonical_node_id": "g28",
+      "matched_global_node_id": "g28",
+      "node_action": "reused",
+      "normalized_canonical_text": "architecture separates stable meaning from source trace"
+    },
+    {
+      "assigned_global_node_id": "g103",
+      "canonical_text": "substrate treats normalized assertions as persistent graph identities",
+      "matched_canonical_node_id": "g103",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "substrate treats normalized assertions as persistent graph identities"
+    }
+  ]
+}

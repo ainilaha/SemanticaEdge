@@ -1,0 +1,33 @@
+{
+  "unit_id_mapping": {
+    "u1": "u1",
+    "u2": "u2",
+    "u3": "u3"
+  },
+  "units": [
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "canonical relation does not carry documentary justification",
+      "original_canonical_text": "canonical relation does not carry documentary justification",
+      "reason": "unique_unit",
+      "unit_id": "u1"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "separate semantic edge and its source trail for clean preservation of historical support",
+      "original_canonical_text": "separate semantic edge and its source trail for clean preservation of historical support",
+      "reason": "unique_unit",
+      "unit_id": "u3"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "several sources warrant same semantic connection over time",
+      "original_canonical_text": "several sources warrant same semantic connection over time",
+      "reason": "unique_unit",
+      "unit_id": "u2"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "chatcmpl-b07065ac-cd64-9dcc-8cda-646827b433f9",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"observation records what was seen in source\",\n      \"label\": \"Observation Recording\",\n      \"description\": \"An observation captures the details of what was observed in a source.\",\n      \"source_span\": \"An observation records what was seen in a source.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"claim interprets observation\",\n      \"label\": \"Claim Interpretation\",\n      \"description\": \"A claim provides an interpretation or analysis of the recorded observation.\",\n      \"source_span\": \"A claim may interpret that observation.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"units often connect but should not always merge\",\n      \"label\": \"Unit Connection and Merging\",\n      \"description\": \"Observations and claims, while often connected, should not be merged in all cases to preserve their distinct roles.\",\n      \"source_span\": \"These units often connect, but they should not always merge.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1776100482,
+  "model": "qwen-max",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 250,
+    "prompt_tokens": 1359,
+    "total_tokens": 1609,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 1024
+    }
+  }
+}

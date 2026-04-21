@@ -1,0 +1,38 @@
+{
+  "document_id": "c02_update_add_timeout_control",
+  "links": [
+    {
+      "evidence": "The claim about stable timeout settings making repeated evaluation more reliable (u3) is supported by the observation that batch experiments need timeout control for long-running backend calls (u2).",
+      "relation_type": "supports",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ],
+  "title": "c02_update_add_timeout_control",
+  "units": [
+    {
+      "canonical_text": "graph update operator applies document to substrate",
+      "description": "A graph update operator U(G, D) applies one document to an existing substrate.",
+      "label": "Graph Update Operator",
+      "source_span": "0-45",
+      "unit_id": "u1",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "batch experiments need timeout control for long-running backend calls",
+      "description": "Batch experiments also need timeout control for long-running backend calls.",
+      "label": "Timeout Control in Batch Experiments",
+      "source_span": "46-93",
+      "unit_id": "u2",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "stable timeout settings make repeated evaluation more reliable",
+      "description": "Stable timeout settings make repeated evaluation more reliable.",
+      "label": "Stable Timeout Settings",
+      "source_span": "94-137",
+      "unit_id": "u3",
+      "unit_type": "claim"
+    }
+  ]
+}

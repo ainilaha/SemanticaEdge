@@ -1,0 +1,28 @@
+{
+  "units": [
+    {
+      "canonical_text": "linked semantic units support incremental wiki construction",
+      "description": "Linked semantic units enable the incremental building of a wiki.",
+      "label": "Incremental Wiki Construction",
+      "source_span": "0-49",
+      "unit_id": "u1",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "reused node gains new provenance",
+      "description": "A reused node in the wiki may acquire new provenance information.",
+      "label": "Node Provenance Update",
+      "source_span": "58-87",
+      "unit_id": "u2",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "provenance updates matter even when canonical structure stays unchanged",
+      "description": "Provenance updates are significant even if the canonical structure of the wiki remains the same.",
+      "label": "Importance of Provenance Updates",
+      "source_span": "106-168",
+      "unit_id": "u3",
+      "unit_type": "claim"
+    }
+  ]
+}

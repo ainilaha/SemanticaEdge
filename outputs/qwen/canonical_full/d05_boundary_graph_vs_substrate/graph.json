@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "d05_boundary_graph_vs_substrate",
+    "title": "d05_boundary_graph_vs_substrate"
+  },
+  "links": [
+    {
+      "evidence": "A graph can be used as a semantic substrate. However, not every graph is a canonical substrate for knowledge reuse.",
+      "relation_type": "contradicts",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "However, not every graph is a canonical substrate for knowledge reuse. The broader term should not always collapse into the narrower one.",
+      "relation_type": "supports",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "graph used as semantic substrate",
+      "description": "A graph can be used as a semantic substrate.",
+      "id": "u1",
+      "label": "Graph as Semantic Substrate",
+      "unit_type": "concept"
+    },
+    {
+      "canonical_text": "not every graph is canonical substrate for knowledge reuse",
+      "description": "However, not every graph is a canonical substrate for knowledge reuse.",
+      "id": "u2",
+      "label": "Not All Graphs Are Canonical Substrates",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "broader term should not always collapse into narrower one",
+      "description": "The broader term should not always collapse into the narrower one.",
+      "id": "u3",
+      "label": "Broader Term Should Not Collapse",
+      "unit_type": "claim"
+    }
+  ]
+}

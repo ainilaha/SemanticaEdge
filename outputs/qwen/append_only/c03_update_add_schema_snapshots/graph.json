@@ -1,0 +1,45 @@
+{
+  "directed": true,
+  "graph": {
+    "document_id": "c03_update_add_schema_snapshots",
+    "title": "c03_update_add_schema_snapshots"
+  },
+  "links": [
+    {
+      "evidence": "Validation should check unit identifiers, link endpoints, and allowed relation types before graph export. Saving configuration snapshots with outputs supports reproducibility.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
+      "evidence": "Saving configuration snapshots with outputs supports reproducibility. This adds audit value without changing graph semantics.",
+      "relation_type": "supports",
+      "source": "u2",
+      "target": "u3"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export",
+      "description": "The validation process ensures that unit identifiers, link endpoints, and allowed relation types are correct before the graph is exported.",
+      "id": "u1",
+      "label": "Validation process",
+      "unit_type": "method"
+    },
+    {
+      "canonical_text": "sav configuration snapshots adds audit value without changing graph semantics",
+      "description": "Saving configuration snapshots provides additional audit value while not altering the graph's semantics.",
+      "id": "u3",
+      "label": "Audit value from snapshots",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "sav configuration snapshots with outputs supports reproducibility",
+      "description": "Saving configuration snapshots along with the outputs helps in ensuring that the results can be reproduced.",
+      "id": "u2",
+      "label": "Saving configuration snapshots",
+      "unit_type": "method"
+    }
+  ]
+}

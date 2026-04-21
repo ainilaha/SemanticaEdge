@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "The claim that contradictions between units should be represented explicitly is supported by the observation that an explicit contradiction edge is easier to audit than a vague association.",
+      "relation_type": "supports",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "The claim that contradictions between units should be represented explicitly enables the benefit of aiding in the processes of validation and review, as stated in the text.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    }
+  ]
+}

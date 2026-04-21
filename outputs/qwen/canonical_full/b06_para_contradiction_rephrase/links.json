@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "If two semantic units are in conflict, the graph should encode that conflict overtly rather than leaving it implicit in a generic association. Such explicit representation is more auditable.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "Such explicit representation is more auditable. Review therefore becomes easier once contradiction is modeled directly.",
+      "relation_type": "causes",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

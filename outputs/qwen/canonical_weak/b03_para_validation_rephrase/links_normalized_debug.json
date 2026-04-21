@@ -1,0 +1,28 @@
+{
+  "links": [
+    {
+      "evidence": "identifiers must be well formed",
+      "relation_type": "part_of",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "links must point to valid units",
+      "relation_type": "part_of",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    },
+    {
+      "evidence": "relation labels must be allowed",
+      "relation_type": "part_of",
+      "source_unit_id": "u1",
+      "target_unit_id": "u4"
+    },
+    {
+      "evidence": "By stopping those failures upstream, the substrate avoids contamination by invalid edges. Operational stability follows from that constraint.",
+      "relation_type": "causes",
+      "source_unit_id": "u5",
+      "target_unit_id": "u6"
+    }
+  ]
+}

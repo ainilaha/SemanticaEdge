@@ -1,0 +1,28 @@
+{
+  "units": [
+    {
+      "canonical_text": "graph encodes conflict overtly",
+      "description": "The graph should explicitly encode conflicts between semantic units rather than leaving them implicit.",
+      "label": "Conflict Encoding in Graph",
+      "source_span": "If two semantic units are in conflict, the graph should encode that conflict overtly rather than leaving it implicit in a generic association.",
+      "unit_id": "unit_1",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "review becomes easier with direct contradiction modeling",
+      "description": "Reviewing the information becomes easier once contradictions are directly modeled in the graph.",
+      "label": "Easier Review with Direct Contradiction Modeling",
+      "source_span": "Review therefore becomes easier once contradiction is modeled directly.",
+      "unit_id": "unit_3",
+      "unit_type": "claim"
+    },
+    {
+      "canonical_text": "explicit representation is more auditable",
+      "description": "Explicitly representing conflicts in the graph makes the information more auditable.",
+      "label": "Audibility of Explicit Representation",
+      "source_span": "Such explicit representation is more auditable.",
+      "unit_id": "unit_2",
+      "unit_type": "observation"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "A canonical semantic substrate stores normalized propositions as stable graph nodes. Graph metrics can summarize how reuse changes over time.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "Graph metrics can summarize how reuse changes over time. Node reuse rate is one useful metric for incremental evaluation.",
+      "relation_type": "defines",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

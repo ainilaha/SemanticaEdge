@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "evidence": "The terms evidence and provenance, though close, should remain distinct.",
+      "relation_type": "part_of",
+      "source_unit_id": "u1",
+      "target_unit_id": "u3"
+    },
+    {
+      "evidence": "The terms evidence and provenance, though close, should remain distinct.",
+      "relation_type": "part_of",
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
+    }
+  ]
+}

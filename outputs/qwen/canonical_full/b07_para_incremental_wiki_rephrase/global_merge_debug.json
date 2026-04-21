@@ -1,0 +1,36 @@
+{
+  "canonical_update": {
+    "canonical_total_edges": 81,
+    "canonical_total_nodes": 109,
+    "new_canonical_edges": 2,
+    "new_canonical_nodes": 2,
+    "new_provenance_records": 2,
+    "reused_canonical_nodes": 1
+  },
+  "merge_mode": "canonical",
+  "units": [
+    {
+      "assigned_global_node_id": "g108",
+      "canonical_text": "pages assembled from clusters of propositions",
+      "matched_canonical_node_id": "g108",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "pages assembled from clusters of propositions"
+    },
+    {
+      "assigned_global_node_id": "g109",
+      "canonical_text": "incremental wiki authoring driven by validated and connected graph units",
+      "matched_canonical_node_id": "g109",
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": "incremental wiki authoring driven by validated and connected graph units"
+    },
+    {
+      "canonical_text": "wiki remains anchored to evidence through arrangement",
+      "matched_canonical_node_id": "g50",
+      "matched_global_node_id": "g50",
+      "node_action": "reused",
+      "normalized_canonical_text": "wiki remains anchored to evidence through arrangement"
+    }
+  ]
+}
