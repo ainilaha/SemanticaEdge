@@ -1,5 +1,5 @@
 {
-  "id": "chatcmpl-e946674a-92f6-9094-ab19-eb5c2b7670ee",
+  "id": "chatcmpl-e9a6138b-2b88-958f-b022-f478320601e5",
   "choices": [
     {
       "finish_reason": "stop",
@@ -16,19 +16,19 @@
       }
     }
   ],
-  "created": 1776140488,
+  "created": 1776785356,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
     "completion_tokens": 103,
-    "prompt_tokens": 732,
-    "total_tokens": 835,
+    "prompt_tokens": 724,
+    "total_tokens": 827,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,
-      "cached_tokens": 0
+      "cached_tokens": 256
     }
   }
 }

@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-57205126-cd93-910f-81cf-4e6ca8c6b895",
+  "id": "chatcmpl-1e8dba24-87fc-9dda-aff4-9177fa9b4dc3",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"related_to\",\n      \"evidence\": \"A canonical semantic substrate stores normalized propositions as stable graph nodes. Separate provenance records keep document-level evidence outside the canonical node layer.\"\n    },\n    {\n      \"source_unit_id\": \"u2\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"causes\",\n      \"evidence\": \"Separate provenance records keep document-level evidence outside the canonical node layer. This separation makes graph reuse easier to evaluate.\"\n    }\n  ]\n}",
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"A canonical semantic substrate stores normalized propositions as stable graph nodes. Separate provenance records keep document-level evidence outside the canonical node layer.\"\n    },\n    {\n      \"source_unit_id\": \"u2\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"causes\",\n      \"evidence\": \"Separate provenance records keep document-level evidence outside the canonical node layer. This separation makes graph reuse easier to evaluate.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776139561,
+  "created": 1776784472,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
     "completion_tokens": 137,
-    "prompt_tokens": 791,
-    "total_tokens": 928,
+    "prompt_tokens": 779,
+    "total_tokens": 916,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

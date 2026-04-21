@@ -8,10 +8,10 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export",
-      "original_canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export",
+      "normalized_canonical_text": "early validation prevents malformed semantic edges from entering substrate",
+      "original_canonical_text": "early validation prevents malformed semantic edges from entering substrate",
       "reason": "unique_unit",
-      "unit_id": "u1"
+      "unit_id": "u2"
     },
     {
       "action": "kept",
@@ -24,10 +24,10 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "early validation prevents malformed semantic edges from entering substrate",
-      "original_canonical_text": "early validation prevents malformed semantic edges from entering substrate",
+      "normalized_canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export",
+      "original_canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export",
       "reason": "unique_unit",
-      "unit_id": "u2"
+      "unit_id": "u1"
     }
   ]
 }

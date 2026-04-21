@@ -1,16 +1,16 @@
 {
   "links": [
     {
-      "evidence": "The third statement mentions that the statements about typed relations and better ranking overlap, indicating a relationship between them.",
-      "relation_type": "related_to",
-      "source_unit_id": "u1",
-      "target_unit_id": "u3"
+      "evidence": "These statements overlap, yet they are not strictly equivalent.",
+      "relation_type": "describes",
+      "source_unit_id": "u3",
+      "target_unit_id": "u1"
     },
     {
-      "evidence": "The third statement mentions that the statements about typed relations and better ranking overlap, indicating a relationship between them.",
-      "relation_type": "related_to",
-      "source_unit_id": "u2",
-      "target_unit_id": "u3"
+      "evidence": "These statements overlap, yet they are not strictly equivalent.",
+      "relation_type": "describes",
+      "source_unit_id": "u3",
+      "target_unit_id": "u2"
     }
   ]
 }

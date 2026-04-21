@@ -1,28 +1,36 @@
 {
   "units": [
     {
-      "canonical_text": "validation and verification are related but should not always merge",
-      "description": "Observation that validation and verification, while related, should not be combined in all cases.",
-      "label": "Relation between Validation and Verification",
-      "source_span": "These tasks are related, but they should not always merge.",
-      "unit_id": "u3",
-      "unit_type": "observation"
-    },
-    {
-      "canonical_text": "validation checks graph artifacts satisfy structural rules",
-      "description": "The process of checking whether graph artifacts meet the required structural rules.",
+      "canonical_text": "validation checks graph artifacts for structural rules",
+      "description": "Validation is a method that checks whether graph artifacts satisfy structural rules.",
       "label": "Validation",
-      "source_span": "Validation checks whether graph artifacts satisfy structural rules.",
+      "source_span": "0-43",
       "unit_id": "u1",
       "unit_type": "method"
     },
     {
-      "canonical_text": "verification checks graph matches intended semantics",
-      "description": "The process of ensuring that the graph aligns with the intended semantic meaning.",
+      "canonical_text": "verification checks graph for intended semantics",
+      "description": "Verification is a method that checks whether the graph matches intended semantics.",
       "label": "Verification",
-      "source_span": "Verification checks whether the graph matches intended semantics.",
+      "source_span": "45-90",
       "unit_id": "u2",
       "unit_type": "method"
+    },
+    {
+      "canonical_text": "validation and verification are related tasks",
+      "description": "Validation and verification are related, but they should not always merge.",
+      "label": "Related Tasks",
+      "source_span": "92-138",
+      "unit_id": "u3",
+      "unit_type": "observation"
+    },
+    {
+      "canonical_text": "validation and verification should not always merge",
+      "description": "Although validation and verification are related, they should not always merge.",
+      "label": "Separate Processes",
+      "source_span": "92-138",
+      "unit_id": "u4",
+      "unit_type": "claim"
     }
   ]
 }

@@ -18,8 +18,8 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "match and retain material in canonical form",
-      "original_canonical_text": "match and retain material in canonical form",
+      "normalized_canonical_text": "material in canonical form matched and retained",
+      "original_canonical_text": "material in canonical form matched and retained",
       "reason": "unique_unit",
       "unit_id": "u3"
     },

@@ -22,16 +22,16 @@
   "nodes": [
     {
       "canonical_text": "graph update adds new information to substrate",
-      "description": "A graph update involves adding new information to the substrate.",
+      "description": "A graph update adds new information to the substrate.",
       "id": "u1",
       "label": "Graph Update",
       "unit_type": "method"
     },
     {
       "canonical_text": "actions are related but not interchangeable",
-      "description": "The actions of graph update and graph refresh are related but not interchangeable.",
+      "description": "The actions are related but not interchangeable.",
       "id": "u3",
-      "label": "Actions Relationship",
+      "label": "Actions Relation",
       "unit_type": "observation"
     },
     {

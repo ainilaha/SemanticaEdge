@@ -3,18 +3,18 @@
     {
       "canonical_text": "accepted update leaves provenance trace",
       "description": "Every accepted update leaves a trace of its provenance.",
-      "label": "Update Provenance Trace Observation",
+      "label": "Update Provenance Observation",
       "source_span": "Every accepted update still leaves a provenance trace",
       "unit_id": "u5",
       "unit_type": "observation"
     },
     {
-      "canonical_text": "match and retain material in canonical form",
-      "description": "Method to match and retain material that is already in canonical form.",
-      "label": "Material Matching and Retention Method",
+      "canonical_text": "material in canonical form matched and retained",
+      "description": "Material that is already in canonical form should be matched and retained.",
+      "label": "Material Retention Claim",
       "source_span": "Material already present in canonical form should be matched and retained",
       "unit_id": "u3",
-      "unit_type": "method"
+      "unit_type": "claim"
     },
     {
       "canonical_text": "substrate not rebuilt from nothing",
@@ -26,7 +26,7 @@
     },
     {
       "canonical_text": "document introduced through U(G, D)",
-      "description": "A method for introducing a document using the U(G, D) process.",
+      "description": "The method of introducing a document through U(G, D).",
       "label": "Document Introduction Method",
       "source_span": "When a document is introduced through U(G, D)",
       "unit_id": "u1",

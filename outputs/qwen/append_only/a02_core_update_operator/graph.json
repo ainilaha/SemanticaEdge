@@ -6,13 +6,13 @@
   },
   "links": [
     {
-      "evidence": "The operator (described in u1) should reuse matching canonical nodes and add only genuinely new semantic content (as stated in u2).",
+      "evidence": "A graph update operator U(G, D) applies one document to an existing substrate. The operator should reuse matching canonical nodes and add only genuinely new semantic content.",
       "relation_type": "enables",
       "source": "u1",
       "target": "u2"
     },
     {
-      "evidence": "A graph update operator (described in u1) leads to the provenance being appended for every supported update (as stated in u3).",
+      "evidence": "A graph update operator U(G, D) applies one document to an existing substrate. Provenance is appended for every supported update.",
       "relation_type": "causes",
       "source": "u1",
       "target": "u3"

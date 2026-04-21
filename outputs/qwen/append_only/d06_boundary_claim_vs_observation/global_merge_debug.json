@@ -1,24 +1,16 @@
 {
   "append_only_update": {
-    "new_edges_added": 2,
-    "new_nodes_added": 4,
-    "new_provenance_records": 2,
+    "new_edges_added": 1,
+    "new_nodes_added": 3,
+    "new_provenance_records": 1,
     "reused_nodes": 0,
-    "total_edges": 126,
-    "total_nodes": 199
+    "total_edges": 261,
+    "total_nodes": 406
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g196",
-      "canonical_text": "observation records what was seen in source",
-      "matched_canonical_node_id": null,
-      "matched_global_node_id": null,
-      "node_action": "newly_added",
-      "normalized_canonical_text": null
-    },
-    {
-      "assigned_global_node_id": "g197",
+      "assigned_global_node_id": "g404",
       "canonical_text": "claim interprets observation",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -26,16 +18,16 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g198",
-      "canonical_text": "units often connect",
+      "assigned_global_node_id": "g405",
+      "canonical_text": "observation records what was seen in source",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
       "node_action": "newly_added",
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g199",
-      "canonical_text": "units should not always merge",
+      "assigned_global_node_id": "g406",
+      "canonical_text": "units often connect but should not always merge",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
       "node_action": "newly_added",

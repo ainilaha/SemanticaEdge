@@ -16,18 +16,18 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "graph metrics summarize reuse changes over time",
-      "original_canonical_text": "graph metrics summarize reuse changes over time",
-      "reason": "unique_unit",
-      "unit_id": "u2"
-    },
-    {
-      "action": "kept",
-      "merged_into_unit_id": null,
       "normalized_canonical_text": "node reuse rate is useful metric for incremental evaluation",
       "original_canonical_text": "node reuse rate is useful metric for incremental evaluation",
       "reason": "unique_unit",
       "unit_id": "u3"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "graph metrics summarize how reuse changes over time",
+      "original_canonical_text": "graph metrics summarize how reuse changes over time",
+      "reason": "unique_unit",
+      "unit_id": "u2"
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-1e8b7eb0-5f10-990a-a75e-891fe4e0a830",
+  "id": "chatcmpl-ce5e899e-b120-9cc3-8417-48326ef5f88f",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"related_to\",\n      \"evidence\": \"The third statement mentions that the statements about typed relations and better ranking overlap, indicating a relationship between them.\"\n    },\n    {\n      \"source_unit_id\": \"u2\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"related_to\",\n      \"evidence\": \"The third statement mentions that the statements about typed relations and better ranking overlap, indicating a relationship between them.\"\n    }\n  ]\n}",
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u3\",\n      \"target_unit_id\": \"u1\",\n      \"relation_type\": \"describes\",\n      \"evidence\": \"These statements overlap, yet they are not strictly equivalent.\"\n    },\n    {\n      \"source_unit_id\": \"u3\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"describes\",\n      \"evidence\": \"These statements overlap, yet they are not strictly equivalent.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,19 +16,19 @@
       }
     }
   ],
-  "created": 1776140459,
+  "created": 1776785337,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 129,
-    "prompt_tokens": 748,
-    "total_tokens": 877,
+    "completion_tokens": 109,
+    "prompt_tokens": 756,
+    "total_tokens": 865,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,
-      "cached_tokens": 256
+      "cached_tokens": 0
     }
   }
 }

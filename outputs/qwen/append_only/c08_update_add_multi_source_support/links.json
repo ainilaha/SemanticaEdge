@@ -3,14 +3,14 @@
     {
       "evidence": "Evidence should remain attached to provenance records rather than canonical edges. A canonical relation may accumulate support from multiple sources over time.",
       "relation_type": "enables",
-      "source_unit_id": "1",
-      "target_unit_id": "2"
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
     },
     {
       "evidence": "A canonical relation may accumulate support from multiple sources over time. Multi-source support strengthens confidence without adding duplicate edges.",
       "relation_type": "causes",
-      "source_unit_id": "2",
-      "target_unit_id": "3"
+      "source_unit_id": "u2",
+      "target_unit_id": "u3"
     }
   ]
 }

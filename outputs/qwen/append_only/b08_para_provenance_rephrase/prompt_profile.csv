@@ -1,3 +1,3 @@
 document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-b08_para_provenance_rephrase,extraction,qwen,6673,1669,1394,349,20.704705,True,0,
-b08_para_provenance_rephrase,linking,qwen,3435,859,921,231,16.444509,True,0,
+b08_para_provenance_rephrase,extraction,qwen,6673,1669,1388,347,17.488745,True,0,
+b08_para_provenance_rephrase,linking,qwen,3429,858,906,227,11.592594,True,0,

@@ -8,7 +8,7 @@
     },
     {
       "evidence": "Such explicit representation is more auditable. Review therefore becomes easier once contradiction is modeled directly.",
-      "relation_type": "causes",
+      "relation_type": "supports",
       "source_unit_id": "unit_2",
       "target_unit_id": "unit_3"
     }

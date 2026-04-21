@@ -4,13 +4,13 @@
     "new_nodes_added": 3,
     "new_provenance_records": 2,
     "reused_nodes": 0,
-    "total_edges": 130,
-    "total_nodes": 205
+    "total_edges": 265,
+    "total_nodes": 412
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g203",
+      "assigned_global_node_id": "g410",
       "canonical_text": "graph update adds new information to substrate",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -18,7 +18,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g204",
+      "assigned_global_node_id": "g411",
       "canonical_text": "actions are related but not interchangeable",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -26,7 +26,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g205",
+      "assigned_global_node_id": "g412",
       "canonical_text": "graph refresh recomputes artifacts without adding new information",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,

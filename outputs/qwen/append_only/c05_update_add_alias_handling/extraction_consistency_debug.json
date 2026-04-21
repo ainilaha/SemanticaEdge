@@ -16,8 +16,8 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "alias handling maps minor wording variants onto same canonical node when meaning is preserved",
-      "original_canonical_text": "alias handling maps minor wording variants onto same canonical node when meaning is preserved",
+      "normalized_canonical_text": "alias handling maps minor wording variants onto same canonical node",
+      "original_canonical_text": "alias handling maps minor wording variants onto same canonical node",
       "reason": "unique_unit",
       "unit_id": "u2"
     },

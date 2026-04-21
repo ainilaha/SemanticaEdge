@@ -9,8 +9,8 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "canonical relation should not carry documentary justification",
-      "original_canonical_text": "canonical relation should not carry documentary justification",
+      "normalized_canonical_text": "canonical relation does not carry documentary justification",
+      "original_canonical_text": "canonical relation does not carry documentary justification",
       "reason": "unique_unit",
       "unit_id": "u1"
     },
@@ -33,8 +33,8 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "several sources may warrant same semantic connection over time",
-      "original_canonical_text": "several sources may warrant same semantic connection over time",
+      "normalized_canonical_text": "several sources warrant same semantic connection over time",
+      "original_canonical_text": "several sources warrant same semantic connection over time",
       "reason": "unique_unit",
       "unit_id": "u2"
     }

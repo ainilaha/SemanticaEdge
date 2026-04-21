@@ -22,23 +22,23 @@
   "nodes": [
     {
       "canonical_text": "wiki page summarizes cluster of validated propositions",
-      "description": "A wiki page can provide a summary of a group of validated propositions.",
+      "description": "A wiki page can summarize a group of validated propositions.",
       "id": "u2",
-      "label": "Wiki Page Summarizes Propositions",
+      "label": "Wiki Page Summarization Method",
       "unit_type": "method"
     },
     {
       "canonical_text": "linked semantic units support incremental wiki construction",
-      "description": "Linked semantic units facilitate the gradual building of a wiki.",
+      "description": "Linked semantic units enable the incremental building of a wiki.",
       "id": "u1",
-      "label": "Linked Semantic Units Support Wiki Construction",
+      "label": "Support for Incremental Wiki Construction",
       "unit_type": "claim"
     },
     {
       "canonical_text": "summarize propositions keeps wiki grounded in substrate",
-      "description": "Summarizing validated propositions helps keep the wiki connected to its original source material.",
+      "description": "Summarizing propositions, rather than copying raw text, keeps the wiki grounded in the original material.",
       "id": "u3",
-      "label": "Summarizing Keeps Wiki Grounded",
+      "label": "Grounding Wiki in Substrate",
       "unit_type": "observation"
     }
   ]

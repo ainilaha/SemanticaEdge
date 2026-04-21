@@ -16,18 +16,18 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "canonical relation supported by multiple documents",
-      "original_canonical_text": "canonical relation supported by multiple documents",
-      "reason": "unique_unit",
-      "unit_id": "u2"
-    },
-    {
-      "action": "kept",
-      "merged_into_unit_id": null,
       "normalized_canonical_text": "provenance preserves trace without duplicating semantic structure",
       "original_canonical_text": "provenance preserves trace without duplicating semantic structure",
       "reason": "unique_unit",
       "unit_id": "u3"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "canonical relation supported by multiple documents",
+      "original_canonical_text": "canonical relation supported by multiple documents",
+      "reason": "unique_unit",
+      "unit_id": "u2"
     }
   ]
 }

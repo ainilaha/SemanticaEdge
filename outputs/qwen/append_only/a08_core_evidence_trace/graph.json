@@ -28,18 +28,18 @@
       "unit_type": "claim"
     },
     {
-      "canonical_text": "canonical relation supported by multiple documents",
-      "description": "The same canonical relation may be supported by multiple documents.",
-      "id": "u2",
-      "label": "Canonical Relation Support",
-      "unit_type": "observation"
-    },
-    {
       "canonical_text": "provenance preserves trace without duplicating semantic structure",
       "description": "Provenance preserves that trace without duplicating semantic structure.",
       "id": "u3",
-      "label": "Provenance Method",
+      "label": "Provenance Trace Preservation",
       "unit_type": "method"
+    },
+    {
+      "canonical_text": "canonical relation supported by multiple documents",
+      "description": "The same canonical relation may be supported by multiple documents.",
+      "id": "u2",
+      "label": "Multiple Document Support",
+      "unit_type": "observation"
     }
   ]
 }

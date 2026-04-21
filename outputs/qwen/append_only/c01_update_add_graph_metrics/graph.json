@@ -28,17 +28,17 @@
       "unit_type": "method"
     },
     {
-      "canonical_text": "graph metrics summarize reuse changes over time",
-      "description": "Observation that graph metrics can be used to summarize how reuse changes over time.",
-      "id": "u2",
-      "label": "Graph Metrics",
+      "canonical_text": "node reuse rate is useful metric for incremental evaluation",
+      "description": "The node reuse rate is a useful metric for evaluating changes incrementally.",
+      "id": "u3",
+      "label": "Node Reuse Rate",
       "unit_type": "observation"
     },
     {
-      "canonical_text": "node reuse rate is useful metric for incremental evaluation",
-      "description": "Observation that the node reuse rate is a useful metric for incremental evaluation.",
-      "id": "u3",
-      "label": "Node Reuse Rate",
+      "canonical_text": "graph metrics summarize how reuse changes over time",
+      "description": "Graph metrics can be used to summarize the changes in reuse over time.",
+      "id": "u2",
+      "label": "Graph Metrics Summarization",
       "unit_type": "observation"
     }
   ]

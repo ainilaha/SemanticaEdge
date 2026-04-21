@@ -16,18 +16,18 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "batch experiments need timeout control for long-running backend calls",
-      "original_canonical_text": "batch experiments need timeout control for long-running backend calls",
-      "reason": "unique_unit",
-      "unit_id": "u2"
-    },
-    {
-      "action": "kept",
-      "merged_into_unit_id": null,
       "normalized_canonical_text": "stable timeout settings make repeated evaluation more reliable",
       "original_canonical_text": "stable timeout settings make repeated evaluation more reliable",
       "reason": "unique_unit",
       "unit_id": "u3"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "batch experiments need timeout control for long-running backend calls",
+      "original_canonical_text": "batch experiments need timeout control for long-running backend calls",
+      "reason": "unique_unit",
+      "unit_id": "u2"
     }
   ]
 }

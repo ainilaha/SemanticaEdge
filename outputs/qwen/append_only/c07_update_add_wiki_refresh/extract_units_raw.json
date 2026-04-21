@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-c4fead53-7f45-903a-90f0-cab9f444b2d3",
+  "id": "chatcmpl-4acafe89-5be7-99fa-8cf6-b6ce06b3edb1",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"linked semantic units support incremental wiki construction\",\n      \"label\": \"Linked Semantic Units Support Wiki Construction\",\n      \"description\": \"The use of linked semantic units facilitates the incremental building of a wiki.\",\n      \"source_span\": \"0-46\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"reused node gains new provenance\",\n      \"label\": \"Reused Node Gains New Provenance\",\n      \"description\": \"When a node is reused, it may acquire new provenance information.\",\n      \"source_span\": \"50-80\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"wiki page may need refresh when node gains new provenance\",\n      \"label\": \"Wiki Page Refresh on Provenance Update\",\n      \"description\": \"A wiki page might require an update if the corresponding node acquires new provenance.\",\n      \"source_span\": \"82-129\"\n    },\n    {\n      \"unit_id\": \"u4\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"provenance updates matter even when canonical structure stays unchanged\",\n      \"label\": \"Provenance Updates Matter Regardless of Structure\",\n      \"description\": \"Updates to provenance are significant even if the canonical structure remains the same.\",\n      \"source_span\": \"131-200\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"linked semantic units support incremental wiki construction\",\n      \"label\": \"Incremental Wiki Construction\",\n      \"description\": \"Linked semantic units facilitate the process of building a wiki incrementally.\",\n      \"source_span\": \"0-46\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"reused node gains new provenance\",\n      \"label\": \"Node Provenance Update\",\n      \"description\": \"A reused node in the system acquires new provenance information.\",\n      \"source_span\": \"53-80\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"wiki page may need refresh when node gains new provenance\",\n      \"label\": \"Wiki Page Refresh Requirement\",\n      \"description\": \"The corresponding wiki page might require a refresh if a reused node gains new provenance.\",\n      \"source_span\": \"81-127\"\n    },\n    {\n      \"unit_id\": \"u4\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"provenance updates matter even when canonical structure stays unchanged\",\n      \"label\": \"Importance of Provenance Updates\",\n      \"description\": \"Provenance updates are significant even if the canonical structure remains the same.\",\n      \"source_span\": \"129-184\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,19 +16,19 @@
       }
     }
   ],
-  "created": 1776140148,
+  "created": 1776785118,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 342,
+    "completion_tokens": 329,
     "prompt_tokens": 1369,
-    "total_tokens": 1711,
+    "total_tokens": 1698,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,
-      "cached_tokens": 1024
+      "cached_tokens": 0
     }
   }
 }

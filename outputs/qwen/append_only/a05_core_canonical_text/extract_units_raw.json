@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-ace5ac15-9780-9e2c-a60a-31b9f2f353b3",
+  "id": "chatcmpl-f0cd8fee-2917-9afc-a844-4d50c7109e99",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"canonical text field normalizes semantically equivalent mentions\",\n      \"label\": \"Canonical Text Field Normalization\",\n      \"description\": \"A canonical text field is used to normalize semantically equivalent mentions, ensuring that different forms of the same concept are treated uniformly.\",\n      \"source_span\": \"A canonical text field normalizes semantically equivalent mentions\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"stable canonical text makes node reuse deterministic across repeated runs\",\n      \"label\": \"Deterministic Node Reuse\",\n      \"description\": \"Using stable canonical text ensures that nodes can be reused consistently across multiple runs, making the process deterministic.\",\n      \"source_span\": \"Stable canonical text makes node reuse deterministic across repeated runs\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"stable canonical text reduces accidental node fragmentation\",\n      \"label\": \"Reduction in Node Fragmentation\",\n      \"description\": \"The use of stable canonical text helps to reduce the accidental fragmentation of nodes, leading to a more cohesive and consistent graph structure.\",\n      \"source_span\": \"It also reduces accidental node fragmentation\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"canonical text field normalizes semantically equivalent mentions\",\n      \"label\": \"Canonical Text Field Normalization\",\n      \"description\": \"A canonical text field is used to normalize semantically equivalent mentions, ensuring that different ways of referring to the same entity are treated as the same.\",\n      \"source_span\": \"A canonical text field normalizes semantically equivalent mentions.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"stable canonical text makes node reuse deterministic across repeated runs\",\n      \"label\": \"Stable Canonical Text for Node Reuse\",\n      \"description\": \"Using stable canonical text ensures that nodes can be reused deterministically across multiple runs, maintaining consistency.\",\n      \"source_span\": \"Stable canonical text makes node reuse deterministic across repeated runs.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"canonical text reduces accidental node fragmentation\",\n      \"label\": \"Reduction of Node Fragmentation\",\n      \"description\": \"The use of canonical text helps in reducing the accidental fragmentation of nodes, leading to a more coherent and consistent graph structure.\",\n      \"source_span\": \"It also reduces accidental node fragmentation.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776139652,
+  "created": 1776784571,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 286,
+    "completion_tokens": 290,
     "prompt_tokens": 1359,
-    "total_tokens": 1645,
+    "total_tokens": 1649,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

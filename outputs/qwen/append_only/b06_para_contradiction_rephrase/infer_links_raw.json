@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-6c2a4686-eca4-986e-ac26-2959b687300c",
+  "id": "chatcmpl-86ffc5f3-33fa-9294-8d60-d9b3ee1ad127",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"unit_1\",\n      \"target_unit_id\": \"unit_2\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"If two semantic units are in conflict, the graph should encode that conflict overtly rather than leaving it implicit in a generic association. Such explicit representation is more auditable.\"\n    },\n    {\n      \"source_unit_id\": \"unit_2\",\n      \"target_unit_id\": \"unit_3\",\n      \"relation_type\": \"causes\",\n      \"evidence\": \"Such explicit representation is more auditable. Review therefore becomes easier once contradiction is modeled directly.\"\n    }\n  ]\n}",
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"unit_1\",\n      \"target_unit_id\": \"unit_2\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"If two semantic units are in conflict, the graph should encode that conflict overtly rather than leaving it implicit in a generic association. Such explicit representation is more auditable.\"\n    },\n    {\n      \"source_unit_id\": \"unit_2\",\n      \"target_unit_id\": \"unit_3\",\n      \"relation_type\": \"supports\",\n      \"evidence\": \"Such explicit representation is more auditable. Review therefore becomes easier once contradiction is modeled directly.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776139936,
+  "created": 1776784872,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 143,
-    "prompt_tokens": 790,
-    "total_tokens": 933,
+    "completion_tokens": 142,
+    "prompt_tokens": 783,
+    "total_tokens": 925,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

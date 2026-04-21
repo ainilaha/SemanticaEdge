@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-f6b88d29-5565-95d6-b94b-7125c3d1bb6b",
+  "id": "chatcmpl-f505ed2c-209e-9fb4-b35a-ab11e6e99189",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"evidence remains attached to provenance records\",\n      \"label\": \"Evidence Attachment\",\n      \"description\": \"Evidence should remain attached to provenance records rather than canonical edges.\",\n      \"source_span\": \"0-43\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"canonical relation supported by multiple documents\",\n      \"label\": \"Canonical Relation Support\",\n      \"description\": \"The same canonical relation may be supported by multiple documents.\",\n      \"source_span\": \"44-90\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"provenance preserves trace without duplicating semantic structure\",\n      \"label\": \"Provenance Method\",\n      \"description\": \"Provenance preserves that trace without duplicating semantic structure.\",\n      \"source_span\": \"91-148\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"evidence remains attached to provenance records\",\n      \"label\": \"Evidence Attachment\",\n      \"description\": \"Evidence should remain attached to provenance records rather than canonical edges.\",\n      \"source_span\": \"0-47\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"canonical relation supported by multiple documents\",\n      \"label\": \"Multiple Document Support\",\n      \"description\": \"The same canonical relation may be supported by multiple documents.\",\n      \"source_span\": \"50-98\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"provenance preserves trace without duplicating semantic structure\",\n      \"label\": \"Provenance Trace Preservation\",\n      \"description\": \"Provenance preserves that trace without duplicating semantic structure.\",\n      \"source_span\": \"100-156\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776139744,
+  "created": 1776784649,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 231,
+    "completion_tokens": 233,
     "prompt_tokens": 1366,
-    "total_tokens": 1597,
+    "total_tokens": 1599,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

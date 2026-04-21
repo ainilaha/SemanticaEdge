@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-2606b3fc-2abf-9aa2-89aa-e9a4b8a984a2",
+  "id": "chatcmpl-fe608278-520e-983f-9faf-3fe042ae7cb2",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"unit_1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"graph encodes conflict overtly\",\n      \"label\": \"Conflict Encoding in Graph\",\n      \"description\": \"The graph should explicitly encode conflicts between semantic units rather than leaving them implicit.\",\n      \"source_span\": \"If two semantic units are in conflict, the graph should encode that conflict overtly rather than leaving it implicit in a generic association.\"\n    },\n    {\n      \"unit_id\": \"unit_2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"explicit representation is more auditable\",\n      \"label\": \"Audibility of Explicit Representation\",\n      \"description\": \"Explicitly representing conflicts in the graph makes the information more auditable.\",\n      \"source_span\": \"Such explicit representation is more auditable.\"\n    },\n    {\n      \"unit_id\": \"unit_3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"review becomes easier with direct contradiction modeling\",\n      \"label\": \"Easier Review with Direct Contradiction Modeling\",\n      \"description\": \"Reviewing the information becomes easier once contradictions are directly modeled in the graph.\",\n      \"source_span\": \"Review therefore becomes easier once contradiction is modeled directly.\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"unit_1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"graph encodes conflict overtly\",\n      \"label\": \"Conflict Encoding Method\",\n      \"description\": \"The method of encoding conflicts overtly in the graph rather than leaving them implicit.\",\n      \"source_span\": \"If two semantic units are in conflict, the graph should encode that conflict overtly rather than leaving it implicit in a generic association.\"\n    },\n    {\n      \"unit_id\": \"unit_2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"explicit representation is more auditable\",\n      \"label\": \"Audibility of Explicit Representation\",\n      \"description\": \"Explicit representation of conflicts makes the graph more auditable.\",\n      \"source_span\": \"Such explicit representation is more auditable.\"\n    },\n    {\n      \"unit_id\": \"unit_3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"review becomes easier once contradiction is modeled directly\",\n      \"label\": \"Ease of Review with Direct Contradiction Modeling\",\n      \"description\": \"Modeling contradictions directly makes the review process easier.\",\n      \"source_span\": \"Review therefore becomes easier once contradiction is modeled directly.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776139926,
+  "created": 1776784863,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 272,
+    "completion_tokens": 265,
     "prompt_tokens": 1374,
-    "total_tokens": 1646,
+    "total_tokens": 1639,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

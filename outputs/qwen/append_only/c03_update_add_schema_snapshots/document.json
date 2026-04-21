@@ -9,7 +9,7 @@
     },
     {
       "evidence": "Saving configuration snapshots with outputs supports reproducibility. This adds audit value without changing graph semantics.",
-      "relation_type": "supports",
+      "relation_type": "causes",
       "source_unit_id": "u2",
       "target_unit_id": "u3"
     }
@@ -18,25 +18,25 @@
   "units": [
     {
       "canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export",
-      "description": "The validation process ensures that unit identifiers, link endpoints, and allowed relation types are correct before the graph is exported.",
-      "label": "Validation process",
-      "source_span": "0-78",
+      "description": "The process of validating unit identifiers, link endpoints, and allowed relation types before exporting the graph.",
+      "label": "Validation Process",
+      "source_span": "0-75",
       "unit_id": "u1",
       "unit_type": "method"
     },
     {
       "canonical_text": "sav configuration snapshots adds audit value without changing graph semantics",
-      "description": "Saving configuration snapshots provides additional audit value while not altering the graph's semantics.",
-      "label": "Audit value from snapshots",
-      "source_span": "145-219",
+      "description": "The act of saving configuration snapshots enhances the auditability of the process without altering the graph's semantics.",
+      "label": "Audit Value",
+      "source_span": "144-219",
       "unit_id": "u3",
       "unit_type": "observation"
     },
     {
       "canonical_text": "sav configuration snapshots with outputs supports reproducibility",
-      "description": "Saving configuration snapshots along with the outputs helps in ensuring that the results can be reproduced.",
-      "label": "Saving configuration snapshots",
-      "source_span": "80-143",
+      "description": "Saving configuration snapshots along with the outputs to ensure that the results can be reproduced.",
+      "label": "Configuration Snapshots",
+      "source_span": "76-143",
       "unit_id": "u2",
       "unit_type": "method"
     }

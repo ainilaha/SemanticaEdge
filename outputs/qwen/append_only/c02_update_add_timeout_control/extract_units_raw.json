@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-201bfb90-5039-9897-a4e7-fb997dde17fb",
+  "id": "chatcmpl-4c6cedcc-cba9-9984-829c-826dc77beaff",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"graph update operator applies document to substrate\",\n      \"label\": \"Graph Update Operator\",\n      \"description\": \"A graph update operator U(G, D) applies one document to an existing substrate.\",\n      \"source_span\": \"0-46\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"batch experiments need timeout control for long-running backend calls\",\n      \"label\": \"Timeout Control for Batch Experiments\",\n      \"description\": \"Batch experiments also need timeout control for long-running backend calls.\",\n      \"source_span\": \"47-98\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"stable timeout settings make repeated evaluation more reliable\",\n      \"label\": \"Stable Timeout Settings\",\n      \"description\": \"Stable timeout settings make repeated evaluation more reliable.\",\n      \"source_span\": \"99-145\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"graph update operator applies document to substrate\",\n      \"label\": \"Graph Update Operator\",\n      \"description\": \"A graph update operator U(G, D) applies one document to an existing substrate.\",\n      \"source_span\": \"0-54\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"batch experiments need timeout control for long-running backend calls\",\n      \"label\": \"Timeout Control in Batch Experiments\",\n      \"description\": \"Batch experiments also need timeout control for long-running backend calls.\",\n      \"source_span\": \"55-117\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"stable timeout settings make repeated evaluation more reliable\",\n      \"label\": \"Stable Timeout Settings\",\n      \"description\": \"Stable timeout settings make repeated evaluation more reliable.\",\n      \"source_span\": \"118-168\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776140040,
+  "created": 1776784963,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 239,
+    "completion_tokens": 241,
     "prompt_tokens": 1368,
-    "total_tokens": 1607,
+    "total_tokens": 1609,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

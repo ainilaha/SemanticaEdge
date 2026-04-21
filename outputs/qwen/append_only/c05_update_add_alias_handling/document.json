@@ -8,6 +8,12 @@
       "target_unit_id": "u2"
     },
     {
+      "evidence": "This update adds a practical reuse rule. A canonical text field normalizes semantically equivalent mentions.",
+      "relation_type": "supports",
+      "source_unit_id": "u3",
+      "target_unit_id": "u1"
+    },
+    {
       "evidence": "This update adds a practical reuse rule. Alias handling should map minor wording variants onto the same canonical node when meaning is preserved.",
       "relation_type": "supports",
       "source_unit_id": "u3",
@@ -18,15 +24,15 @@
   "units": [
     {
       "canonical_text": "canonical text field normalizes semantically equivalent mentions",
-      "description": "A canonical text field is used to normalize semantically equivalent mentions.",
-      "label": "Normalization of Mentions",
+      "description": "A canonical text field is used to normalize semantically equivalent mentions, ensuring that different wordings of the same concept are treated as identical.",
+      "label": "Canonical Text Field Normalization",
       "source_span": "A canonical text field normalizes semantically equivalent mentions.",
       "unit_id": "u1",
       "unit_type": "method"
     },
     {
-      "canonical_text": "alias handling maps minor wording variants onto same canonical node when meaning is preserved",
-      "description": "Alias handling should map minor wording variants onto the same canonical node, provided that the meaning is preserved.",
+      "canonical_text": "alias handling maps minor wording variants onto same canonical node",
+      "description": "Alias handling should map minor wording variants onto the same canonical node when the meaning is preserved, ensuring consistency in the representation of similar concepts.",
       "label": "Alias Handling",
       "source_span": "Alias handling should map minor wording variants onto the same canonical node when meaning is preserved.",
       "unit_id": "u2",
@@ -34,8 +40,8 @@
     },
     {
       "canonical_text": "update adds practical reuse rule",
-      "description": "This update adds a practical reuse rule.",
-      "label": "Update Outcome",
+      "description": "The update introduces a practical reuse rule, which enhances the efficiency and consistency of the system by allowing for the reuse of normalized mentions.",
+      "label": "Update Adds Reuse Rule",
       "source_span": "This update adds a practical reuse rule.",
       "unit_id": "u3",
       "unit_type": "observation"

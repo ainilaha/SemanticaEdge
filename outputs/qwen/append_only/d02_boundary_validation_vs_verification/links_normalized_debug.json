@@ -1,16 +1,28 @@
 {
   "links": [
     {
-      "evidence": "These tasks are related, but they should not always merge.",
+      "evidence": "Validation and verification are related, but they should not always merge.",
       "relation_type": "related_to",
-      "source_unit_id": "u1",
-      "target_unit_id": "u3"
+      "source_unit_id": "u3",
+      "target_unit_id": "u1"
     },
     {
-      "evidence": "These tasks are related, but they should not always merge.",
+      "evidence": "Validation and verification are related, but they should not always merge.",
       "relation_type": "related_to",
-      "source_unit_id": "u2",
-      "target_unit_id": "u3"
+      "source_unit_id": "u3",
+      "target_unit_id": "u2"
+    },
+    {
+      "evidence": "Although validation and verification are related, they should not always merge.",
+      "relation_type": "describes",
+      "source_unit_id": "u4",
+      "target_unit_id": "u1"
+    },
+    {
+      "evidence": "Although validation and verification are related, they should not always merge.",
+      "relation_type": "describes",
+      "source_unit_id": "u4",
+      "target_unit_id": "u2"
     }
   ]
 }

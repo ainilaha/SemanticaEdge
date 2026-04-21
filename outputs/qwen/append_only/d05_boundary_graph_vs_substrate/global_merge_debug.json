@@ -4,13 +4,13 @@
     "new_nodes_added": 3,
     "new_provenance_records": 2,
     "reused_nodes": 0,
-    "total_edges": 124,
-    "total_nodes": 195
+    "total_edges": 260,
+    "total_nodes": 403
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g193",
+      "assigned_global_node_id": "g401",
       "canonical_text": "graph used as semantic substrate",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -18,7 +18,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g194",
+      "assigned_global_node_id": "g402",
       "canonical_text": "not every graph is canonical substrate for knowledge reuse",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -26,7 +26,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g195",
+      "assigned_global_node_id": "g403",
       "canonical_text": "broader term should not always collapse into narrower one",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,

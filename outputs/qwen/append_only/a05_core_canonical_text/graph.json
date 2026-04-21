@@ -22,23 +22,23 @@
   "nodes": [
     {
       "canonical_text": "canonical text field normalizes semantically equivalent mentions",
-      "description": "A canonical text field is used to normalize semantically equivalent mentions, ensuring that different forms of the same concept are treated uniformly.",
+      "description": "A canonical text field is used to normalize semantically equivalent mentions, ensuring that different ways of referring to the same entity are treated as the same.",
       "id": "u1",
       "label": "Canonical Text Field Normalization",
       "unit_type": "method"
     },
     {
-      "canonical_text": "stable canonical text reduces accidental node fragmentation",
-      "description": "The use of stable canonical text helps to reduce the accidental fragmentation of nodes, leading to a more cohesive and consistent graph structure.",
+      "canonical_text": "canonical text reduces accidental node fragmentation",
+      "description": "The use of canonical text helps in reducing the accidental fragmentation of nodes, leading to a more coherent and consistent graph structure.",
       "id": "u3",
-      "label": "Reduction in Node Fragmentation",
+      "label": "Reduction of Node Fragmentation",
       "unit_type": "observation"
     },
     {
       "canonical_text": "stable canonical text makes node reuse deterministic across repeated runs",
-      "description": "Using stable canonical text ensures that nodes can be reused consistently across multiple runs, making the process deterministic.",
+      "description": "Using stable canonical text ensures that nodes can be reused deterministically across multiple runs, maintaining consistency.",
       "id": "u2",
-      "label": "Deterministic Node Reuse",
+      "label": "Stable Canonical Text for Node Reuse",
       "unit_type": "observation"
     }
   ]

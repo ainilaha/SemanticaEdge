@@ -2,6 +2,12 @@
   "document_id": "a01_core_canonical_substrate",
   "links": [
     {
+      "evidence": "A canonical semantic substrate stores normalized propositions as stable graph nodes. Separate provenance records keep document-level evidence outside the canonical node layer.",
+      "relation_type": "enables",
+      "source_unit_id": "u1",
+      "target_unit_id": "u2"
+    },
+    {
       "evidence": "Separate provenance records keep document-level evidence outside the canonical node layer. This separation makes graph reuse easier to evaluate.",
       "relation_type": "causes",
       "source_unit_id": "u2",
@@ -12,24 +18,24 @@
   "units": [
     {
       "canonical_text": "canonical semantic substrate stores normalized propositions as stable graph nodes",
-      "description": "A method where a canonical semantic substrate is used to store normalized propositions as stable graph nodes.",
-      "label": "Canonical Semantic Substrate Method",
+      "description": "A method for storing normalized propositions as stable graph nodes.",
+      "label": "Canonical Semantic Substrate",
       "source_span": "A canonical semantic substrate stores normalized propositions as stable graph nodes.",
       "unit_id": "u1",
       "unit_type": "method"
     },
     {
       "canonical_text": "separate provenance records keep document-level evidence outside canonical node layer",
-      "description": "A method where separate provenance records are used to keep document-level evidence outside the canonical node layer.",
-      "label": "Provenance Record Method",
+      "description": "A method for keeping document-level evidence outside the canonical node layer using separate provenance records.",
+      "label": "Provenance Records",
       "source_span": "Separate provenance records keep document-level evidence outside the canonical node layer.",
       "unit_id": "u2",
       "unit_type": "method"
     },
     {
       "canonical_text": "separation makes graph reuse easier to evaluate",
-      "description": "An observation that the separation of provenance records and canonical nodes makes it easier to evaluate graph reuse.",
-      "label": "Separation Observation",
+      "description": "The separation of provenance records from the canonical node layer facilitates easier evaluation of graph reuse.",
+      "label": "Graph Reuse Evaluation",
       "source_span": "This separation makes graph reuse easier to evaluate.",
       "unit_id": "u3",
       "unit_type": "observation"

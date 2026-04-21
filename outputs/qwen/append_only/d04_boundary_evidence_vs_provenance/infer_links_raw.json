@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-38e3c74e-dd8a-95b6-8b13-a4cdf659d853",
+  "id": "chatcmpl-f9b0b781-81ff-98a2-b8c6-0274af703a3e",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"part_of\",\n      \"evidence\": \"The terms evidence and provenance, though close, should remain distinct.\"\n    },\n    {\n      \"source_unit_id\": \"u2\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"part_of\",\n      \"evidence\": \"The terms evidence and provenance, though close, should remain distinct.\"\n    }\n  ]\n}",
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"related_to\",\n      \"evidence\": \"Although the terms 'evidence' and 'provenance' are close, they should remain distinct.\"\n    },\n    {\n      \"source_unit_id\": \"u2\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"related_to\",\n      \"evidence\": \"Although the terms 'evidence' and 'provenance' are close, they should remain distinct.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776140393,
+  "created": 1776785271,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 115,
-    "prompt_tokens": 740,
-    "total_tokens": 855,
+    "completion_tokens": 129,
+    "prompt_tokens": 748,
+    "total_tokens": 877,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

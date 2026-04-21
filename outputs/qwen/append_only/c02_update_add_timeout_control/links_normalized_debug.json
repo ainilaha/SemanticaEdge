@@ -1,7 +1,7 @@
 {
   "links": [
     {
-      "evidence": "The need for timeout control in batch experiments (u2) is supported by the observation that stable timeout settings make repeated evaluation more reliable (u3).",
+      "evidence": "Stable timeout settings make repeated evaluation more reliable, which is a direct consequence of needing timeout control for long-running backend calls in batch experiments.",
       "relation_type": "supports",
       "source_unit_id": "u2",
       "target_unit_id": "u3"

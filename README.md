@@ -110,7 +110,7 @@ export DASHSCOPE_API_KEY="your-key"
 Optionally select a non-default DashScope region:
 
 ```bash
-export DASHSCOPE_BASE_URL="https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+export DASHSCOPE_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 ```
 
 For longer controlled-corpus runs, use a longer timeout:

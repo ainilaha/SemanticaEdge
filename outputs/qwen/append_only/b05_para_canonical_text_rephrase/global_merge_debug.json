@@ -4,21 +4,21 @@
     "new_nodes_added": 3,
     "new_provenance_records": 2,
     "reused_nodes": 0,
-    "total_edges": 93,
-    "total_nodes": 148
+    "total_edges": 227,
+    "total_nodes": 352
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g146",
-      "canonical_text": "consistent rendering of semantic item across runs increases node reuse predictability",
+      "assigned_global_node_id": "g350",
+      "canonical_text": "consistent rendering of semantic item across runs increases predictability of node reuse",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
       "node_action": "newly_added",
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g147",
+      "assigned_global_node_id": "g351",
       "canonical_text": "consistent rendering reduces fragmentation",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -26,8 +26,8 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g148",
-      "canonical_text": "normalization of equivalent mentions into one canonical form creates stable identity",
+      "assigned_global_node_id": "g352",
+      "canonical_text": "normalization of equivalent mentions into one canonical form leads to stable identity",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
       "node_action": "newly_added",

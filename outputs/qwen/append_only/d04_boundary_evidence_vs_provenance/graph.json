@@ -4,20 +4,7 @@
     "document_id": "d04_boundary_evidence_vs_provenance",
     "title": "d04_boundary_evidence_vs_provenance"
   },
-  "links": [
-    {
-      "evidence": "The terms evidence and provenance, though close, should remain distinct.",
-      "relation_type": "part_of",
-      "source": "u1",
-      "target": "u3"
-    },
-    {
-      "evidence": "The terms evidence and provenance, though close, should remain distinct.",
-      "relation_type": "part_of",
-      "source": "u2",
-      "target": "u3"
-    }
-  ],
+  "links": [],
   "multigraph": false,
   "nodes": [
     {
@@ -28,7 +15,7 @@
       "unit_type": "concept"
     },
     {
-      "canonical_text": "provenance records source of evidence",
+      "canonical_text": "provenance is record storing evidence origin",
       "description": "Provenance is the record that stores where the evidence came from.",
       "id": "u2",
       "label": "Provenance",
@@ -36,9 +23,9 @@
     },
     {
       "canonical_text": "evidence and provenance should remain distinct",
-      "description": "The terms evidence and provenance, though close, should remain distinct.",
+      "description": "Although the terms 'evidence' and 'provenance' are close, they should remain distinct.",
       "id": "u3",
-      "label": "Distinct Concepts",
+      "label": "Distinct Terms",
       "unit_type": "claim"
     }
   ]

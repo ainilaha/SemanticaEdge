@@ -7,7 +7,7 @@
       "target_unit_id": "u2"
     },
     {
-      "evidence": "By preventing malformed semantic edges, the stability of downstream analysis is maintained.",
+      "evidence": "This keeps downstream analysis stable.",
       "relation_type": "causes",
       "source_unit_id": "u2",
       "target_unit_id": "u3"

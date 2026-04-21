@@ -4,21 +4,13 @@
     "new_nodes_added": 3,
     "new_provenance_records": 2,
     "reused_nodes": 0,
-    "total_edges": 71,
-    "total_nodes": 115
+    "total_edges": 205,
+    "total_nodes": 320
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g113",
-      "canonical_text": "query follows typed edges",
-      "matched_canonical_node_id": null,
-      "matched_global_node_id": null,
-      "node_action": "newly_added",
-      "normalized_canonical_text": null
-    },
-    {
-      "assigned_global_node_id": "g114",
+      "assigned_global_node_id": "g318",
       "canonical_text": "explicit relation types improve retrieval from semantic graph",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -26,7 +18,15 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g115",
+      "assigned_global_node_id": "g319",
+      "canonical_text": "query follows typed edges in semantic graph",
+      "matched_canonical_node_id": null,
+      "matched_global_node_id": null,
+      "node_action": "newly_added",
+      "normalized_canonical_text": null
+    },
+    {
+      "assigned_global_node_id": "g320",
       "canonical_text": "typed edges make retrieval more interpretable",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,

@@ -13,7 +13,7 @@
     },
     {
       "evidence": "Such explicit representation is more auditable. Review therefore becomes easier once contradiction is modeled directly.",
-      "relation_type": "causes",
+      "relation_type": "supports",
       "source": "unit_2",
       "target": "unit_3"
     }
@@ -22,21 +22,21 @@
   "nodes": [
     {
       "canonical_text": "graph encodes conflict overtly",
-      "description": "The graph should explicitly encode conflicts between semantic units rather than leaving them implicit.",
+      "description": "The method of encoding conflicts overtly in the graph rather than leaving them implicit.",
       "id": "unit_1",
-      "label": "Conflict Encoding in Graph",
-      "unit_type": "claim"
+      "label": "Conflict Encoding Method",
+      "unit_type": "method"
     },
     {
-      "canonical_text": "review becomes easier with direct contradiction modeling",
-      "description": "Reviewing the information becomes easier once contradictions are directly modeled in the graph.",
+      "canonical_text": "review becomes easier once contradiction is modeled directly",
+      "description": "Modeling contradictions directly makes the review process easier.",
       "id": "unit_3",
-      "label": "Easier Review with Direct Contradiction Modeling",
-      "unit_type": "claim"
+      "label": "Ease of Review with Direct Contradiction Modeling",
+      "unit_type": "observation"
     },
     {
       "canonical_text": "explicit representation is more auditable",
-      "description": "Explicitly representing conflicts in the graph makes the information more auditable.",
+      "description": "Explicit representation of conflicts makes the graph more auditable.",
       "id": "unit_2",
       "label": "Audibility of Explicit Representation",
       "unit_type": "observation"

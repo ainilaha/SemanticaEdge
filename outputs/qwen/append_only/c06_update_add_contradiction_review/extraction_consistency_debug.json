@@ -24,8 +24,8 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "prioritization adds new workflow on top of canonical relation",
-      "original_canonical_text": "prioritization adds new workflow on top of canonical relation",
+      "normalized_canonical_text": "prioritize contradiction edges adds new workflow on canonical relation",
+      "original_canonical_text": "prioritize contradiction edges adds new workflow on canonical relation",
       "reason": "unique_unit",
       "unit_id": "u3"
     }

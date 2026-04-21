@@ -1,3 +1,3 @@
 document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-a08_core_evidence_trace,extraction,qwen,6595,1649,965,242,15.567073,True,0,
-a08_core_evidence_trace,linking,qwen,2974,744,570,143,7.261755,True,0,
+a08_core_evidence_trace,extraction,qwen,6595,1649,977,245,18.046783,True,0,
+a08_core_evidence_trace,linking,qwen,2986,747,570,143,8.53747,True,0,

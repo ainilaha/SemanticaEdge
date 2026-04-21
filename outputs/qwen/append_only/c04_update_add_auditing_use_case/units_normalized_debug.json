@@ -3,24 +3,24 @@
     {
       "canonical_text": "explicit relation types improve retrieval from semantic graph",
       "description": "Explicitly defined relation types in a semantic graph enhance the ability to retrieve information.",
-      "label": "Explicit Relation Types Improve Retrieval",
-      "source_span": "Explicit relation types improve retrieval from a semantic graph. ",
+      "label": "Relation Types and Retrieval",
+      "source_span": "0-48",
       "unit_id": "u1",
-      "unit_type": "claim"
+      "unit_type": "observation"
     },
     {
       "canonical_text": "typed edges support auditing because traversal reason is explicit",
-      "description": "The use of typed edges in the graph supports auditing as the reason for each traversal is clearly stated.",
-      "label": "Typed Edges Support Auditing",
-      "source_span": "The same typed edges also support auditing because the reason for traversal is explicit. ",
+      "description": "The same typed edges in the semantic graph also facilitate auditing by making the reason for traversal clear.",
+      "label": "Typed Edges and Auditing",
+      "source_span": "50-109",
       "unit_id": "u2",
       "unit_type": "observation"
     },
     {
       "canonical_text": "audit and retrieval reuse same graph structure",
-      "description": "Both auditing and retrieval can utilize the same underlying graph structure, making it versatile for different purposes.",
-      "label": "Auditing and Retrieval Reuse Graph Structure",
-      "source_span": "Auditing and retrieval can reuse the same graph structure.",
+      "description": "Both auditing and retrieval can utilize the same underlying graph structure, enhancing efficiency and consistency.",
+      "label": "Graph Structure Reuse",
+      "source_span": "111-146",
       "unit_id": "u3",
       "unit_type": "observation"
     }

@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-83b6b09b-586f-9fc0-af68-79cf5d672f72",
+  "id": "chatcmpl-a0e94cd0-b17b-96be-bffb-1a471cb25387",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"explicit relation types improve retrieval from semantic graph\",\n      \"label\": \"Relation Types and Retrieval\",\n      \"description\": \"Explicitly defining relation types in a semantic graph enhances the ability to retrieve information.\",\n      \"source_span\": \"Explicit relation types improve retrieval from a semantic graph.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"query follows typed edges\",\n      \"label\": \"Query Method\",\n      \"description\": \"A query can use typed edges in the semantic graph to find information.\",\n      \"source_span\": \"A query can follow typed edges instead of relying on raw paragraph co-occurrence.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"typed edges make retrieval more interpretable\",\n      \"label\": \"Interpretable Retrieval\",\n      \"description\": \"Using typed edges in queries makes the retrieval process more understandable and meaningful.\",\n      \"source_span\": \"This makes retrieval more interpretable.\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"explicit relation types improve retrieval from semantic graph\",\n      \"label\": \"Explicit Relation Types Improve Retrieval\",\n      \"description\": \"The use of explicit relation types enhances the ability to retrieve information from a semantic graph.\",\n      \"source_span\": \"0-52\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"query follows typed edges in semantic graph\",\n      \"label\": \"Query Follows Typed Edges\",\n      \"description\": \"A query can traverse the semantic graph by following edges that are labeled with specific types.\",\n      \"source_span\": \"53-98\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"typed edges make retrieval more interpretable\",\n      \"label\": \"Typed Edges Enhance Interpretability\",\n      \"description\": \"Using typed edges in the semantic graph makes the process of retrieval more understandable and interpretable.\",\n      \"source_span\": \"99-140\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776139629,
+  "created": 1776784547,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 253,
+    "completion_tokens": 255,
     "prompt_tokens": 1364,
-    "total_tokens": 1617,
+    "total_tokens": 1619,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

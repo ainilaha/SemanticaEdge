@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-54e108dd-f9e3-92ef-85c2-4a61556ba1e7",
+  "id": "chatcmpl-022f17e1-c447-9fa6-931b-e75d58f72b64",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"normalization of equivalent mentions into one canonical form creates stable identity\",\n      \"label\": \"Stable Identity from Normalization\",\n      \"description\": \"Stable identity is a result of normalizing semantically equivalent mentions into a single canonical form.\",\n      \"source_span\": \"Stable identity emerges from the normalization of equivalent mentions into one canonical form.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"consistent rendering of semantic item across runs increases node reuse predictability\",\n      \"label\": \"Node Reuse Predictability\",\n      \"description\": \"The consistent rendering of the same semantic item across different runs makes node reuse more predictable.\",\n      \"source_span\": \"Because the same semantic item is rendered consistently across runs, node reuse becomes more predictable.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"consistent rendering reduces fragmentation\",\n      \"label\": \"Fragmentation Reduction\",\n      \"description\": \"Fragmentation is reduced because the same semantic item is consistently rendered across runs.\",\n      \"source_span\": \"Fragmentation is reduced for the same reason.\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"normalization of equivalent mentions into one canonical form leads to stable identity\",\n      \"label\": \"Normalization and Stable Identity\",\n      \"description\": \"Stable identity is a result of normalizing equivalent mentions into a single canonical form.\",\n      \"source_span\": \"Stable identity emerges from the normalization of equivalent mentions into one canonical form.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"consistent rendering of semantic item across runs increases predictability of node reuse\",\n      \"label\": \"Consistent Rendering and Node Reuse\",\n      \"description\": \"Because the same semantic item is consistently rendered across different runs, the predictability of node reuse improves.\",\n      \"source_span\": \"Because the same semantic item is rendered consistently across runs, node reuse becomes more predictable.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"consistent rendering reduces fragmentation\",\n      \"label\": \"Consistent Rendering and Fragmentation\",\n      \"description\": \"Fragmentation is reduced due to the consistent rendering of the same semantic item across runs.\",\n      \"source_span\": \"Fragmentation is reduced for the same reason.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776139901,
+  "created": 1776784833,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 278,
+    "completion_tokens": 286,
     "prompt_tokens": 1371,
-    "total_tokens": 1649,
+    "total_tokens": 1657,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

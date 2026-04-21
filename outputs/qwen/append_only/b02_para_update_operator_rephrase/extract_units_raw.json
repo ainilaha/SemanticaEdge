@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-d4aff764-7cad-9251-9c1f-d2b725d6c567",
+  "id": "chatcmpl-7b3b14a9-c348-9c4d-9a6e-c81f6e04742f",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"document introduced through U(G, D)\",\n      \"label\": \"Document Introduction Method\",\n      \"description\": \"A method for introducing a document using the U(G, D) process.\",\n      \"source_span\": \"When a document is introduced through U(G, D)\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"substrate not rebuilt from nothing\",\n      \"label\": \"Substrate Rebuilding Observation\",\n      \"description\": \"The substrate is not completely rebuilt from scratch.\",\n      \"source_span\": \"the substrate is not rebuilt from nothing\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"match and retain material in canonical form\",\n      \"label\": \"Material Matching and Retention Method\",\n      \"description\": \"Method to match and retain material that is already in canonical form.\",\n      \"source_span\": \"Material already present in canonical form should be matched and retained\"\n    },\n    {\n      \"unit_id\": \"u4\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"novel meaning warrants additional structure\",\n      \"label\": \"Novel Meaning Claim\",\n      \"description\": \"Only genuinely novel meaning justifies the addition of new structure.\",\n      \"source_span\": \"whereas only genuinely novel meaning warrants additional structure\"\n    },\n    {\n      \"unit_id\": \"u5\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"accepted update leaves provenance trace\",\n      \"label\": \"Update Provenance Trace Observation\",\n      \"description\": \"Every accepted update leaves a trace of its provenance.\",\n      \"source_span\": \"Every accepted update still leaves a provenance trace\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"document introduced through U(G, D)\",\n      \"label\": \"Document Introduction Method\",\n      \"description\": \"The method of introducing a document through U(G, D).\",\n      \"source_span\": \"When a document is introduced through U(G, D)\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"substrate not rebuilt from nothing\",\n      \"label\": \"Substrate Rebuilding Observation\",\n      \"description\": \"The substrate is not completely rebuilt from scratch.\",\n      \"source_span\": \"the substrate is not rebuilt from nothing\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"material in canonical form matched and retained\",\n      \"label\": \"Material Retention Claim\",\n      \"description\": \"Material that is already in canonical form should be matched and retained.\",\n      \"source_span\": \"Material already present in canonical form should be matched and retained\"\n    },\n    {\n      \"unit_id\": \"u4\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"novel meaning warrants additional structure\",\n      \"label\": \"Novel Meaning Claim\",\n      \"description\": \"Only genuinely novel meaning justifies the addition of new structure.\",\n      \"source_span\": \"whereas only genuinely novel meaning warrants additional structure\"\n    },\n    {\n      \"unit_id\": \"u5\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"accepted update leaves provenance trace\",\n      \"label\": \"Update Provenance Observation\",\n      \"description\": \"Every accepted update leaves a trace of its provenance.\",\n      \"source_span\": \"Every accepted update still leaves a provenance trace\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776139810,
+  "created": 1776784717,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 401,
+    "completion_tokens": 396,
     "prompt_tokens": 1380,
-    "total_tokens": 1781,
+    "total_tokens": 1776,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

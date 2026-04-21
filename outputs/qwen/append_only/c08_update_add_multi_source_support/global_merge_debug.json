@@ -4,13 +4,13 @@
     "new_nodes_added": 3,
     "new_provenance_records": 2,
     "reused_nodes": 0,
-    "total_edges": 51,
-    "total_nodes": 79
+    "total_edges": 250,
+    "total_nodes": 387
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g77",
+      "assigned_global_node_id": "g385",
       "canonical_text": "evidence remains attached to provenance records",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -18,16 +18,16 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g78",
-      "canonical_text": "multi-source support strengthens confidence without adding duplicate edges",
+      "assigned_global_node_id": "g386",
+      "canonical_text": "canonical relation accumulates support from multiple sources over time",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
       "node_action": "newly_added",
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g79",
-      "canonical_text": "canonical relation accumulates support from multiple sources over time",
+      "assigned_global_node_id": "g387",
+      "canonical_text": "multi-source support strengthens confidence without adding duplicate edges",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
       "node_action": "newly_added",

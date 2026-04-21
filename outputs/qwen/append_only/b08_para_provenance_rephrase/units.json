@@ -1,10 +1,10 @@
 {
   "units": [
     {
-      "canonical_text": "canonical relation should not carry documentary justification",
+      "canonical_text": "canonical relation does not carry documentary justification",
       "description": "The canonical relation itself should not carry the documentary justification.",
       "label": "Canonical Relation and Justification",
-      "source_span": "0-52",
+      "source_span": "0-56",
       "unit_id": "u1",
       "unit_type": "claim"
     },
@@ -12,7 +12,7 @@
       "canonical_text": "justification is better handled as provenance",
       "description": "so that justification is better handled as provenance.",
       "label": "Handling Justification as Provenance",
-      "source_span": "107-148",
+      "source_span": "113-154",
       "unit_id": "u3",
       "unit_type": "method"
     },
@@ -20,15 +20,15 @@
       "canonical_text": "historical support is preserved cleanly when semantic edge and source trail are separated",
       "description": "Historical support is preserved cleanly when the semantic edge and its source trail are separated.",
       "label": "Preservation of Historical Support",
-      "source_span": "149-230",
+      "source_span": "155-249",
       "unit_id": "u4",
       "unit_type": "observation"
     },
     {
-      "canonical_text": "several sources may warrant same semantic connection over time",
+      "canonical_text": "several sources warrant same semantic connection over time",
       "description": "Over time, several sources may warrant the same semantic connection.",
       "label": "Multiple Sources Warranting Connection",
-      "source_span": "53-106",
+      "source_span": "57-112",
       "unit_id": "u2",
       "unit_type": "observation"
     }

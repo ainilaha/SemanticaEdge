@@ -6,6 +6,12 @@
   },
   "links": [
     {
+      "evidence": "A canonical semantic substrate stores normalized propositions as stable graph nodes. Separate provenance records keep document-level evidence outside the canonical node layer.",
+      "relation_type": "enables",
+      "source": "u1",
+      "target": "u2"
+    },
+    {
       "evidence": "Separate provenance records keep document-level evidence outside the canonical node layer. This separation makes graph reuse easier to evaluate.",
       "relation_type": "causes",
       "source": "u2",
@@ -16,23 +22,23 @@
   "nodes": [
     {
       "canonical_text": "canonical semantic substrate stores normalized propositions as stable graph nodes",
-      "description": "A method where a canonical semantic substrate is used to store normalized propositions as stable graph nodes.",
+      "description": "A method for storing normalized propositions as stable graph nodes.",
       "id": "u1",
-      "label": "Canonical Semantic Substrate Method",
+      "label": "Canonical Semantic Substrate",
       "unit_type": "method"
     },
     {
       "canonical_text": "separate provenance records keep document-level evidence outside canonical node layer",
-      "description": "A method where separate provenance records are used to keep document-level evidence outside the canonical node layer.",
+      "description": "A method for keeping document-level evidence outside the canonical node layer using separate provenance records.",
       "id": "u2",
-      "label": "Provenance Record Method",
+      "label": "Provenance Records",
       "unit_type": "method"
     },
     {
       "canonical_text": "separation makes graph reuse easier to evaluate",
-      "description": "An observation that the separation of provenance records and canonical nodes makes it easier to evaluate graph reuse.",
+      "description": "The separation of provenance records from the canonical node layer facilitates easier evaluation of graph reuse.",
       "id": "u3",
-      "label": "Separation Observation",
+      "label": "Graph Reuse Evaluation",
       "unit_type": "observation"
     }
   ]

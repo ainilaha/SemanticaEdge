@@ -4,13 +4,13 @@
     "new_nodes_added": 3,
     "new_provenance_records": 2,
     "reused_nodes": 0,
-    "total_edges": 120,
-    "total_nodes": 189
+    "total_edges": 258,
+    "total_nodes": 397
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g187",
+      "assigned_global_node_id": "g395",
       "canonical_text": "node reuse means system chose existing canonical node",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -18,7 +18,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g188",
+      "assigned_global_node_id": "g396",
       "canonical_text": "reuse and equivalence are connected but not same claim",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -26,7 +26,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g189",
+      "assigned_global_node_id": "g397",
       "canonical_text": "semantic equivalence means two expressions have same meaning",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,

@@ -1,16 +1,16 @@
 {
   "append_only_update": {
-    "new_edges_added": 2,
+    "new_edges_added": 3,
     "new_nodes_added": 3,
-    "new_provenance_records": 2,
+    "new_provenance_records": 3,
     "reused_nodes": 0,
-    "total_edges": 109,
-    "total_nodes": 173
+    "total_edges": 243,
+    "total_nodes": 377
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g171",
+      "assigned_global_node_id": "g375",
       "canonical_text": "canonical text field normalizes semantically equivalent mentions",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -18,15 +18,15 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g172",
-      "canonical_text": "alias handling maps minor wording variants onto same canonical node when meaning is preserved",
+      "assigned_global_node_id": "g376",
+      "canonical_text": "alias handling maps minor wording variants onto same canonical node",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
       "node_action": "newly_added",
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g173",
+      "assigned_global_node_id": "g377",
       "canonical_text": "update adds practical reuse rule",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,

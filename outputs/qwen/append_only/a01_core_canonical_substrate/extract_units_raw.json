@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-86e89f87-7dd1-909a-8a5c-9b1f2b9873c6",
+  "id": "chatcmpl-92d09030-103f-9779-95c2-3777c3674e69",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"canonical semantic substrate stores normalized propositions as stable graph nodes\",\n      \"label\": \"Canonical Semantic Substrate Method\",\n      \"description\": \"A method where a canonical semantic substrate is used to store normalized propositions as stable graph nodes.\",\n      \"source_span\": \"A canonical semantic substrate stores normalized propositions as stable graph nodes.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"separate provenance records keep document-level evidence outside canonical node layer\",\n      \"label\": \"Provenance Record Method\",\n      \"description\": \"A method where separate provenance records are used to keep document-level evidence outside the canonical node layer.\",\n      \"source_span\": \"Separate provenance records keep document-level evidence outside the canonical node layer.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"separation makes graph reuse easier to evaluate\",\n      \"label\": \"Separation Observation\",\n      \"description\": \"An observation that the separation of provenance records and canonical nodes makes it easier to evaluate graph reuse.\",\n      \"source_span\": \"This separation makes graph reuse easier to evaluate.\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"canonical semantic substrate stores normalized propositions as stable graph nodes\",\n      \"label\": \"Canonical Semantic Substrate\",\n      \"description\": \"A method for storing normalized propositions as stable graph nodes.\",\n      \"source_span\": \"A canonical semantic substrate stores normalized propositions as stable graph nodes.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"separate provenance records keep document-level evidence outside canonical node layer\",\n      \"label\": \"Provenance Records\",\n      \"description\": \"A method for keeping document-level evidence outside the canonical node layer using separate provenance records.\",\n      \"source_span\": \"Separate provenance records keep document-level evidence outside the canonical node layer.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"separation makes graph reuse easier to evaluate\",\n      \"label\": \"Graph Reuse Evaluation\",\n      \"description\": \"The separation of provenance records from the canonical node layer facilitates easier evaluation of graph reuse.\",\n      \"source_span\": \"This separation makes graph reuse easier to evaluate.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,19 +16,19 @@
       }
     }
   ],
-  "created": 1776139552,
+  "created": 1776784462,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 282,
+    "completion_tokens": 270,
     "prompt_tokens": 1365,
-    "total_tokens": 1647,
+    "total_tokens": 1635,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,
-      "cached_tokens": 0
+      "cached_tokens": 1024
     }
   }
 }

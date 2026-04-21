@@ -4,13 +4,13 @@
     "new_nodes_added": 3,
     "new_provenance_records": 2,
     "reused_nodes": 0,
-    "total_edges": 105,
-    "total_nodes": 167
+    "total_edges": 239,
+    "total_nodes": 371
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g165",
+      "assigned_global_node_id": "g369",
       "canonical_text": "validation checks unit identifiers, link endpoints, and allowed relation types before graph export",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -18,7 +18,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g166",
+      "assigned_global_node_id": "g370",
       "canonical_text": "sav configuration snapshots adds audit value without changing graph semantics",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -26,7 +26,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g167",
+      "assigned_global_node_id": "g371",
       "canonical_text": "sav configuration snapshots with outputs supports reproducibility",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,

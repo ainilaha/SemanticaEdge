@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-28f3d5f3-448d-91c6-8ef6-284cc50159bf",
+  "id": "chatcmpl-e00111d5-4658-9439-b7b7-15b108a03029",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"Explicit relation types improve retrieval from a semantic graph. A query can follow typed edges instead of relying on raw paragraph co-occurrence.\"\n    },\n    {\n      \"source_unit_id\": \"u2\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"causes\",\n      \"evidence\": \"A query can follow typed edges instead of relying on raw paragraph co-occurrence. This makes retrieval more interpretable.\"\n    }\n  ]\n}",
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"A query can follow typed edges instead of relying on raw paragraph co-occurrence.\"\n    },\n    {\n      \"source_unit_id\": \"u2\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"causes\",\n      \"evidence\": \"This makes retrieval more interpretable.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776139638,
+  "created": 1776784555,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 138,
+    "completion_tokens": 111,
     "prompt_tokens": 761,
-    "total_tokens": 899,
+    "total_tokens": 872,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-5b6f8d8d-504a-946a-ba53-c0ce84cea147",
+  "id": "chatcmpl-188f41c9-3063-99e9-99cc-57415fa25143",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"concept\",\n      \"canonical_text\": \"evidence is textual justification for relation or unit\",\n      \"label\": \"Evidence\",\n      \"description\": \"Evidence serves as a textual justification for a relation or unit.\",\n      \"source_span\": \"0-42\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"concept\",\n      \"canonical_text\": \"provenance records source of evidence\",\n      \"label\": \"Provenance\",\n      \"description\": \"Provenance is the record that stores where the evidence came from.\",\n      \"source_span\": \"43-87\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"evidence and provenance should remain distinct\",\n      \"label\": \"Distinct Concepts\",\n      \"description\": \"The terms evidence and provenance, though close, should remain distinct.\",\n      \"source_span\": \"88-136\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"concept\",\n      \"canonical_text\": \"evidence is textual justification for relation or unit\",\n      \"label\": \"Evidence\",\n      \"description\": \"Evidence serves as a textual justification for a relation or unit.\",\n      \"source_span\": \"0-36\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"concept\",\n      \"canonical_text\": \"provenance is record storing evidence origin\",\n      \"label\": \"Provenance\",\n      \"description\": \"Provenance is the record that stores where the evidence came from.\",\n      \"source_span\": \"37-80\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"evidence and provenance should remain distinct\",\n      \"label\": \"Distinct Terms\",\n      \"description\": \"Although the terms 'evidence' and 'provenance' are close, they should remain distinct.\",\n      \"source_span\": \"81-125\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,19 +16,19 @@
       }
     }
   ],
-  "created": 1776140388,
+  "created": 1776785262,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 232,
+    "completion_tokens": 240,
     "prompt_tokens": 1366,
-    "total_tokens": 1598,
+    "total_tokens": 1606,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,
-      "cached_tokens": 1024
+      "cached_tokens": 0
     }
   }
 }

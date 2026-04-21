@@ -12,8 +12,8 @@
       "target": "u2"
     },
     {
-      "evidence": "In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone. The wiki remains anchored to evidence through that arrangement.",
-      "relation_type": "causes",
+      "evidence": "pages are assembled from clusters of propositions instead of being derived from raw passages alone. The wiki remains anchored to evidence through that arrangement.",
+      "relation_type": "supports",
       "source": "u2",
       "target": "u3"
     }
@@ -21,25 +21,25 @@
   "multigraph": false,
   "nodes": [
     {
-      "canonical_text": "graph drives incremental wiki authoring",
-      "description": "Incremental wiki authoring can be driven by a graph whose units have already been validated and connected.",
+      "canonical_text": "incremental wiki authoring driven by validated graph units",
+      "description": "A method for incremental wiki authoring that uses a graph with already validated and connected units.",
       "id": "u1",
-      "label": "Graph-driven Wiki Authoring",
+      "label": "Incremental Wiki Authoring Method",
       "unit_type": "method"
     },
     {
-      "canonical_text": "arrangement anchors wiki to evidence",
-      "description": "The wiki remains anchored to evidence through that arrangement.",
-      "id": "u3",
-      "label": "Wiki Anchored to Evidence",
-      "unit_type": "claim"
+      "canonical_text": "pages assembled from clusters of propositions",
+      "description": "In the described setting, pages are constructed from clusters of propositions rather than being derived from raw passages alone.",
+      "id": "u2",
+      "label": "Page Assembly Observation",
+      "unit_type": "observation"
     },
     {
-      "canonical_text": "pages assemble from proposition clusters",
-      "description": "In that setting, pages are assembled from clusters of propositions instead of being derived from raw passages alone.",
-      "id": "u2",
-      "label": "Page Assembly from Propositions",
-      "unit_type": "observation"
+      "canonical_text": "wiki remains anchored to evidence through arrangement",
+      "description": "The wiki maintains its connection to evidence due to the arrangement of using validated graph units and proposition clusters.",
+      "id": "u3",
+      "label": "Wiki Anchoring Claim",
+      "unit_type": "claim"
     }
   ]
 }

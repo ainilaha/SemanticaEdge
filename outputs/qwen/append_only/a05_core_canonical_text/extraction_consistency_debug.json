@@ -16,8 +16,8 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "stable canonical text reduces accidental node fragmentation",
-      "original_canonical_text": "stable canonical text reduces accidental node fragmentation",
+      "normalized_canonical_text": "canonical text reduces accidental node fragmentation",
+      "original_canonical_text": "canonical text reduces accidental node fragmentation",
       "reason": "unique_unit",
       "unit_id": "u3"
     },

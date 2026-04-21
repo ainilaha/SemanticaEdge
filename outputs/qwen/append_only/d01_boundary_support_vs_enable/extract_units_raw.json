@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-13080a92-012a-91fb-a0ed-dfcccf6cb605",
+  "id": "chatcmpl-06ac0a09-69d7-940b-a797-a4fe89d2b264",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"typed edges support retrieval in semantic graph\",\n      \"label\": \"Typed Edges Support Retrieval\",\n      \"description\": \"Typed edges can support retrieval in a semantic graph.\",\n      \"source_span\": \"0-47\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"typed edges enable retrieval workflows in some systems\",\n      \"label\": \"Typed Edges Enable Workflows\",\n      \"description\": \"In some systems, typed edges also enable retrieval workflows.\",\n      \"source_span\": \"50-98\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"two statements are close but not always identical\",\n      \"label\": \"Statements Not Always Identical\",\n      \"description\": \"The two statements are close, but they are not always identical.\",\n      \"source_span\": \"100-149\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"typed edges support retrieval in semantic graph\",\n      \"label\": \"Typed Edges Support Retrieval\",\n      \"description\": \"Typed edges can support retrieval in a semantic graph.\",\n      \"source_span\": \"0-45\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"typed edges enable retrieval workflows in some systems\",\n      \"label\": \"Typed Edges Enable Workflows\",\n      \"description\": \"In some systems, typed edges also enable retrieval workflows.\",\n      \"source_span\": \"47-98\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"two statements are close but not always identical\",\n      \"label\": \"Statements Comparison\",\n      \"description\": \"The two statements are close, but they are not always identical.\",\n      \"source_span\": \"100-156\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776140301,
+  "created": 1776785164,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 237,
+    "completion_tokens": 234,
     "prompt_tokens": 1364,
-    "total_tokens": 1601,
+    "total_tokens": 1598,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

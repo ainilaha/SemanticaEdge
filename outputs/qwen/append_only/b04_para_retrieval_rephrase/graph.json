@@ -12,7 +12,7 @@
       "target": "u2"
     },
     {
-      "evidence": "a query can move along semantically specified connections. The result is a representation whose behavior is easier to explain.",
+      "evidence": "Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections. The result is a representation whose behavior is easier to explain.",
       "relation_type": "causes",
       "source": "u2",
       "target": "u3"
@@ -25,13 +25,13 @@
       "description": "Graph-based retrieval becomes more dependable once relations are typed.",
       "id": "u1",
       "label": "Typed Relations Improve Retrieval",
-      "unit_type": "claim"
+      "unit_type": "observation"
     },
     {
       "canonical_text": "query moves along semantically specified connections",
       "description": "Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections.",
       "id": "u2",
-      "label": "Query with Semantic Connections",
+      "label": "Query Uses Semantic Connections",
       "unit_type": "method"
     },
     {

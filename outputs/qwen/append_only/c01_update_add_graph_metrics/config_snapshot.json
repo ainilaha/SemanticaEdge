@@ -10,12 +10,12 @@
   "max_retries": 2,
   "merge_mode": "append_only",
   "model_name": "qwen-max",
-  "output_namespace": "qwen/runs/append_only",
+  "output_namespace": "qwen/append_only",
   "output_root": "outputs",
   "prompt_mode": "full",
   "repeat": 2,
   "repeat_index": 2,
-  "run_output_dir": "outputs/qwen/runs/append_only",
+  "run_output_dir": "outputs/qwen/append_only",
   "temperature": 0.0,
-  "timeout_seconds": 180
+  "timeout_seconds": 600
 }

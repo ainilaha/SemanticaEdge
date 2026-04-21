@@ -2,7 +2,7 @@
   "links": [
     {
       "evidence": "A canonical semantic substrate stores normalized propositions as stable graph nodes. Separate provenance records keep document-level evidence outside the canonical node layer.",
-      "relation_type": "related_to",
+      "relation_type": "enables",
       "source_unit_id": "u1",
       "target_unit_id": "u2"
     },

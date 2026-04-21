@@ -1,19 +1,19 @@
 {
   "links": [
     {
-      "evidence": "Before any graph artifact is emitted, structural checking has to occur: identifiers must be well formed, links must point to valid units, and relation labels must be allowed.",
+      "evidence": "Before any graph artifact is emitted, structural checking has to occur: identifiers must be well formed",
       "relation_type": "describes",
       "source_unit_id": "1",
       "target_unit_id": "2"
     },
     {
-      "evidence": "Before any graph artifact is emitted, structural checking has to occur: identifiers must be well formed, links must point to valid units, and relation labels must be allowed.",
+      "evidence": "Before any graph artifact is emitted, structural checking has to occur: links must point to valid units",
       "relation_type": "describes",
       "source_unit_id": "1",
       "target_unit_id": "3"
     },
     {
-      "evidence": "Before any graph artifact is emitted, structural checking has to occur: identifiers must be well formed, links must point to valid units, and relation labels must be allowed.",
+      "evidence": "Before any graph artifact is emitted, structural checking has to occur: and relation labels must be allowed",
       "relation_type": "describes",
       "source_unit_id": "1",
       "target_unit_id": "4"

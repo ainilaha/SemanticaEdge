@@ -8,7 +8,7 @@
     },
     {
       "evidence": "Saving configuration snapshots with outputs supports reproducibility. This adds audit value without changing graph semantics.",
-      "relation_type": "supports",
+      "relation_type": "causes",
       "source_unit_id": "u2",
       "target_unit_id": "u3"
     }

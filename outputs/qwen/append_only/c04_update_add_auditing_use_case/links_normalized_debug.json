@@ -1,13 +1,13 @@
 {
   "links": [
     {
-      "evidence": "Explicit relation types improve retrieval from a semantic graph. ... Auditing and retrieval can reuse the same graph structure.",
-      "relation_type": "enables",
+      "evidence": "The same typed edges also support auditing because the reason for traversal is explicit.",
+      "relation_type": "related_to",
       "source_unit_id": "u1",
-      "target_unit_id": "u3"
+      "target_unit_id": "u2"
     },
     {
-      "evidence": "The same typed edges also support auditing because the reason for traversal is explicit. ... Auditing and retrieval can reuse the same graph structure.",
+      "evidence": "Auditing and retrieval can reuse the same graph structure.",
       "relation_type": "supports",
       "source_unit_id": "u2",
       "target_unit_id": "u3"

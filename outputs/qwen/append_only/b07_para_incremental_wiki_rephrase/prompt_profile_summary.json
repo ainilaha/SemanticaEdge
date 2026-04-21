@@ -1,15 +1,15 @@
 {
   "aggregate": {
-    "mean_latency_sec_per_call": 12.795136,
-    "mean_prompt_tokens_est_per_call": 1217.5,
-    "mean_response_tokens_est_per_call": 211.0,
+    "mean_latency_sec_per_call": 11.681222,
+    "mean_prompt_tokens_est_per_call": 1262.0,
+    "mean_response_tokens_est_per_call": 253.0,
     "total_api_calls": 2,
-    "total_latency_sec": 25.590271,
-    "total_prompt_chars": 9740,
-    "total_prompt_tokens_est": 2435,
+    "total_latency_sec": 23.362444,
+    "total_prompt_chars": 10094,
+    "total_prompt_tokens_est": 2524,
     "total_repair_calls": 0,
-    "total_response_chars": 1683,
-    "total_response_tokens_est": 422
+    "total_response_chars": 2022,
+    "total_response_tokens_est": 506
   },
   "document_id": "b07_para_incremental_wiki_rephrase",
   "token_estimation_method": "approx_chars_div_4"

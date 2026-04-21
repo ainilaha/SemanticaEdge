@@ -2,33 +2,33 @@
   "units": [
     {
       "canonical_text": "linked semantic units support incremental wiki construction",
-      "description": "The use of linked semantic units facilitates the incremental building of a wiki.",
-      "label": "Linked Semantic Units Support Wiki Construction",
+      "description": "Linked semantic units facilitate the process of building a wiki incrementally.",
+      "label": "Incremental Wiki Construction",
       "source_span": "0-46",
       "unit_id": "u1",
-      "unit_type": "claim"
+      "unit_type": "method"
     },
     {
       "canonical_text": "reused node gains new provenance",
-      "description": "When a node is reused, it may acquire new provenance information.",
-      "label": "Reused Node Gains New Provenance",
-      "source_span": "50-80",
+      "description": "A reused node in the system acquires new provenance information.",
+      "label": "Node Provenance Update",
+      "source_span": "53-80",
       "unit_id": "u2",
       "unit_type": "observation"
     },
     {
       "canonical_text": "wiki page may need refresh when node gains new provenance",
-      "description": "A wiki page might require an update if the corresponding node acquires new provenance.",
-      "label": "Wiki Page Refresh on Provenance Update",
-      "source_span": "82-129",
+      "description": "The corresponding wiki page might require a refresh if a reused node gains new provenance.",
+      "label": "Wiki Page Refresh Requirement",
+      "source_span": "81-127",
       "unit_id": "u3",
       "unit_type": "claim"
     },
     {
       "canonical_text": "provenance updates matter even when canonical structure stays unchanged",
-      "description": "Updates to provenance are significant even if the canonical structure remains the same.",
-      "label": "Provenance Updates Matter Regardless of Structure",
-      "source_span": "131-200",
+      "description": "Provenance updates are significant even if the canonical structure remains the same.",
+      "label": "Importance of Provenance Updates",
+      "source_span": "129-184",
       "unit_id": "u4",
       "unit_type": "claim"
     }

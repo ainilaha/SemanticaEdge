@@ -4,13 +4,13 @@
     "new_nodes_added": 3,
     "new_provenance_records": 2,
     "reused_nodes": 0,
-    "total_edges": 79,
-    "total_nodes": 127
+    "total_edges": 213,
+    "total_nodes": 332
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g125",
+      "assigned_global_node_id": "g330",
       "canonical_text": "evidence remains attached to provenance records",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -18,16 +18,16 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g126",
-      "canonical_text": "canonical relation supported by multiple documents",
+      "assigned_global_node_id": "g331",
+      "canonical_text": "provenance preserves trace without duplicating semantic structure",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
       "node_action": "newly_added",
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g127",
-      "canonical_text": "provenance preserves trace without duplicating semantic structure",
+      "assigned_global_node_id": "g332",
+      "canonical_text": "canonical relation supported by multiple documents",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
       "node_action": "newly_added",

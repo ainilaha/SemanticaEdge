@@ -16,8 +16,8 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "review becomes easier with direct contradiction modeling",
-      "original_canonical_text": "review becomes easier with direct contradiction modeling",
+      "normalized_canonical_text": "review becomes easier once contradiction is modeled directly",
+      "original_canonical_text": "review becomes easier once contradiction is modeled directly",
       "reason": "unique_unit",
       "unit_id": "unit_3"
     },

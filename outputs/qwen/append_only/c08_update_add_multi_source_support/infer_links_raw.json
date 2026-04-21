@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-ebace1cf-9a81-9b02-be5f-d612b4e465a1",
+  "id": "chatcmpl-93029965-bffa-9f58-bdb8-52ebba82d07f",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"1\",\n      \"target_unit_id\": \"2\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"Evidence should remain attached to provenance records rather than canonical edges. A canonical relation may accumulate support from multiple sources over time.\"\n    },\n    {\n      \"source_unit_id\": \"2\",\n      \"target_unit_id\": \"3\",\n      \"relation_type\": \"causes\",\n      \"evidence\": \"A canonical relation may accumulate support from multiple sources over time. Multi-source support strengthens confidence without adding duplicate edges.\"\n    }\n  ]\n}",
+        "content": "{\n  \"links\": [\n    {\n      \"source_unit_id\": \"u1\",\n      \"target_unit_id\": \"u2\",\n      \"relation_type\": \"enables\",\n      \"evidence\": \"Evidence should remain attached to provenance records rather than canonical edges. A canonical relation may accumulate support from multiple sources over time.\"\n    },\n    {\n      \"source_unit_id\": \"u2\",\n      \"target_unit_id\": \"u3\",\n      \"relation_type\": \"causes\",\n      \"evidence\": \"A canonical relation may accumulate support from multiple sources over time. Multi-source support strengthens confidence without adding duplicate edges.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,15 +16,15 @@
       }
     }
   ],
-  "created": 1776139323,
+  "created": 1776785149,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 130,
-    "prompt_tokens": 739,
-    "total_tokens": 869,
+    "completion_tokens": 134,
+    "prompt_tokens": 740,
+    "total_tokens": 874,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,

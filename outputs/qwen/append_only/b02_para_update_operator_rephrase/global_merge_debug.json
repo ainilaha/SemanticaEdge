@@ -4,13 +4,13 @@
     "new_nodes_added": 5,
     "new_provenance_records": 4,
     "reused_nodes": 0,
-    "total_edges": 85,
-    "total_nodes": 136
+    "total_edges": 219,
+    "total_nodes": 340
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g132",
+      "assigned_global_node_id": "g336",
       "canonical_text": "accepted update leaves provenance trace",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -18,15 +18,15 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g133",
-      "canonical_text": "match and retain material in canonical form",
+      "assigned_global_node_id": "g337",
+      "canonical_text": "material in canonical form matched and retained",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
       "node_action": "newly_added",
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g134",
+      "assigned_global_node_id": "g338",
       "canonical_text": "substrate not rebuilt from nothing",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -34,7 +34,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g135",
+      "assigned_global_node_id": "g339",
       "canonical_text": "document introduced through U(G, D)",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -42,7 +42,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g136",
+      "assigned_global_node_id": "g340",
       "canonical_text": "novel meaning warrants additional structure",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,

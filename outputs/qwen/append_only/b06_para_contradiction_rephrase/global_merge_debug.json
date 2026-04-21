@@ -4,13 +4,13 @@
     "new_nodes_added": 3,
     "new_provenance_records": 2,
     "reused_nodes": 0,
-    "total_edges": 95,
-    "total_nodes": 151
+    "total_edges": 229,
+    "total_nodes": 355
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g149",
+      "assigned_global_node_id": "g353",
       "canonical_text": "graph encodes conflict overtly",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -18,15 +18,15 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g150",
-      "canonical_text": "review becomes easier with direct contradiction modeling",
+      "assigned_global_node_id": "g354",
+      "canonical_text": "review becomes easier once contradiction is modeled directly",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
       "node_action": "newly_added",
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g151",
+      "assigned_global_node_id": "g355",
       "canonical_text": "explicit representation is more auditable",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,

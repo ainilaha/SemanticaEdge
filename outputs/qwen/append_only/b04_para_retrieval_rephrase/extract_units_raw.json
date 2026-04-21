@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-85b8379b-d21a-9700-834c-cb2d6f6f0f73",
+  "id": "chatcmpl-16658469-deb7-9800-87dc-fc55f22618d8",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"typed relations improve graph-based retrieval dependability\",\n      \"label\": \"Typed Relations Improve Retrieval\",\n      \"description\": \"Graph-based retrieval becomes more dependable once relations are typed.\",\n      \"source_span\": \"Graph-based retrieval becomes more dependable once relations are typed.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"query moves along semantically specified connections\",\n      \"label\": \"Query with Semantic Connections\",\n      \"description\": \"Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections.\",\n      \"source_span\": \"Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"representation behavior is easier to explain\",\n      \"label\": \"Easier to Explain Representation\",\n      \"description\": \"The result is a representation whose behavior is easier to explain.\",\n      \"source_span\": \"The result is a representation whose behavior is easier to explain.\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"typed relations improve graph-based retrieval dependability\",\n      \"label\": \"Typed Relations Improve Retrieval\",\n      \"description\": \"Graph-based retrieval becomes more dependable once relations are typed.\",\n      \"source_span\": \"Graph-based retrieval becomes more dependable once relations are typed.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"query moves along semantically specified connections\",\n      \"label\": \"Query Uses Semantic Connections\",\n      \"description\": \"Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections.\",\n      \"source_span\": \"Instead of drawing units together merely because they appeared near each other in text, a query can move along semantically specified connections.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"representation behavior is easier to explain\",\n      \"label\": \"Easier to Explain Representation\",\n      \"description\": \"The result is a representation whose behavior is easier to explain.\",\n      \"source_span\": \"The result is a representation whose behavior is easier to explain.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,7 +16,7 @@
       }
     }
   ],
-  "created": 1776139872,
+  "created": 1776784804,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,

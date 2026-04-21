@@ -1,16 +1,16 @@
 {
   "append_only_update": {
-    "new_edges_added": 3,
+    "new_edges_added": 2,
     "new_nodes_added": 3,
-    "new_provenance_records": 3,
+    "new_provenance_records": 2,
     "reused_nodes": 0,
-    "total_edges": 116,
-    "total_nodes": 183
+    "total_edges": 252,
+    "total_nodes": 390
   },
   "merge_mode": "append_only",
   "units": [
     {
-      "assigned_global_node_id": "g181",
+      "assigned_global_node_id": "g388",
       "canonical_text": "typed edges support retrieval in semantic graph",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -18,7 +18,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g182",
+      "assigned_global_node_id": "g389",
       "canonical_text": "two statements are close but not always identical",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,
@@ -26,7 +26,7 @@
       "normalized_canonical_text": null
     },
     {
-      "assigned_global_node_id": "g183",
+      "assigned_global_node_id": "g390",
       "canonical_text": "typed edges enable retrieval workflows in some systems",
       "matched_canonical_node_id": null,
       "matched_global_node_id": null,

@@ -1,12 +1,12 @@
 {
-  "id": "chatcmpl-2d4ed1fb-f99b-9799-94f6-894900ffb592",
+  "id": "chatcmpl-73b763da-f3c9-90eb-ad86-2663158557ee",
   "choices": [
     {
       "finish_reason": "stop",
       "index": 0,
       "logprobs": null,
       "message": {
-        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"contradictions between units should be represented explicitly\",\n      \"label\": \"Explicit Representation of Contradictions\",\n      \"description\": \"The text states that contradictions between semantic units should be made explicit.\",\n      \"source_span\": \"Contradictions between units should be represented explicitly.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"review tools prioritize explicit contradiction edges for human inspection\",\n      \"label\": \"Prioritization in Review Tools\",\n      \"description\": \"Review tools can focus on highlighting and prioritizing the explicit contradiction edges for human review.\",\n      \"source_span\": \"Review tools can prioritize explicit contradiction edges for human inspection.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"prioritization adds new workflow on top of canonical relation\",\n      \"label\": \"New Workflow Addition\",\n      \"description\": \"The prioritization of explicit contradiction edges introduces a new workflow that builds upon the existing canonical relation.\",\n      \"source_span\": \"This adds a new workflow on top of the same canonical relation.\"\n    }\n  ]\n}",
+        "content": "{\n  \"units\": [\n    {\n      \"unit_id\": \"u1\",\n      \"unit_type\": \"claim\",\n      \"canonical_text\": \"contradictions between units should be represented explicitly\",\n      \"label\": \"Explicit Representation of Contradictions\",\n      \"description\": \"The text states that contradictions between units should be clearly and explicitly represented.\",\n      \"source_span\": \"Contradictions between units should be represented explicitly.\"\n    },\n    {\n      \"unit_id\": \"u2\",\n      \"unit_type\": \"method\",\n      \"canonical_text\": \"review tools prioritize explicit contradiction edges for human inspection\",\n      \"label\": \"Prioritization of Contradiction Edges\",\n      \"description\": \"Review tools can prioritize the explicit contradiction edges for human inspection, enhancing the review process.\",\n      \"source_span\": \"Review tools can prioritize explicit contradiction edges for human inspection.\"\n    },\n    {\n      \"unit_id\": \"u3\",\n      \"unit_type\": \"observation\",\n      \"canonical_text\": \"prioritizing contradiction edges adds new workflow on canonical relation\",\n      \"label\": \"New Workflow Addition\",\n      \"description\": \"The prioritization of contradiction edges adds a new workflow on top of the existing canonical relation.\",\n      \"source_span\": \"This adds a new workflow on top of the same canonical relation.\"\n    }\n  ]\n}",
         "refusal": null,
         "role": "assistant",
         "annotations": null,
@@ -16,19 +16,19 @@
       }
     }
   ],
-  "created": 1776140121,
+  "created": 1776785087,
   "model": "qwen-max",
   "object": "chat.completion",
   "service_tier": null,
   "system_fingerprint": null,
   "usage": {
-    "completion_tokens": 271,
+    "completion_tokens": 274,
     "prompt_tokens": 1364,
-    "total_tokens": 1635,
+    "total_tokens": 1638,
     "completion_tokens_details": null,
     "prompt_tokens_details": {
       "audio_tokens": null,
-      "cached_tokens": 1024
+      "cached_tokens": 0
     }
   }
 }

@@ -11,14 +11,6 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "structural checking occurs before graph artifact emission",
-      "original_canonical_text": "structural checking occurs before graph artifact emission",
-      "reason": "unique_unit",
-      "unit_id": "1"
-    },
-    {
-      "action": "kept",
-      "merged_into_unit_id": null,
       "normalized_canonical_text": "relation labels must be allowed",
       "original_canonical_text": "relation labels must be allowed",
       "reason": "unique_unit",
@@ -27,18 +19,18 @@
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "stop failures upstream avoids contamination by invalid edges",
-      "original_canonical_text": "stop failures upstream avoids contamination by invalid edges",
+      "normalized_canonical_text": "structural checking occurs before graph artifact emission",
+      "original_canonical_text": "structural checking occurs before graph artifact emission",
       "reason": "unique_unit",
-      "unit_id": "5"
+      "unit_id": "1"
     },
     {
       "action": "kept",
       "merged_into_unit_id": null,
-      "normalized_canonical_text": "operational stability follows from constraint",
-      "original_canonical_text": "operational stability follows from constraint",
+      "normalized_canonical_text": "stop failures upstream avoids contamination by invalid edges",
+      "original_canonical_text": "stop failures upstream avoids contamination by invalid edges",
       "reason": "unique_unit",
-      "unit_id": "6"
+      "unit_id": "5"
     },
     {
       "action": "kept",
@@ -55,6 +47,14 @@
       "original_canonical_text": "links must point to valid units",
       "reason": "unique_unit",
       "unit_id": "3"
+    },
+    {
+      "action": "kept",
+      "merged_into_unit_id": null,
+      "normalized_canonical_text": "operational stability follows from constraint",
+      "original_canonical_text": "operational stability follows from constraint",
+      "reason": "unique_unit",
+      "unit_id": "6"
     }
   ]
 }

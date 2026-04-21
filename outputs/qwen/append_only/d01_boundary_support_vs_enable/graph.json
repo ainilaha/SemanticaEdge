@@ -6,19 +6,13 @@
   },
   "links": [
     {
-      "evidence": "Both statements discuss the role of typed edges in retrieval, indicating a topical relationship.",
-      "relation_type": "related_to",
-      "source": "u1",
-      "target": "u2"
-    },
-    {
-      "evidence": "The statement about typed edges supporting retrieval is one of the two statements being compared for similarity and difference.",
+      "evidence": "Unit 'u3' explicitly compares the two statements, one of which is described by unit 'u1'.",
       "relation_type": "describes",
       "source": "u1",
       "target": "u3"
     },
     {
-      "evidence": "The statement about typed edges enabling workflows is the other statement being compared for similarity and difference.",
+      "evidence": "Unit 'u3' explicitly compares the two statements, one of which is described by unit 'u2'.",
       "relation_type": "describes",
       "source": "u2",
       "target": "u3"
@@ -37,7 +31,7 @@
       "canonical_text": "two statements are close but not always identical",
       "description": "The two statements are close, but they are not always identical.",
       "id": "u3",
-      "label": "Statements Not Always Identical",
+      "label": "Statements Comparison",
       "unit_type": "claim"
     },
     {

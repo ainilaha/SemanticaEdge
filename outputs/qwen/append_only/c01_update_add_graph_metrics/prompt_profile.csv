@@ -1,3 +1,3 @@
 document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-c01_update_add_graph_metrics,extraction,qwen,6579,1645,1004,251,18.749828,True,0,
-c01_update_add_graph_metrics,linking,qwen,2997,750,539,135,6.66411,True,0,
+c01_update_add_graph_metrics,extraction,qwen,6579,1645,1003,251,12.656692,True,0,
+c01_update_add_graph_metrics,linking,qwen,2996,749,539,135,11.31066,True,0,

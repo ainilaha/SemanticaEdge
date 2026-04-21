@@ -1,15 +1,15 @@
 {
   "aggregate": {
-    "mean_latency_sec_per_call": 18.574607,
-    "mean_prompt_tokens_est_per_call": 1264.0,
-    "mean_response_tokens_est_per_call": 290.0,
+    "mean_latency_sec_per_call": 14.540669,
+    "mean_prompt_tokens_est_per_call": 1263.5,
+    "mean_response_tokens_est_per_call": 287.0,
     "total_api_calls": 2,
-    "total_latency_sec": 37.149214,
-    "total_prompt_chars": 10108,
-    "total_prompt_tokens_est": 2528,
+    "total_latency_sec": 29.081339,
+    "total_prompt_chars": 10102,
+    "total_prompt_tokens_est": 2527,
     "total_repair_calls": 0,
-    "total_response_chars": 2315,
-    "total_response_tokens_est": 580
+    "total_response_chars": 2294,
+    "total_response_tokens_est": 574
   },
   "document_id": "b08_para_provenance_rephrase",
   "token_estimation_method": "approx_chars_div_4"
