@@ -37,8 +37,19 @@ GROUP_LABELS = {
     "boundary": "Boundary",
 }
 FIGURE_SIZE = (5, 4)
+PANEL_FIGURE_SIZE = (9, 3.2)
 HATCHES = ["//", "\\\\", "..", "xx", "--"]
 MARKERS = ["o", "s", "^"]
+LINESTYLES = {
+    "canonical_full": "-",
+    "canonical_weak": "--",
+    "append_only": ":",
+}
+MODEL_PANEL_LABELS = {
+    "gpt-4o": "(a) GPT-4o",
+    "gpt-5.2": "(b) GPT-5.2",
+    "qwen-max": "(c) Qwen-max",
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -90,6 +101,7 @@ def main() -> int:
         _plot_reuse_ratio(metrics, output_dir),
         _plot_node_savings(metrics, output_dir),
         _plot_group_reuse(group_rows, output_dir),
+        _plot_node_growth_panels(summaries, output_dir),
     ]
 
     print("generated_cross_model_figures:")
@@ -343,6 +355,115 @@ def _plot_group_reuse(rows: list[dict[str, object]], output_dir: Path) -> Path:
     ax.legend(fontsize=8, ncol=1, frameon=True)
     _save(fig, path)
     return path
+
+
+def _plot_node_growth_panels(
+    summaries: list[tuple[str, str, dict[str, object], Path]],
+    output_dir: Path,
+) -> Path:
+    """Plot cumulative node growth for each model with one panel per model."""
+    path = output_dir / "cross_model_node_growth_panels.pdf"
+    models = _ordered_models([model for model, _condition, _summary, _path in summaries])
+    series = {(model, condition): _extract_node_series(condition, summary) for model, condition, summary, _path in summaries}
+    max_steps = max((len(values) for values in series.values()), default=0)
+    if max_steps == 0:
+        raise SystemExit("Cannot plot node growth panels: all summaries are empty.")
+
+    fig, axes = plt.subplots(
+        nrows=1,
+        ncols=len(models),
+        figsize=PANEL_FIGURE_SIZE,
+        sharey=True,
+    )
+    if len(models) == 1:
+        axes = [axes]  # type: ignore[list-item]
+
+    for axis_index, (ax, model) in enumerate(zip(axes, models, strict=True)):
+        for condition_index, condition in enumerate(CONDITIONS):
+            values = series[(model, condition)]
+            steps = list(range(1, len(values) + 1))
+            ax.plot(
+                steps,
+                values,
+                label=CONDITION_LABELS[condition],
+                linestyle=LINESTYLES[condition],
+                marker=MARKERS[condition_index % len(MARKERS)],
+                markevery=5,
+                linewidth=1.5,
+                markersize=4,
+            )
+        ax.text(
+            0.02,
+            0.88,
+            MODEL_PANEL_LABELS.get(model, model),
+            transform=ax.transAxes,
+            fontsize=10,
+            fontweight="bold",
+            ha="left",
+            va="top",
+        )
+        if axis_index == 0:
+            ax.set_ylabel("Cumulative Nodes")
+        else:
+            ax.set_ylabel("")
+            ax.tick_params(labelleft=False)
+        ax.set_xlim(1, max_steps)
+        _style_axis(ax)
+
+    tick_step = 5
+    ticks = list(range(1, max_steps + 1, tick_step))
+    if max_steps not in ticks:
+        ticks.append(max_steps)
+    for ax in axes:
+        ax.set_xticks(ticks)
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        ncol=3,
+        fontsize=8,
+        frameon=True,
+        bbox_to_anchor=(0.5, 0.995),
+    )
+    fig.supxlabel("Processing Step", fontsize=11)
+    fig.tight_layout(rect=(0, 0.03, 1, 0.9))
+    fig.savefig(path, format="pdf")
+    plt.close(fig)
+    return path
+
+
+def _extract_node_series(condition: str, summary: dict[str, object]) -> list[int]:
+    """Extract cumulative node totals, carrying forward the last value on failed steps."""
+    docs = summary.get("documents")
+    if not isinstance(docs, list):
+        raise SystemExit("Summary is missing a valid documents list.")
+    field = "append_only_total_nodes" if condition == "append_only" else "canonical_total_nodes"
+    increment_field = "append_only_new_nodes_added" if condition == "append_only" else "canonical_new_nodes_added"
+    values: list[int] = []
+    running_total = 0
+    for doc in docs:
+        if not isinstance(doc, dict):
+            raise SystemExit("Summary documents must be objects.")
+        total_value = doc.get(field)
+        if total_value is not None:
+            running_total = int(total_value)
+        else:
+            increment_value = doc.get(increment_field)
+            if increment_value is not None:
+                running_total += int(increment_value)
+        values.append(running_total)
+    return values
+
+
+def _ordered_models(models: list[str]) -> list[str]:
+    """Return a stable paper-oriented model order while preserving unknown models."""
+    preferred = ["gpt-4o", "gpt-5.2", "qwen-max"]
+    unique = list(dict.fromkeys(models))
+    ordered = [model for model in preferred if model in unique]
+    ordered.extend(model for model in unique if model not in ordered)
+    return ordered
 
 
 def _grouped_condition_bars(ax: plt.Axes, metrics: list[RunMetrics], *, value_getter, ylabel: str) -> None:

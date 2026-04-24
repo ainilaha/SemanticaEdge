@@ -235,10 +235,40 @@ python3 scripts/plot_cross_model_results.py \
   --output-dir outputs/figures/cross_model
 ```
 
+Generate the cross-model Table 1:
+
+```bash
+python3 scripts/make_table1.py \
+  --models qwen-max gpt-4o gpt-5.2 \
+  --output-root outputs \
+  --output-dir outputs/figures/main
+```
+
+If a model run contains failed document records and you intentionally want a partial table, use:
+
+```bash
+python3 scripts/make_table1.py \
+  --models qwen-max gpt-4o gpt-5.2 \
+  --output-root outputs \
+  --output-dir outputs/figures/main \
+  --allow-failed-records
+```
+
 The main-paper figure set is:
 - `outputs/figures/main/nodes_full_vs_weak_vs_append.pdf`
 - `outputs/figures/main/group_reuse_full_vs_weak_vs_append.pdf`
 - `outputs/figures/main/node_savings_full_vs_weak.pdf`
+
+Cross-model figures are written under:
+- `outputs/figures/cross_model/cross_model_final_nodes.pdf`
+- `outputs/figures/cross_model/cross_model_reuse_ratio.pdf`
+- `outputs/figures/cross_model/cross_model_node_savings_vs_append.pdf`
+- `outputs/figures/cross_model/cross_model_group_reuse_full.pdf`
+- `outputs/figures/cross_model/cross_model_node_growth_panels.pdf`
+
+Table 1 outputs are:
+- `outputs/figures/main/table1_cross_model_summary.csv`
+- `outputs/figures/main/table1_cross_model_summary.tex`
 
 ## Experiment Outputs
 
