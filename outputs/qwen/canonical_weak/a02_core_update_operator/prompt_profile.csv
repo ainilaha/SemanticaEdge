@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-a02_core_update_operator,extraction,qwen,6598,1650,1264,316,22.340655,True,0,
-a02_core_update_operator,linking,qwen,3230,808,642,161,14.939799,True,0,

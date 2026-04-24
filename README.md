@@ -9,10 +9,10 @@ semantica-edge/
 ├── configs/             # experiment configuration
 ├── data/                # raw samples, controlled corpus, and benchmark data
 ├── docs/                # architecture, artifact, and experiment notes
-├── outputs/             # experiment results organized by backend and run type
+├── outputs/             # experiment results organized by model and condition
 ├── scripts/             # CLI entrypoints for runs, comparison, inspection, and plotting
 ├── src/
-│   ├── backends/        # provider-specific adapters, including Qwen and mock GPT
+│   ├── backends/        # provider-specific adapters, including Qwen and GPT
 │   ├── extraction/      # semantic-unit extraction and post-processing
 │   ├── linking/         # relation inference, normalization, validation, and repair
 │   ├── document_graph/  # per-document graph construction and export
@@ -45,10 +45,10 @@ Architecture details:
 
 ## Current Status
 
-- Qwen is the first real backend and uses the OpenAI-compatible DashScope API.
-- GPT is still a placeholder/mock backend for local testing; it is not a completed production backend.
-- The controlled-corpus mechanism experiments currently focus on Qwen.
-- Canonical and append-only outputs are isolated by run condition.
+- Qwen uses the OpenAI-compatible DashScope API.
+- GPT uses the OpenAI Python SDK and can run through the same experiment pipeline.
+- The controlled-corpus mechanism experiments compare full canonicalization, weak canonicalization, and append-only construction.
+- Canonical, weak-canonical, append-only, and prompt-mode outputs are isolated by run condition.
 
 ## Current Experiment Modes
 
@@ -75,14 +75,16 @@ Notes:
 - `max_retries` controls bounded JSON repair attempts after malformed model output.
 - CLI flags such as `--dataset`, `--merge-mode`, `--canonicalization-mode`, and `--prompt-mode` override the relevant defaults.
 
-## Qwen Backend
+## Backend Setup
 
-Environment variables:
+Qwen environment variables:
+
 - `DASHSCOPE_API_KEY`: required for Qwen runs
+- `QWEN_MODEL`: optional model override, for example `qwen-max` or `qwen-plus`
 - `DASHSCOPE_BASE_URL`: optional region override
 - `DASHSCOPE_TIMEOUT_SECONDS`: optional request timeout override
 
-Default endpoint:
+Qwen default endpoint:
 - Beijing: `https://dashscope.aliyuncs.com/compatible-mode/v1`
 
 Other common endpoints:
@@ -90,6 +92,15 @@ Other common endpoints:
 - Singapore: `https://dashscope-intl.aliyuncs.com/compatible-mode/v1`
 
 If Qwen returns `401 Unauthorized`, check that the API key is valid and that the key belongs to the selected DashScope region.
+
+Qwen model selection priority is: explicit `--model-name`, then `QWEN_MODEL`, then `qwen-max`.
+
+GPT environment variable:
+
+- `OPENAI_API_KEY`: required for GPT runs
+- `OPENAI_MODEL`: optional model override, for example `gpt-5.2` or `gpt-4o`
+
+When `--backend gpt` is used with the default Qwen config, the backend factory uses `OPENAI_MODEL` when set and otherwise defaults to `gpt-5.2`. You can also override the model with `--model-name`.
 
 ## Quick Start
 
@@ -107,73 +118,135 @@ Set the Qwen API key:
 export DASHSCOPE_API_KEY="your-key"
 ```
 
+Optionally select a Qwen model:
+
+```bash
+export QWEN_MODEL=qwen-plus
+```
+
+Set the OpenAI API key for GPT:
+
+```bash
+export OPENAI_API_KEY="your-key"
+```
+
 Optionally select a non-default DashScope region:
 
 ```bash
 export DASHSCOPE_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 ```
 
-For longer controlled-corpus runs, use a longer timeout:
+For Qwen controlled-corpus runs, set a longer timeout before running experiments. Qwen calls can be slow enough that the default HTTP timeout may interrupt valid runs:
 
 ```bash
-export DASHSCOPE_TIMEOUT_SECONDS=300
+export DASHSCOPE_TIMEOUT_SECONDS=600
 ```
 
 ## Main Run Commands
 
-Full canonical:
+Run all core conditions for Qwen:
 
 ```bash
-python3 scripts/run_experiment.py --backend qwen --dataset controlled --repeat 2 --merge-mode canonical --canonicalization-mode full --prompt-mode full
+export QWEN_MODEL=qwen-max
+export DASHSCOPE_TIMEOUT_SECONDS=600
+python3 scripts/run_experiment.py \
+  --backend qwen \
+  --dataset controlled \
+  --repeat 2 \
+  --prompt-mode full \
+  --all-conditions
 ```
 
-Weak canonical:
+Run all core conditions for GPT:
 
 ```bash
-python3 scripts/run_experiment.py --backend qwen --dataset controlled --repeat 2 --merge-mode canonical --canonicalization-mode weak --prompt-mode full
+export OPENAI_MODEL=gpt-5.2
+python3 scripts/run_experiment.py \
+  --backend gpt \
+  --dataset controlled \
+  --repeat 2 \
+  --prompt-mode full \
+  --all-conditions
 ```
 
-Append-only baseline:
+Run one condition explicitly when debugging:
 
 ```bash
-python3 scripts/run_experiment.py --backend qwen --dataset controlled --repeat 2 --merge-mode append_only --prompt-mode full
+python3 scripts/run_experiment.py \
+  --backend qwen \
+  --dataset controlled \
+  --repeat 2 \
+  --merge-mode canonical \
+  --canonicalization-mode full \
+  --prompt-mode full
 ```
 
-Prompt-mode comparison:
+Run one explicit input file:
 
 ```bash
-python3 scripts/compare_prompt_modes.py --backend qwen --dataset controlled --limit 4 --repeat 1
+python3 scripts/run_experiment.py \
+  --backend gpt \
+  --input data/raw/samples/sample1.txt \
+  --merge-mode canonical \
+  --canonicalization-mode full \
+  --prompt-mode full
 ```
 
-Run one explicit input file when debugging:
+Compare full vs compact prompts on a small controlled subset:
 
 ```bash
-python3 scripts/run_experiment.py --backend qwen --input data/raw/samples/sample1.txt --merge-mode canonical --canonicalization-mode full --prompt-mode full
+python3 scripts/compare_prompt_modes.py \
+  --backend qwen \
+  --dataset controlled \
+  --limit 4 \
+  --repeat 1
 ```
 
-Inspect raw and assembled prompts before calling the backend:
+## Plotting
 
-```bash
-python3 scripts/inspect_prompts.py --assembled --input data/raw/samples/sample1.txt --threshold-tokens 500
-```
-
-Generate the current paper-oriented comparison figures from full, weak, and append-only summaries:
+Generate within-model structural comparison figures for Qwen:
 
 ```bash
 python3 scripts/plot_experiments.py \
-  --full-summary outputs/qwen/canonical_full/summary.json \
-  --weak-summary outputs/qwen/canonical_weak/summary.json \
-  --append-summary outputs/qwen/append_only/summary.json \
+  --full-summary outputs/qwen-max/canonical_full/summary.json \
+  --weak-summary outputs/qwen-max/canonical_weak/summary.json \
+  --append-summary outputs/qwen-max/append_only/summary.json \
   --output-dir outputs/figures
 ```
 
+Generate within-model structural comparison figures for GPT after running `--all-conditions`:
+
+```bash
+python3 scripts/plot_experiments.py \
+  --full-summary outputs/gpt-5.2/canonical_full/summary.json \
+  --weak-summary outputs/gpt-5.2/canonical_weak/summary.json \
+  --append-summary outputs/gpt-5.2/append_only/summary.json \
+  --output-dir outputs/figures
+```
+
+The plotting command writes fixed figure filenames. Use a separate `--output-dir` when you want to keep Qwen and GPT figures side by side.
+
+Generate cross-model comparison figures after all model conditions have completed:
+
+```bash
+python3 scripts/plot_cross_model_results.py \
+  --models qwen-max gpt-4o gpt-5.2 \
+  --output-root outputs \
+  --output-dir outputs/figures/cross_model
+```
+
+The main-paper figure set is:
+- `outputs/figures/main/nodes_full_vs_weak_vs_append.pdf`
+- `outputs/figures/main/group_reuse_full_vs_weak_vs_append.pdf`
+- `outputs/figures/main/node_savings_full_vs_weak.pdf`
+
 ## Experiment Outputs
 
-Run artifacts are organized by backend and condition, with derived figures written to a shared figure directory:
+Run artifacts are organized by model and condition, with derived figures written to a shared figure directory:
 
 ```text
 outputs/
-  <backend>/
+  <model_name>/
     canonical_full/
     canonical_weak/
     append_only/
@@ -186,20 +259,21 @@ outputs/
 ```
 
 Meaning:
-- `<backend>/<condition>/` contains actual experiment executions.
+- `<model_name>/<condition>/` contains actual experiment executions.
+- Model namespaces distinguish runs such as `qwen-max`, `gpt-5.2`, and `gpt-4o`.
 - `comparisons/` contains derived comparison artifacts.
 - `canonical_full/` contains canonical merge runs with full canonicalization and full prompts.
 - `canonical_weak/` contains canonical merge runs with weak canonicalization.
 - `append_only/` contains the append-only baseline with no node reuse or canonical edge deduplication.
 - `compact_prompt/` contains canonical full runs that use compact extraction/linking prompts.
 - `comparisons/prompt_mode_compare/` contains full-vs-compact prompt comparison reports.
-- `figures/main/` contains the current main-paper figures and CSV tables.
-- `figures/supplementary/` contains secondary diagnostic figures.
+- `figures/main/` contains the current structural main-paper figures and CSV tables.
+- `figures/supplementary/` contains secondary structural diagnostics.
 
-A Qwen canonical-full run writes per-document artifacts under:
+A canonical-full run writes per-document artifacts under:
 
 ```text
-outputs/qwen/canonical_full/<document_id>/
+outputs/<model_name>/canonical_full/<document_id>/
 ```
 
 Common per-document artifacts:
@@ -223,7 +297,7 @@ Common run-level artifacts:
 - `global_canonical_consolidation_debug.json`: canonical-node consolidation diagnostics, when applicable
 - `prompt_profile.csv`: per-backend-call latency and prompt/response size records
 - `prompt_profile_summary.json`: aggregate profiling metrics
-- paper-oriented figures and CSV exports are written under `outputs/figures/main/` and `outputs/figures/supplementary/`
+- structural figures and CSV exports are written under `outputs/figures/main/` and `outputs/figures/supplementary/`
 
 ## Controlled Dataset
 
@@ -260,29 +334,47 @@ Primary comparison conditions:
 - group-level behavior across core, paraphrase, update, and boundary documents
 - repeated-pass behavior from pass 1 to pass 2
 
-## Profiling and Prompt Analysis
+## Manual Audit
 
-The LLM pipeline records prompt/response profiling for backend calls:
-- `prompt_profile.csv`
-- `prompt_profile_summary.json`
-- latency per call
-- estimated prompt tokens
-- estimated response tokens
-- repair-call counts when applicable
+Manual review focuses on merge correctness.
 
-Token counts are estimates unless a tokenizer-specific counter is available; fields are named `prompt_tokens_est` and `response_tokens_est` for that reason.
-
-Inspect prompt templates and assembled prompts with:
+Generate candidate pairs:
 
 ```bash
-python3 scripts/inspect_prompts.py --assembled --input data/raw/samples/sample1.txt --threshold-tokens 500
+python3 scripts/make_manual_audit_candidates.py
 ```
 
-Compare full vs compact prompt mode on a small controlled subset with:
+Human annotation file:
+
+```text
+outputs/figures/main/manual_audit_review.csv
+```
+
+Accepted `judgment` values:
+- `merge`
+- `do_not_merge`
+
+Summarize the annotated audit:
 
 ```bash
-python3 scripts/compare_prompt_modes.py --backend qwen --dataset controlled --limit 4 --repeat 1
+python3 scripts/summarize_manual_audit.py
 ```
+
+## Active Scripts
+
+Current paper workflow scripts:
+- `scripts/run_experiment.py`: run one condition or all core conditions for one backend/model.
+- `scripts/plot_experiments.py`: generate within-model structural figures from full, weak, and append-only summaries.
+- `scripts/plot_cross_model_results.py`: generate cross-model structural figures from `qwen-max`, `gpt-4o`, and `gpt-5.2` summaries.
+- `scripts/make_table1.py`: create the structural summary table.
+- `scripts/make_manual_audit_candidates.py`: generate candidate pairs for merge-correctness review.
+- `scripts/summarize_manual_audit.py`: summarize annotated manual audit results.
+- `scripts/inspect_prompts.py`: inspect prompt size and structure before backend calls.
+- `scripts/compare_prompt_modes.py`: compare full and compact prompt modes on a controlled subset.
+- `scripts/visualize_graph.py`: visualize graph artifacts.
+- `scripts/ingest_data.py`: ingestion helper.
+
+Development-only or obsolete scripts live under `scripts/deprecated/`.
 
 ## Testing
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import shutil
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -13,7 +14,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.backends import GPTBackend, QwenBackend
+from src.backends import build_backend
 from src.canonicalization import CANONICALIZATION_MODES
 from src.pipeline import PipelineRunResult, PipelineRunner
 from src.utils import load_project_config
@@ -29,6 +30,19 @@ class ResolvedDataset:
     input_paths: list[Path]
     dataset_root: Path | None
     manifest_path: Path | None
+
+
+@dataclass(frozen=True, slots=True)
+class ExperimentCondition:
+    """One concrete merge/canonicalization condition for a batch run."""
+
+    merge_mode: str
+    canonicalization_mode: str | None
+
+    @property
+    def canonicalization_mode_or_default(self) -> str:
+        """Return the effective canonicalization mode used for output routing."""
+        return self.canonicalization_mode or "full"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -47,6 +61,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--merge-mode", choices=["canonical", "append_only"], default="canonical")
     parser.add_argument("--canonicalization-mode", choices=sorted(CANONICALIZATION_MODES), default="full")
     parser.add_argument("--prompt-mode", choices=["full", "compact"], default="full")
+    parser.add_argument("--all-conditions", action="store_true", help="Run canonical_full, canonical_weak, and append_only in one command.")
+    parser.add_argument("--model-name", default=None, help="Override the configured backend model for this run.")
     parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     parser.add_argument("--output-root", type=Path, default=None)
     return parser
@@ -58,19 +74,6 @@ def main() -> int:
     config = load_project_config(args.config)
     backend_name = args.backend or config.backend
     output_root = args.output_root or config.output_root
-    output_namespace = resolve_run_namespace(
-        backend=backend_name,
-        merge_mode=args.merge_mode,
-        canonicalization_mode=args.canonicalization_mode,
-        prompt_mode=args.prompt_mode,
-    )
-    run_output_dir = resolve_run_output_dir(
-        output_root,
-        backend=backend_name,
-        merge_mode=args.merge_mode,
-        canonicalization_mode=args.canonicalization_mode,
-        prompt_mode=args.prompt_mode,
-    )
     resolved_dataset = _resolve_dataset(args.input, config.data_root, args.all_samples, args.dataset)
     dataset_name = resolved_dataset.name
 
@@ -81,18 +84,67 @@ def main() -> int:
 
     if args.repeat < 1:
         raise SystemExit("--repeat must be at least 1.")
-    if backend_name == "qwen":
-        backend = QwenBackend(
-            model_name=config.model_name,
-            api_key_env=config.api_key_env,
-            base_url=config.base_url,
-            temperature=config.temperature,
-            max_retries=config.max_retries,
-            timeout_seconds=config.timeout_seconds,
+    conditions = _resolve_conditions(
+        all_conditions=args.all_conditions,
+        merge_mode=args.merge_mode,
+        canonicalization_mode=args.canonicalization_mode,
+    )
+    exit_code = 0
+    for condition in conditions:
+        condition_name = _condition_name(condition, prompt_mode=args.prompt_mode)
+        print(f"Running condition: {condition_name}")
+        run_failed = _run_condition(
+            backend_name=backend_name,
+            config=config,
+            output_root=output_root,
+            resolved_dataset=resolved_dataset,
+            dataset_name=dataset_name,
+            repeat=args.repeat,
+            prompt_mode=args.prompt_mode,
+            model_name=args.model_name,
+            config_path=args.config,
+            all_samples=args.all_samples,
+            dataset_arg=args.dataset,
+            condition=condition,
         )
-    else:
-        backend = GPTBackend(model_name=config.model_name)
+        exit_code = max(exit_code, 1 if run_failed else 0)
+    return exit_code
 
+
+def _run_condition(
+    *,
+    backend_name: str,
+    config: object,
+    output_root: Path,
+    resolved_dataset: ResolvedDataset,
+    dataset_name: str,
+    repeat: int,
+    prompt_mode: str,
+    model_name: str | None,
+    config_path: Path,
+    all_samples: bool,
+    dataset_arg: str | None,
+    condition: ExperimentCondition,
+) -> bool:
+    """Execute one merge/canonicalization condition and persist its isolated outputs."""
+    effective_canonicalization_mode = condition.canonicalization_mode_or_default
+    reported_canonicalization_mode = condition.canonicalization_mode
+    backend = build_backend(backend_name=backend_name, config=config, model_name=model_name)
+    model_id = get_model_id(backend)
+    output_namespace = resolve_run_namespace(
+        model_id=model_id,
+        merge_mode=condition.merge_mode,
+        canonicalization_mode=effective_canonicalization_mode,
+        prompt_mode=prompt_mode,
+    )
+    run_output_dir = resolve_run_output_dir(
+        output_root,
+        model_id=model_id,
+        merge_mode=condition.merge_mode,
+        canonicalization_mode=effective_canonicalization_mode,
+        prompt_mode=prompt_mode,
+    )
+    _reset_run_output_dir(run_output_dir)
     runner = PipelineRunner(backend=backend, prompt_root=config.prompt_root)
     base_input_paths = resolved_dataset.input_paths
 
@@ -114,22 +166,22 @@ def main() -> int:
     total_repair_calls = 0
     all_profile_records: list[dict[str, object]] = []
 
-    for repeat_index in range(1, args.repeat + 1):
+    for repeat_index in range(1, repeat + 1):
         for input_path in base_input_paths:
             try:
                 result = runner.run_path(
                     input_path=input_path,
                     output_root=output_root,
                     output_namespace=output_namespace,
-                    merge_mode=args.merge_mode,
-                    canonicalization_mode=args.canonicalization_mode,
-                    prompt_mode=args.prompt_mode,
+                    merge_mode=condition.merge_mode,
+                    canonicalization_mode=effective_canonicalization_mode,
+                    prompt_mode=prompt_mode,
                     config_snapshot={
                         "backend": backend_name,
-                        "merge_mode": args.merge_mode,
-                        "canonicalization_mode": args.canonicalization_mode,
-                        "prompt_mode": args.prompt_mode,
-                        "model_name": config.model_name,
+                        "merge_mode": condition.merge_mode,
+                        "canonicalization_mode": reported_canonicalization_mode,
+                        "prompt_mode": prompt_mode,
+                        "model_name": backend.model_name,
                         "temperature": config.temperature,
                         "max_retries": config.max_retries,
                         "timeout_seconds": config.timeout_seconds,
@@ -140,14 +192,14 @@ def main() -> int:
                         "manifest_path": (
                             None if resolved_dataset.manifest_path is None else str(resolved_dataset.manifest_path)
                         ),
-                        "repeat": args.repeat,
+                        "repeat": repeat,
                         "repeat_index": repeat_index,
                         "output_root": str(output_root),
                         "output_namespace": str(output_namespace),
                         "run_output_dir": str(run_output_dir),
                         "data_root": str(config.data_root),
                         "input": str(input_path),
-                        "config_path": str(args.config),
+                        "config_path": str(config_path),
                     },
                 )
                 result_dict = _result_to_dict(result, repeat_index)
@@ -176,9 +228,9 @@ def main() -> int:
                     failed_output_dir,
                     str(exc),
                     repeat_index,
-                    args.merge_mode,
-                    args.canonicalization_mode,
-                    args.prompt_mode,
+                    condition.merge_mode,
+                    reported_canonicalization_mode,
+                    prompt_mode,
                     prompt_profile_summary=profile_summary,
                 )
                 total_api_calls += int(profile_summary["total_api_calls"])
@@ -194,22 +246,22 @@ def main() -> int:
 
     summary = {
         "backend": backend_name,
-        "merge_mode": args.merge_mode,
-        "canonicalization_mode": args.canonicalization_mode,
-        "prompt_mode": args.prompt_mode,
+        "merge_mode": condition.merge_mode,
+        "canonicalization_mode": reported_canonicalization_mode,
+        "prompt_mode": prompt_mode,
         "dataset": dataset_name,
         "dataset_root": None if resolved_dataset.dataset_root is None else str(resolved_dataset.dataset_root),
         "manifest_path": None if resolved_dataset.manifest_path is None else str(resolved_dataset.manifest_path),
-        "model_name": config.model_name,
+        "model_name": backend.model_name,
         "document_count": len(results),
-        "repeat": args.repeat,
+        "repeat": repeat,
         "repeat_command": _repeat_command(
             backend_name,
-            args.repeat,
-            args.merge_mode,
-            args.canonicalization_mode,
-            args.prompt_mode,
-            args.dataset,
+            repeat,
+            condition.merge_mode,
+            reported_canonicalization_mode,
+            prompt_mode,
+            dataset_arg,
         ),
         "timeout_seconds": config.timeout_seconds,
         "batch_totals": {
@@ -245,35 +297,34 @@ def main() -> int:
         "dataset": dataset_name,
         "dataset_root": None if resolved_dataset.dataset_root is None else str(resolved_dataset.dataset_root),
         "manifest_path": None if resolved_dataset.manifest_path is None else str(resolved_dataset.manifest_path),
-        "merge_mode": args.merge_mode,
-        "canonicalization_mode": args.canonicalization_mode,
-        "prompt_mode": args.prompt_mode,
-        "model_name": config.model_name,
+        "merge_mode": condition.merge_mode,
+        "canonicalization_mode": reported_canonicalization_mode,
+        "prompt_mode": prompt_mode,
+        "model_name": backend.model_name,
         "temperature": config.temperature,
         "max_retries": config.max_retries,
         "timeout_seconds": config.timeout_seconds,
-        "repeat": args.repeat,
+        "repeat": repeat,
         "output_root": str(output_root),
         "run_output_dir": str(run_output_dir),
-        "config_path": str(args.config),
+        "config_path": str(config_path),
     }
     run_dir = ensure_directory(run_output_dir)
     write_json(run_dir / "config_snapshot.json", run_config_snapshot)
     summary_path = run_dir / "summary.json"
     write_json(summary_path, summary)
-    if backend_name == "qwen":
-        print(f"batch_total_reused_nodes: {total_reused_nodes}")
-        print(f"batch_total_new_nodes: {total_new_nodes}")
-        print(f"batch_total_new_edges: {total_new_edges}")
-        if args.merge_mode == "canonical":
-            print(f"batch_total_canonical_reused_nodes: {total_canonical_reused_nodes}")
-            print(f"batch_total_canonical_new_nodes: {total_canonical_new_nodes}")
-            print(f"batch_total_canonical_new_edges: {total_canonical_new_edges}")
-        print(f"batch_total_new_provenance_records: {total_new_provenance_records}")
-        if args.all_samples or args.dataset is not None:
-            print(
-                f"repeat_command: {_repeat_command(backend_name, args.repeat, args.merge_mode, args.canonicalization_mode, args.prompt_mode, args.dataset)}"
-            )
+    print(f"batch_total_reused_nodes: {total_reused_nodes}")
+    print(f"batch_total_new_nodes: {total_new_nodes}")
+    print(f"batch_total_new_edges: {total_new_edges}")
+    if condition.merge_mode == "canonical":
+        print(f"batch_total_canonical_reused_nodes: {total_canonical_reused_nodes}")
+        print(f"batch_total_canonical_new_nodes: {total_canonical_new_nodes}")
+        print(f"batch_total_canonical_new_edges: {total_canonical_new_edges}")
+    print(f"batch_total_new_provenance_records: {total_new_provenance_records}")
+    if all_samples or dataset_arg is not None:
+        print(
+            f"repeat_command: {_repeat_command(backend_name, repeat, condition.merge_mode, reported_canonicalization_mode, prompt_mode, dataset_arg)}"
+        )
     print(f"summary_json: {summary_path}")
     print(f"resolved_output_dir: {run_output_dir}")
     _print_profile_summary(
@@ -286,7 +337,48 @@ def main() -> int:
         total_repair_calls=total_repair_calls,
     )
     _print_top_profile_records(all_profile_records)
-    return 1 if had_failures else 0
+    return had_failures
+
+
+def get_model_id(backend: object) -> str:
+    """Return the canonical model identifier used for output namespaces."""
+    return str(getattr(backend, "model_name"))
+
+
+def _reset_run_output_dir(run_output_dir: Path) -> None:
+    """Remove stale run artifacts so each experiment condition starts from an empty graph."""
+    if run_output_dir.exists():
+        print(f"reset_output_dir: {run_output_dir}")
+        shutil.rmtree(run_output_dir)
+    ensure_directory(run_output_dir)
+
+
+def _resolve_conditions(
+    *,
+    all_conditions: bool,
+    merge_mode: str,
+    canonicalization_mode: str,
+) -> list[ExperimentCondition]:
+    """Return the condition list for one CLI invocation."""
+    if all_conditions:
+        return [
+            ExperimentCondition(merge_mode="canonical", canonicalization_mode="full"),
+            ExperimentCondition(merge_mode="canonical", canonicalization_mode="weak"),
+            ExperimentCondition(merge_mode="append_only", canonicalization_mode=None),
+        ]
+    return [ExperimentCondition(merge_mode=merge_mode, canonicalization_mode=canonicalization_mode)]
+
+
+def _condition_name(condition: ExperimentCondition, *, prompt_mode: str) -> str:
+    """Return the stable display/output name for one condition."""
+    return str(
+        resolve_run_namespace(
+            model_id="model",
+            merge_mode=condition.merge_mode,
+            canonicalization_mode=condition.canonicalization_mode_or_default,
+            prompt_mode=prompt_mode,
+        ).name
+    )
 
 
 def _resolve_dataset(
@@ -408,7 +500,7 @@ def _repeat_command(
     backend_name: str,
     repeat_count: int,
     merge_mode: str,
-    canonicalization_mode: str,
+    canonicalization_mode: str | None,
     prompt_mode: str,
     dataset: str | None,
 ) -> str:
@@ -424,7 +516,7 @@ def _repeat_command(
     parts.append(f"--repeat {repeat_count}")
     if merge_mode != "canonical":
         parts.append(f"--merge-mode {merge_mode}")
-    if canonicalization_mode != "full":
+    if merge_mode == "canonical" and canonicalization_mode != "full":
         parts.append(f"--canonicalization-mode {canonicalization_mode}")
     if prompt_mode != "full":
         parts.append(f"--prompt-mode {prompt_mode}")

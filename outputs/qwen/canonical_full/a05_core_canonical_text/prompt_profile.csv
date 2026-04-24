@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-a05_core_canonical_text,extraction,qwen,6562,1641,1405,352,16.880228,True,0,
-a05_core_canonical_text,linking,qwen,3381,846,531,133,9.292231,True,0,

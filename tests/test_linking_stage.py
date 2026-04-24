@@ -109,7 +109,7 @@ def test_run_linking_stage_keeps_explicit_related_to_for_qwen(tmp_path: Path) ->
     assert len(result.links.links) == 1
 
 
-def test_run_linking_stage_leaves_gpt_behavior_unchanged(tmp_path: Path) -> None:
+def test_run_linking_stage_drops_weak_related_to_for_gpt(tmp_path: Path) -> None:
     backend = StubLinkBackend(
         backend_name="gpt",
         links=LinkInferenceResultRecord(
@@ -137,4 +137,4 @@ def test_run_linking_stage_leaves_gpt_behavior_unchanged(tmp_path: Path) -> None
         unit_id_mapping={"u1": "u1", "u2": "u2"},
     )
 
-    assert len(result.links.links) == 1
+    assert result.links.links == []

@@ -25,24 +25,29 @@ def resolve_run_condition(
 
 def resolve_run_namespace(
     *,
-    backend: str,
+    backend: str | None = None,
+    model_id: str | None = None,
     merge_mode: str,
     canonicalization_mode: str = "full",
     prompt_mode: str = "full",
 ) -> Path:
-    """Return the backend-relative run namespace under the output root."""
+    """Return the model-relative run namespace under the output root."""
+    namespace = model_id or backend
+    if namespace is None:
+        raise ValueError("Either model_id or backend must be provided.")
     condition = resolve_run_condition(
         merge_mode=merge_mode,
         canonicalization_mode=canonicalization_mode,
         prompt_mode=prompt_mode,
     )
-    return Path(backend) / condition
+    return Path(namespace) / condition
 
 
 def resolve_run_output_dir(
     output_root: Path,
     *,
-    backend: str,
+    backend: str | None = None,
+    model_id: str | None = None,
     merge_mode: str,
     canonicalization_mode: str = "full",
     prompt_mode: str = "full",
@@ -50,15 +55,25 @@ def resolve_run_output_dir(
     """Return the absolute run output directory for one experiment condition."""
     return output_root / resolve_run_namespace(
         backend=backend,
+        model_id=model_id,
         merge_mode=merge_mode,
         canonicalization_mode=canonicalization_mode,
         prompt_mode=prompt_mode,
     )
 
 
-def resolve_comparison_output_dir(output_root: Path, *, backend: str, comparison_name: str) -> Path:
+def resolve_comparison_output_dir(
+    output_root: Path,
+    *,
+    backend: str | None = None,
+    model_id: str | None = None,
+    comparison_name: str,
+) -> Path:
     """Return the output directory for a derived comparison artifact."""
-    return output_root / backend / "comparisons" / comparison_name
+    namespace = model_id or backend
+    if namespace is None:
+        raise ValueError("Either model_id or backend must be provided.")
+    return output_root / namespace / "comparisons" / comparison_name
 
 
 def legacy_run_output_dir_candidates(

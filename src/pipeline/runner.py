@@ -128,7 +128,7 @@ class PipelineRunner:
             )
 
             global_merge = None
-            if self.backend.name == "qwen":
+            if self.backend.name in {"qwen", "gpt"}:
                 global_merge = merge_into_global_graph(
                     output_root,
                     storage_name,

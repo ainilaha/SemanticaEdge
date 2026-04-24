@@ -15,7 +15,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.backends import GPTBackend, QwenBackend
+from src.backends import LLMBackend, build_backend
 from src.pipeline import PipelineRunResult, PipelineRunner
 from src.utils import load_project_config
 from src.utils.files import ensure_directory, write_json
@@ -50,12 +50,13 @@ def main() -> int:
         backend_name=backend_name,
         config=config,
     )
+    model_id = backend.model_name
     runner = PipelineRunner(backend=backend, prompt_root=config.prompt_root)
 
     compare_root = ensure_directory(
         resolve_comparison_output_dir(
             output_root,
-            backend=backend_name,
+            model_id=model_id,
             comparison_name="prompt_mode_compare",
         )
     )
@@ -68,6 +69,7 @@ def main() -> int:
             input_paths=input_paths,
             output_root=output_root,
             backend_name=backend_name,
+            model_id=model_id,
             merge_mode=args.merge_mode,
             canonicalization_mode=args.canonicalization_mode,
             prompt_mode=prompt_mode,
@@ -85,6 +87,7 @@ def main() -> int:
     csv_path = compare_root / "prompt_mode_comparison.csv"
     comparison_config = {
         "backend": backend_name,
+        "model_name": model_id,
         "dataset": args.dataset,
         "dataset_root": str(dataset_root),
         "manifest_path": str(manifest_path),
@@ -123,18 +126,9 @@ def _resolve_controlled_subset(limit: int) -> tuple[list[Path], Path, Path]:
     return input_paths[:limit], controlled_root, manifest_path
 
 
-def _build_backend(*, backend_name: str, config: object) -> GPTBackend | QwenBackend:
+def _build_backend(*, backend_name: str, config: object) -> LLMBackend:
     """Instantiate the selected backend using the project config."""
-    if backend_name == "qwen":
-        return QwenBackend(
-            model_name=config.model_name,
-            api_key_env=config.api_key_env,
-            base_url=config.base_url,
-            temperature=config.temperature,
-            max_retries=config.max_retries,
-            timeout_seconds=config.timeout_seconds,
-        )
-    return GPTBackend(model_name=config.model_name)
+    return build_backend(backend_name=backend_name, config=config)
 
 
 def _run_mode(
@@ -143,6 +137,7 @@ def _run_mode(
     input_paths: list[Path],
     output_root: Path,
     backend_name: str,
+    model_id: str,
     merge_mode: str,
     canonicalization_mode: str,
     prompt_mode: str,
@@ -154,7 +149,7 @@ def _run_mode(
 ) -> list[PipelineRunResult]:
     """Run one prompt mode across the selected subset."""
     output_namespace = resolve_run_namespace(
-        backend=backend_name,
+        model_id=model_id,
         merge_mode=merge_mode,
         canonicalization_mode=canonicalization_mode,
         prompt_mode=prompt_mode,
@@ -182,7 +177,7 @@ def _run_mode(
                         "repeat_index": repeat_index,
                         "input": str(input_path),
                         "config_path": str(config_path),
-                        "model_name": config.model_name,
+                        "model_name": runner.backend.model_name,
                         "temperature": config.temperature,
                         "max_retries": config.max_retries,
                         "timeout_seconds": config.timeout_seconds,

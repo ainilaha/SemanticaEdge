@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-a01_core_canonical_substrate,extraction,qwen,6602,1651,1091,273,12.435118,True,0,
-a01_core_canonical_substrate,linking,qwen,3107,777,502,126,6.672156,True,0,

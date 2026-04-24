@@ -4,13 +4,13 @@
 
 | Condition | Path | Status | Notes |
 |---|---|---|---|
-| full canonical | `outputs/qwen/runs/canonical_full/summary.json` | invalid | missing summary file |
-| weak canonical | `outputs/qwen/runs/canonical_weak/summary.json` | valid | 64 document records; nonzero totals |
-| append-only | `outputs/qwen/runs/append_only/summary.json` | valid | 64 document records; nonzero totals |
+| full canonical | `outputs/qwen-max/canonical_full/summary.json` | invalid | missing summary file |
+| weak canonical | `outputs/qwen-max/canonical_weak/summary.json` | valid | 64 document records; nonzero totals |
+| append-only | `outputs/qwen-max/append_only/summary.json` | valid | 64 document records; nonzero totals |
 
 ## Plots Generated
 
-No three-way comparison plots were generated. The required full canonical summary `outputs/qwen/runs/canonical_full/summary.json` is missing, so plotting full/weak/append together would be invalid.
+No three-way comparison plots were generated. The required full canonical summary `outputs/qwen-max/canonical_full/summary.json` is missing, so plotting full/weak/append together would be invalid.
 
 Requested plots not generated due to missing full canonical input:
 - `three_way_node_growth.pdf`
@@ -36,9 +36,9 @@ Cannot assess full-vs-weak boundary selectivity visually because full canonical 
 
 ## Anomalies Or Unclear Results
 
-- `outputs/qwen/runs/canonical_full/summary.json` is missing in the current workspace.
+- `outputs/qwen-max/canonical_full/summary.json` is missing in the current workspace.
 - `DASHSCOPE_API_KEY` is not set in this shell, so the missing full canonical run was not rerun.
-- `outputs/qwen/runs/canonical_weak/summary.json` and `outputs/qwen/runs/append_only/summary.json` are valid and nonzero, but they are insufficient for a three-way plot.
+- `outputs/qwen-max/canonical_weak/summary.json` and `outputs/qwen-max/append_only/summary.json` are valid and nonzero, but they are insufficient for a three-way plot.
 
 ## Required Next Command
 

@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-d05_boundary_graph_vs_substrate,extraction,qwen,6555,1639,940,235,12.982473,True,0,
-d05_boundary_graph_vs_substrate,linking,qwen,2909,728,659,165,8.047329,True,0,

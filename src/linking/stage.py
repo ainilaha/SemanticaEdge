@@ -76,7 +76,7 @@ def run_linking_stage(
         output_dir=output_dir,
     )
     links = remap_link_unit_ids(links, unit_id_mapping)
-    if backend.name == "qwen":
+    if backend.name in {"qwen", "gpt"}:
         links = _filter_weak_related_to_links(links, units)
     return LinkingStageResult(links=links)
 

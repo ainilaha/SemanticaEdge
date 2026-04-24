@@ -2,15 +2,15 @@
 
 ## What Was Done
 
-Validated the three target Qwen experiment namespaces for the controlled corpus: full canonicalization, weak canonicalization, and append-only baseline. The current workspace contains valid weak canonical and append-only summaries, but the current `outputs/qwen/runs/canonical_full/summary.json` for full canonicalization is missing. `DASHSCOPE_API_KEY` is not set in this shell, so the missing full canonical run was not rerun. A historical full-canonical summary exists in Git commit `0103af1`, but it is treated only as archival context, not as a current validated output.
+Validated the three target Qwen experiment namespaces for the controlled corpus: full canonicalization, weak canonicalization, and append-only baseline. The current workspace contains valid weak canonical and append-only summaries, but the current `outputs/qwen-max/canonical_full/summary.json` for full canonicalization is missing. `DASHSCOPE_API_KEY` is not set in this shell, so the missing full canonical run was not rerun. A historical full-canonical summary exists in Git commit `0103af1`, but it is treated only as archival context, not as a current validated output.
 
 ## Output Validation
 
 | Condition | Summary path | Exists | Valid current run | Notes |
 |---|---:|---:|---:|---|
-| full canonical | `outputs/qwen/runs/canonical_full/summary.json` | no | no | missing summary.json |
-| weak canonical | `outputs/qwen/runs/canonical_weak/summary.json` | yes | yes | ok |
-| append-only | `outputs/qwen/runs/append_only/summary.json` | yes | yes | ok |
+| full canonical | `outputs/qwen-max/canonical_full/summary.json` | no | no | missing summary.json |
+| weak canonical | `outputs/qwen-max/canonical_weak/summary.json` | yes | yes | ok |
+| append-only | `outputs/qwen-max/append_only/summary.json` | yes | yes | ok |
 
 Archival full-canonical context: found in git commit 0103af1; excluded from primary current-output comparison.
 
@@ -59,7 +59,7 @@ Generated analysis tables use only current valid filesystem outputs:
 
 ## Uncertainties
 
-- Full canonical current output is missing: `outputs/qwen/runs/canonical_full/summary.json` does not exist.
+- Full canonical current output is missing: `outputs/qwen-max/canonical_full/summary.json` does not exist.
 - `DASHSCOPE_API_KEY` is not set, so the missing full canonical condition could not be rerun.
 - Append-only run predates prompt profiling, so API-call and latency metrics are unavailable for that condition.
 - Weak run includes prompt profiling and reports 128 API calls, 1989.347704 seconds total latency, and 15.541779 seconds mean latency per call.

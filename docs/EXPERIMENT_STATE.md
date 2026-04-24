@@ -28,7 +28,7 @@ Purpose:
 - canonical graph plus provenance accumulation
 
 Primary outputs:
-- [outputs/qwen/runs/canonical_full](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_full)
+- [outputs/qwen-max/canonical_full](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen-max/canonical_full)
 
 ### B. Append-Only Baseline
 Command:
@@ -42,7 +42,7 @@ Purpose:
 - every extracted relation becomes a fresh global edge
 
 Primary outputs:
-- [outputs/qwen/runs/append_only](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/append_only)
+- [outputs/qwen-max/append_only](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen-max/append_only)
 
 ### C. Weak Canonicalization Ablation
 Command:
@@ -55,7 +55,7 @@ Purpose:
 - preserve merge/update structure while weakening normalization and canonical-key construction
 
 Primary outputs:
-- [outputs/qwen/runs/canonical_weak](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_weak)
+- [outputs/qwen-max/canonical_weak](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen-max/canonical_weak)
 
 ### D. Prompt Profiling Enabled
 Prompt/response profiling is instrumented for every backend API call.
@@ -99,30 +99,29 @@ Related code and prompts:
 ## Output Layout
 ```text
 outputs/
-  <backend>/
-    runs/
-      canonical_full/
-      canonical_weak/
-      append_only/
-      compact_prompt/
+  <model_name>/
+    canonical_full/
+    canonical_weak/
+    append_only/
+    compact_prompt/
     comparisons/
       prompt_mode_compare/
 ```
 
-`runs/` contains actual experiment executions. `comparisons/` contains derived comparison artifacts such as full-vs-compact prompt reports.
+`<model_name>/<condition>/` contains actual experiment executions. `comparisons/` contains derived comparison artifacts such as full-vs-compact prompt reports.
 
 ## Output Locations
-- canonical outputs: [outputs/qwen/runs/canonical_full](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_full)
-- append-only baseline: [outputs/qwen/runs/append_only](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/append_only)
-- weak canonicalization ablation: [outputs/qwen/runs/canonical_weak](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_weak)
+- canonical outputs: [outputs/qwen-max/canonical_full](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen-max/canonical_full)
+- append-only baseline: [outputs/qwen-max/append_only](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen-max/append_only)
+- weak canonicalization ablation: [outputs/qwen-max/canonical_weak](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen-max/canonical_weak)
 - figures:
-  - [outputs/qwen/runs/canonical_full/figures](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_full/figures)
-  - append-only and other mode-specific figures may also be generated under sibling output namespaces when needed
+  - [outputs/figures/main](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/figures/main)
+  - [outputs/figures/supplementary](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/figures/supplementary)
 
 Common artifact families:
-- per-document artifacts under `outputs/<backend>/runs/<condition>/<document_id>/`
-- run summary under `outputs/<backend>/runs/<condition>/summary.json`
-- global graph artifacts under `outputs/<backend>/runs/<condition>/`
+- per-document artifacts under `outputs/<model_name>/<condition>/<document_id>/`
+- run summary under `outputs/<model_name>/<condition>/summary.json`
+- global graph artifacts under `outputs/<model_name>/<condition>/`
 
 ## Main Paper Figures
 - `canonical_new_vs_reused_nodes.pdf`
@@ -132,7 +131,7 @@ Common artifact families:
 - `group_reuse_ratio_vs_baseline.pdf`
 
 Current figure directory:
-- [outputs/qwen/runs/canonical_full/figures](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/qwen/runs/canonical_full/figures)
+- [outputs/figures/main](/Users/lahaale/Downloads/AGI_project/SemanticaEdge/outputs/figures/main)
 
 ## What Is Still Missing (Critical)
 - weak vs full vs append comparison analysis at the group level

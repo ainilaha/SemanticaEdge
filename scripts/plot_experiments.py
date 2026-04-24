@@ -2,9 +2,9 @@
 
 Example:
 python3 scripts/plot_experiments.py \
-  --full-summary outputs/qwen/canonical_full/summary.json \
-  --weak-summary outputs/qwen/canonical_weak/summary.json \
-  --append-summary outputs/qwen/append_only/summary.json \
+  --full-summary outputs/qwen-max/canonical_full/summary.json \
+  --weak-summary outputs/qwen-max/canonical_weak/summary.json \
+  --append-summary outputs/qwen-max/append_only/summary.json \
   --output-dir outputs/figures
 """
 
@@ -114,9 +114,9 @@ class GroupAggregate:
 def build_parser() -> argparse.ArgumentParser:
     """Build the CLI parser for paper-oriented experiment plotting."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--full-summary", type=Path, default=Path("outputs/qwen/canonical_full/summary.json"))
-    parser.add_argument("--weak-summary", type=Path, default=Path("outputs/qwen/canonical_weak/summary.json"))
-    parser.add_argument("--append-summary", type=Path, default=Path("outputs/qwen/append_only/summary.json"))
+    parser.add_argument("--full-summary", type=Path, default=Path("outputs/qwen-max/canonical_full/summary.json"))
+    parser.add_argument("--weak-summary", type=Path, default=Path("outputs/qwen-max/canonical_weak/summary.json"))
+    parser.add_argument("--append-summary", type=Path, default=Path("outputs/qwen-max/append_only/summary.json"))
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/figures"))
     return parser
 
@@ -139,26 +139,26 @@ def main() -> int:
     main_paths = [
         _plot_nodes_full_vs_weak_vs_append(full, weak, append, main_dir),
         _plot_group_reuse_full_vs_weak_vs_append(full, weak, append, main_dir),
-        _plot_new_vs_reused_nodes_full(full, main_dir),
-        _plot_structure_and_provenance(full, main_dir),
         _plot_node_savings_full_vs_weak(full, weak, append, main_dir),
     ]
     main_csv_paths = [
         _write_nodes_full_vs_weak_vs_append_csv(full, weak, append, main_dir),
         _write_group_reuse_full_vs_weak_vs_append_csv(full, weak, append, main_dir),
-        _write_new_vs_reused_nodes_full_csv(full, main_dir),
-        _write_structure_and_provenance_csv(full, main_dir),
         _write_node_savings_full_vs_weak_csv(full, weak, append, main_dir),
         _write_experiment_summary_table(full, weak, append, main_dir),
     ]
 
     supplementary_paths = [
+        _plot_new_vs_reused_nodes_full(full, supplementary_dir),
+        _plot_structure_and_provenance(full, supplementary_dir),
         _plot_compression_ratio_over_time(full, weak, supplementary_dir),
         _plot_reuse_ratio_over_time(full, weak, append, supplementary_dir),
         _plot_edge_savings_over_time(full, weak, append, supplementary_dir),
         _plot_group_compression_ratio(full, weak, append, supplementary_dir),
         _plot_group_new_edges_and_provenance(full, weak, supplementary_dir),
         _plot_canonical_density_over_time(full, weak, append, supplementary_dir),
+        _write_new_vs_reused_nodes_full_csv(full, supplementary_dir),
+        _write_structure_and_provenance_csv(full, supplementary_dir),
     ]
     skipped: list[tuple[str, str]] = []
 
@@ -226,7 +226,7 @@ def _condition_spec_from_path(path: Path) -> dict[str, str] | None:
     parts = list(path.parts)
     if len(parts) != 4 or parts[0] != "outputs" or parts[3] != "summary.json":
         return None
-    backend = parts[1]
+    backend = _legacy_backend_for_namespace(parts[1])
     condition = parts[2]
     mapping = {
         "canonical_full": {
@@ -255,6 +255,15 @@ def _condition_spec_from_path(path: Path) -> dict[str, str] | None:
         },
     }
     return mapping.get(condition)
+
+
+def _legacy_backend_for_namespace(namespace: str) -> str:
+    """Map model-based namespaces to legacy backend namespaces for fallback reads."""
+    if namespace.startswith("gpt-"):
+        return "gpt"
+    if namespace.startswith("qwen"):
+        return "qwen"
+    return namespace
 
 
 def _build_records(summary: dict[str, object], name: str) -> list[StepRecord]:
@@ -331,6 +340,9 @@ def _infer_group(document_id: str) -> str:
 def _validate_alignment(full: ConditionSummary, weak: ConditionSummary, append: ConditionSummary) -> None:
     """Validate that summaries are compatible for direct comparison plotting."""
     summaries = [full, weak, append]
+    for item in summaries:
+        _validate_successful_summary(item)
+
     datasets = {str(item.summary.get("dataset")) for item in summaries}
     if len(datasets) != 1:
         raise SystemExit(f"Summaries do not align on dataset: {sorted(datasets)}")
@@ -366,6 +378,30 @@ def _validate_alignment(full: ConditionSummary, weak: ConditionSummary, append: 
             "Append-only summary is invalid: append_only reused_nodes must be zero, "
             f"found {first.reused_nodes} at (repeat_index={first.repeat_index}, document_id={first.document_id})"
         )
+
+
+def _validate_successful_summary(condition: ConditionSummary) -> None:
+    """Fail clearly when a summary contains failed document records."""
+    documents = condition.summary.get("documents")
+    if not isinstance(documents, list):
+        raise SystemExit(f"{condition.label} summary has no document list: {condition.path}")
+    if int(condition.summary.get("document_count") or 0) != len(documents):
+        raise SystemExit(
+            f"{condition.label} summary document_count does not match documents length: {condition.path}"
+        )
+    for document in documents:
+        if not isinstance(document, dict):
+            raise SystemExit(f"{condition.label} summary contains a non-object document record: {condition.path}")
+        if document.get("error"):
+            raise SystemExit(
+                f"{condition.label} summary contains a failed document "
+                f"({document.get('repeat_index')}, {document.get('document_id')}): {document.get('error')}"
+            )
+        if document.get("graph_validation_passed") is not True:
+            raise SystemExit(
+                f"{condition.label} summary contains an invalid graph record "
+                f"({document.get('repeat_index')}, {document.get('document_id')})"
+            )
 
 
 def _plot_nodes_full_vs_weak_vs_append(

@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-c08_update_add_multi_source_support,extraction,qwen,6608,1652,1012,253,11.225829,True,0,
-c08_update_add_multi_source_support,linking,qwen,3034,759,587,147,6.080884,True,0,

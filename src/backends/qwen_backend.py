@@ -26,6 +26,7 @@ if TYPE_CHECKING:
 
 LOGGER = logging.getLogger(__name__)
 DEFAULT_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+DEFAULT_QWEN_MODEL = "qwen-max"
 T = TypeVar("T", bound=BaseModel)
 
 
@@ -34,7 +35,7 @@ class QwenBackend(LLMBackend):
 
     def __init__(
         self,
-        model_name: str,
+        model_name: str | None = None,
         *,
         api_key_env: str = "DASHSCOPE_API_KEY",
         base_url: str = DEFAULT_BASE_URL,
@@ -42,7 +43,8 @@ class QwenBackend(LLMBackend):
         max_retries: int = 2,
         timeout_seconds: int = 180,
     ) -> None:
-        super().__init__(model_name=model_name)
+        resolved_model_name = model_name or os.getenv("QWEN_MODEL") or DEFAULT_QWEN_MODEL
+        super().__init__(model_name=resolved_model_name)
         self.api_key_env = api_key_env
         self.base_url = base_url.rstrip("/")
         self.temperature = temperature

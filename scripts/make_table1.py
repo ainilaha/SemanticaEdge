@@ -12,9 +12,9 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-FULL_SUMMARY = Path("outputs/qwen/canonical_full/summary.json")
-WEAK_SUMMARY = Path("outputs/qwen/canonical_weak/summary.json")
-APPEND_SUMMARY = Path("outputs/qwen/append_only/summary.json")
+FULL_SUMMARY = Path("outputs/qwen-max/canonical_full/summary.json")
+WEAK_SUMMARY = Path("outputs/qwen-max/canonical_weak/summary.json")
+APPEND_SUMMARY = Path("outputs/qwen-max/append_only/summary.json")
 OUTPUT_DIR = Path("outputs/figures/main")
 CSV_OUTPUT = OUTPUT_DIR / "table1_experiment_summary.csv"
 TEX_OUTPUT = OUTPUT_DIR / "table1_experiment_summary.tex"

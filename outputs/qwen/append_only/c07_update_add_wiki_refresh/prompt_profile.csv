@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-c07_update_add_wiki_refresh,extraction,qwen,6605,1652,1335,334,15.319923,True,0,
-c07_update_add_wiki_refresh,linking,qwen,3308,827,722,181,10.736979,True,0,

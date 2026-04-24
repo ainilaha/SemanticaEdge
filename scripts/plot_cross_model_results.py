@@ -1,0 +1,392 @@
+"""Generate cross-model structural comparison figures from completed summaries.
+
+Example:
+python3 scripts/plot_cross_model_results.py \
+  --models qwen-max gpt-4o gpt-5.2 \
+  --output-root outputs \
+  --output-dir outputs/figures/cross_model
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from statistics import mean, stdev
+
+import matplotlib.pyplot as plt
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+CONDITIONS = ["canonical_full", "canonical_weak", "append_only"]
+CONDITION_LABELS = {
+    "canonical_full": "Full",
+    "canonical_weak": "Weak",
+    "append_only": "Append-only",
+}
+GROUP_ORDER = ["core", "paraphrase", "updates", "boundary"]
+GROUP_LABELS = {
+    "core": "Core",
+    "paraphrase": "Paraphrase",
+    "updates": "Updates",
+    "boundary": "Boundary",
+}
+FIGURE_SIZE = (5, 4)
+HATCHES = ["//", "\\\\", "..", "xx", "--"]
+MARKERS = ["o", "s", "^"]
+
+
+@dataclass(frozen=True, slots=True)
+class RunMetrics:
+    """Compact condition-level metrics extracted from one summary."""
+
+    model: str
+    condition: str
+    path: Path
+    final_nodes: int
+    final_edges: int
+    total_reused_nodes: int
+    total_new_nodes: int
+    reuse_ratio: float
+    document_count: int
+    repeat: int
+    dataset: str
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Build the cross-model plotting CLI."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--models", nargs="+", default=["qwen-max", "gpt-4o", "gpt-5.2"])
+    parser.add_argument("--output-root", type=Path, default=Path("outputs"))
+    parser.add_argument("--output-dir", type=Path, default=Path("outputs/figures/cross_model"))
+    return parser
+
+
+def main() -> int:
+    """Load model summaries, validate them, and generate cross-model outputs."""
+    args = build_parser().parse_args()
+    plt.style.use("seaborn-v0_8-whitegrid")
+    output_dir = args.output_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    summaries = _load_all_summaries(args.models, args.output_root)
+    _validate_cross_model_alignment(summaries)
+
+    metrics = [_extract_run_metrics(model, condition, summary, path) for model, condition, summary, path in summaries]
+    group_rows = _compute_group_reuse_rows(summaries)
+    summary_rows = _metrics_to_rows(metrics)
+
+    csv_paths = [
+        _write_csv(output_dir / "cross_model_summary.csv", summary_rows),
+        _write_csv(output_dir / "cross_model_group_reuse.csv", group_rows),
+    ]
+    figure_paths = [
+        _plot_final_nodes(metrics, output_dir),
+        _plot_reuse_ratio(metrics, output_dir),
+        _plot_node_savings(metrics, output_dir),
+        _plot_group_reuse(group_rows, output_dir),
+    ]
+
+    print("generated_cross_model_figures:")
+    for path in figure_paths:
+        print(path)
+    print("generated_cross_model_csv:")
+    for path in csv_paths:
+        print(path)
+    return 0
+
+
+def _load_all_summaries(models: list[str], output_root: Path) -> list[tuple[str, str, dict[str, object], Path]]:
+    """Load all required model/condition summaries from model-based output paths."""
+    loaded: list[tuple[str, str, dict[str, object], Path]] = []
+    missing: list[Path] = []
+    for model in models:
+        for condition in CONDITIONS:
+            path = output_root / model / condition / "summary.json"
+            if not path.exists():
+                missing.append(path)
+                continue
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(payload.get("documents"), list) or not payload["documents"]:
+                raise SystemExit(f"Summary has no document records: {path}")
+            loaded.append((model, condition, payload, path))
+    if missing:
+        lines = "\n".join(str(path) for path in missing)
+        raise SystemExit(f"Missing required summaries:\n{lines}")
+    return loaded
+
+
+def _validate_cross_model_alignment(summaries: list[tuple[str, str, dict[str, object], Path]]) -> None:
+    """Ensure all summaries describe the same dataset, repeat count, and document order."""
+    reference_keys: list[tuple[int, str]] | None = None
+    reference_dataset: str | None = None
+    reference_repeat: int | None = None
+    for model, condition, summary, path in summaries:
+        dataset = str(summary.get("dataset"))
+        repeat = int(summary.get("repeat", 0))
+        docs = summary.get("documents")
+        if not isinstance(docs, list):
+            raise SystemExit(f"Invalid documents field in {path}")
+        keys = [(int(doc.get("repeat_index", 0)), str(doc.get("document_id"))) for doc in docs if isinstance(doc, dict)]
+        if reference_keys is None:
+            reference_keys = keys
+            reference_dataset = dataset
+            reference_repeat = repeat
+            continue
+        if dataset != reference_dataset:
+            raise SystemExit(f"Dataset mismatch for {model}/{condition}: {dataset} != {reference_dataset}")
+        if repeat != reference_repeat:
+            raise SystemExit(f"Repeat mismatch for {model}/{condition}: {repeat} != {reference_repeat}")
+        if keys != reference_keys:
+            raise SystemExit(f"Document order mismatch for {model}/{condition}: {path}")
+
+
+def _extract_run_metrics(model: str, condition: str, summary: dict[str, object], path: Path) -> RunMetrics:
+    """Extract condition-level metrics from one summary."""
+    docs = summary["documents"]
+    assert isinstance(docs, list)
+    final_doc = docs[-1]
+    assert isinstance(final_doc, dict)
+    totals = summary.get("batch_totals", {})
+    if not isinstance(totals, dict):
+        raise SystemExit(f"Missing batch_totals in {path}")
+
+    if condition == "append_only":
+        final_nodes = int(final_doc.get("append_only_total_nodes", 0))
+        final_edges = int(final_doc.get("append_only_total_edges", 0))
+        reused = int(totals.get("total_reused_nodes", 0))
+        new = int(totals.get("total_new_nodes", 0))
+    else:
+        final_nodes = int(final_doc.get("canonical_total_nodes", 0))
+        final_edges = int(final_doc.get("canonical_total_edges", 0))
+        reused = int(totals.get("total_canonical_reused_nodes", 0))
+        new = int(totals.get("total_canonical_new_nodes", 0))
+
+    if condition == "append_only" and reused != 0:
+        raise SystemExit(f"Append-only summary reports nonzero reuse: {path}")
+    reuse_ratio = reused / (reused + new) if reused + new else 0.0
+    return RunMetrics(
+        model=model,
+        condition=condition,
+        path=path,
+        final_nodes=final_nodes,
+        final_edges=final_edges,
+        total_reused_nodes=reused,
+        total_new_nodes=new,
+        reuse_ratio=reuse_ratio,
+        document_count=int(summary.get("document_count", len(docs))),
+        repeat=int(summary.get("repeat", 0)),
+        dataset=str(summary.get("dataset")),
+    )
+
+
+def _compute_group_reuse_rows(summaries: list[tuple[str, str, dict[str, object], Path]]) -> list[dict[str, object]]:
+    """Compute mean reuse ratio by model, condition, and document group."""
+    rows: list[dict[str, object]] = []
+    for model, condition, summary, _path in summaries:
+        by_group: dict[str, list[float]] = {group: [] for group in GROUP_ORDER}
+        docs = summary["documents"]
+        assert isinstance(docs, list)
+        for doc in docs:
+            if not isinstance(doc, dict):
+                continue
+            group = _infer_group(str(doc.get("document_id", "")))
+            if group not in by_group:
+                continue
+            if condition == "append_only":
+                reused = int(doc.get("append_only_reused_nodes", 0) or 0)
+                new = int(doc.get("append_only_new_nodes_added", 0) or 0)
+            else:
+                reused = int(doc.get("canonical_reused_nodes", 0) or 0)
+                new = int(doc.get("canonical_new_nodes_added", 0) or 0)
+            by_group[group].append(reused / (reused + new) if reused + new else 0.0)
+        for group in GROUP_ORDER:
+            values = by_group[group]
+            rows.append(
+                {
+                    "model": model,
+                    "condition": condition,
+                    "group": group,
+                    "mean_reuse_ratio": round(mean(values), 6) if values else 0.0,
+                    "std_reuse_ratio": round(stdev(values), 6) if len(values) > 1 else 0.0,
+                    "document_count": len(values),
+                }
+            )
+    return rows
+
+
+def _infer_group(document_id: str) -> str:
+    """Infer controlled-corpus group from the document id prefix."""
+    prefix = document_id[:1].lower()
+    if prefix == "a":
+        return "core"
+    if prefix == "b":
+        return "paraphrase"
+    if prefix == "c":
+        return "updates"
+    if prefix == "d":
+        return "boundary"
+    return "unknown"
+
+
+def _metrics_to_rows(metrics: list[RunMetrics]) -> list[dict[str, object]]:
+    """Convert extracted metrics to CSV rows."""
+    append_by_model = {item.model: item for item in metrics if item.condition == "append_only"}
+    rows: list[dict[str, object]] = []
+    for item in metrics:
+        append_nodes = append_by_model[item.model].final_nodes
+        node_savings = append_nodes - item.final_nodes if item.condition != "append_only" else 0
+        node_savings_pct = node_savings / append_nodes if append_nodes else 0.0
+        rows.append(
+            {
+                "model": item.model,
+                "condition": item.condition,
+                "final_nodes": item.final_nodes,
+                "final_edges": item.final_edges,
+                "total_reused_nodes": item.total_reused_nodes,
+                "total_new_nodes": item.total_new_nodes,
+                "reuse_ratio": round(item.reuse_ratio, 6),
+                "node_savings_vs_append": node_savings,
+                "node_savings_pct_vs_append": round(node_savings_pct, 6),
+                "document_count": item.document_count,
+                "repeat": item.repeat,
+                "dataset": item.dataset,
+                "summary_path": str(item.path),
+            }
+        )
+    return rows
+
+
+def _write_csv(path: Path, rows: list[dict[str, object]]) -> Path:
+    """Write dictionaries to CSV."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not rows:
+        path.write_text("", encoding="utf-8")
+        return path
+    fieldnames = list(rows[0].keys())
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+    return path
+
+
+def _plot_final_nodes(metrics: list[RunMetrics], output_dir: Path) -> Path:
+    """Plot final node counts by model and condition."""
+    path = output_dir / "cross_model_final_nodes.pdf"
+    fig, ax = plt.subplots(figsize=FIGURE_SIZE)
+    _grouped_condition_bars(ax, metrics, value_getter=lambda item: item.final_nodes, ylabel="Final Nodes")
+    _save(fig, path)
+    return path
+
+
+def _plot_reuse_ratio(metrics: list[RunMetrics], output_dir: Path) -> Path:
+    """Plot condition-level reuse ratio by model."""
+    path = output_dir / "cross_model_reuse_ratio.pdf"
+    fig, ax = plt.subplots(figsize=FIGURE_SIZE)
+    _grouped_condition_bars(ax, metrics, value_getter=lambda item: item.reuse_ratio, ylabel="Reuse Ratio")
+    ax.set_ylim(0, 1)
+    _save(fig, path)
+    return path
+
+
+def _plot_node_savings(metrics: list[RunMetrics], output_dir: Path) -> Path:
+    """Plot percent node savings relative to each model's append-only baseline."""
+    path = output_dir / "cross_model_node_savings_vs_append.pdf"
+    append_by_model = {item.model: item for item in metrics if item.condition == "append_only"}
+    plot_metrics = [item for item in metrics if item.condition != "append_only"]
+    fig, ax = plt.subplots(figsize=FIGURE_SIZE)
+    _grouped_condition_bars(
+        ax,
+        plot_metrics,
+        value_getter=lambda item: ((append_by_model[item.model].final_nodes - item.final_nodes) / append_by_model[item.model].final_nodes) if append_by_model[item.model].final_nodes else 0.0,
+        ylabel="Node Reduction vs Append-only",
+    )
+    ax.set_ylim(bottom=0)
+    _save(fig, path)
+    return path
+
+
+def _plot_group_reuse(rows: list[dict[str, object]], output_dir: Path) -> Path:
+    """Plot canonical-full group reuse across models."""
+    path = output_dir / "cross_model_group_reuse_full.pdf"
+    models = sorted({str(row["model"]) for row in rows})
+    condition = "canonical_full"
+    width = 0.22
+    x_positions = list(range(len(GROUP_ORDER)))
+    fig, ax = plt.subplots(figsize=FIGURE_SIZE)
+    for index, model in enumerate(models):
+        values = [
+            float(next((row["mean_reuse_ratio"] for row in rows if row["model"] == model and row["condition"] == condition and row["group"] == group), 0.0))
+            for group in GROUP_ORDER
+        ]
+        offset = (index - (len(models) - 1) / 2) * width
+        ax.bar(
+            [x + offset for x in x_positions],
+            values,
+            width=width,
+            label=model,
+            hatch=HATCHES[index % len(HATCHES)],
+            edgecolor="black",
+            linewidth=0.7,
+        )
+    ax.set_xticks(x_positions)
+    ax.set_xticklabels([GROUP_LABELS[group] for group in GROUP_ORDER])
+    ax.set_ylabel("Mean Reuse Ratio")
+    ax.set_ylim(0, 1)
+    _style_axis(ax)
+    ax.legend(fontsize=8, ncol=1, frameon=True)
+    _save(fig, path)
+    return path
+
+
+def _grouped_condition_bars(ax: plt.Axes, metrics: list[RunMetrics], *, value_getter, ylabel: str) -> None:
+    """Draw grouped bars with model groups and condition bars."""
+    models = sorted({item.model for item in metrics})
+    conditions = [condition for condition in CONDITIONS if any(item.condition == condition for item in metrics)]
+    width = min(0.22, 0.75 / max(1, len(conditions)))
+    x_positions = list(range(len(models)))
+    by_key = {(item.model, item.condition): item for item in metrics}
+    for index, condition in enumerate(conditions):
+        values = [value_getter(by_key[(model, condition)]) for model in models]
+        offset = (index - (len(conditions) - 1) / 2) * width
+        ax.bar(
+            [x + offset for x in x_positions],
+            values,
+            width=width,
+            label=CONDITION_LABELS[condition],
+            hatch=HATCHES[index % len(HATCHES)],
+            edgecolor="black",
+            linewidth=0.7,
+        )
+    ax.set_xticks(x_positions)
+    ax.set_xticklabels(models, rotation=15, ha="right")
+    ax.set_ylabel(ylabel)
+    _style_axis(ax)
+    ax.legend(fontsize=8, ncol=1, frameon=True)
+
+
+def _style_axis(ax: plt.Axes) -> None:
+    """Apply consistent paper-style axes."""
+    ax.grid(True, linestyle="--", linewidth=0.5, alpha=0.22)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.tick_params(axis="both", labelsize=9)
+    ax.xaxis.label.set_size(11)
+    ax.yaxis.label.set_size(11)
+
+
+def _save(fig: plt.Figure, path: Path) -> None:
+    """Save a PDF figure with tight layout."""
+    fig.tight_layout()
+    fig.savefig(path, format="pdf")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

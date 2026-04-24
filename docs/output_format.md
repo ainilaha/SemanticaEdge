@@ -1,6 +1,6 @@
 # Output Format
 
-This project writes one run per document under `outputs/<backend>/<document_id>/`.
+This project writes one run per document under `outputs/<model_name>/<condition>/<document_id>/`.
 
 ## Relation Ontology
 
@@ -63,7 +63,7 @@ Saved run configuration for reproducibility.
 - records input path and config path
 
 ### `summary.json`
-Combined multi-document stability summary written under `outputs/<backend>/summary.json`.
+Combined multi-document stability summary written under `outputs/<model_name>/<condition>/summary.json`.
 - includes one summary entry per processed document
 - includes unit, link, node, and edge counts
 - includes relation and unit-type distributions

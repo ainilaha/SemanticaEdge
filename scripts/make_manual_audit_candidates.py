@@ -8,8 +8,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-SUMMARY_PATH = Path("outputs/qwen/canonical_full/summary.json")
-RUN_ROOT = Path("outputs/qwen/canonical_full")
+SUMMARY_PATH = Path("outputs/qwen-max/canonical_full/summary.json")
+RUN_ROOT = Path("outputs/qwen-max/canonical_full")
 CANDIDATES_PATH = Path("outputs/figures/main/manual_audit_candidates.csv")
 TEMPLATE_PATH = Path("outputs/figures/main/manual_audit_template.csv")
 REVIEW_PATH = Path("outputs/figures/main/manual_audit_review.csv")

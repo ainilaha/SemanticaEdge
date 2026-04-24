@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-c02_update_add_timeout_control,extraction,qwen,6591,1648,999,250,7.764793,True,0,
-c02_update_add_timeout_control,linking,qwen,3004,751,346,87,5.012748,True,0,

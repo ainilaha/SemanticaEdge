@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-c06_update_add_contradiction_review,extraction,qwen,6578,1645,1360,340,14.199416,True,0,
-c06_update_add_contradiction_review,linking,qwen,3350,838,529,133,6.105799,True,0,

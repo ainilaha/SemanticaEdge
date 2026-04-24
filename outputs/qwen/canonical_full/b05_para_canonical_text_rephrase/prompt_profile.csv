@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-b05_para_canonical_text_rephrase,extraction,qwen,6619,1655,1400,350,12.506634,True,0,
-b05_para_canonical_text_rephrase,linking,qwen,3433,859,635,159,7.892473,True,0,

@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-d04_boundary_evidence_vs_provenance,extraction,qwen,6554,1639,912,228,23.727596,True,0,
-d04_boundary_evidence_vs_provenance,linking,qwen,2880,720,453,114,8.644727,True,0,

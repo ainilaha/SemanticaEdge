@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-d06_boundary_claim_vs_observation,extraction,qwen,6523,1631,1087,272,13.795559,True,0,
-d06_boundary_claim_vs_observation,linking,qwen,3024,756,377,95,7.123636,True,0,

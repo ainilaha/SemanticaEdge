@@ -1,3 +1,0 @@
-document_id,stage,backend,prompt_chars,prompt_tokens_est,response_chars,response_tokens_est,latency_sec,success,repair_count,error
-b06_para_contradiction_rephrase,extraction,qwen,6635,1659,1246,312,19.939174,True,0,
-b06_para_contradiction_rephrase,linking,qwen,3295,824,601,151,9.473297,True,0,

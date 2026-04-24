@@ -1,7 +1,9 @@
 """Tests for Qwen backend utilities that do not require network access."""
 
 from pathlib import Path
+from types import SimpleNamespace
 
+from src.backends import build_backend
 from src.backends.qwen_backend import QwenBackend
 from src.schemas import ExtractionResultRecord, LinkInferenceResultRecord
 
@@ -45,6 +47,47 @@ def test_validate_model_output_accepts_valid_json() -> None:
     )
     assert result.units[0].unit_id == "u1"
     assert result.units[0].unit_type == "claim"
+
+
+def test_qwen_model_defaults_to_qwen_max(monkeypatch) -> None:
+    monkeypatch.delenv("QWEN_MODEL", raising=False)
+
+    backend = QwenBackend()
+
+    assert backend.model_name == "qwen-max"
+
+
+def test_qwen_model_uses_environment_override(monkeypatch) -> None:
+    monkeypatch.setenv("QWEN_MODEL", "qwen-plus")
+
+    backend = QwenBackend()
+
+    assert backend.model_name == "qwen-plus"
+
+
+def test_qwen_explicit_model_overrides_environment(monkeypatch) -> None:
+    monkeypatch.setenv("QWEN_MODEL", "qwen-plus")
+
+    backend = QwenBackend(model_name="qwen-max")
+
+    assert backend.model_name == "qwen-max"
+
+
+def test_build_backend_allows_qwen_environment_override(monkeypatch) -> None:
+    monkeypatch.setenv("QWEN_MODEL", "qwen-plus")
+    config = SimpleNamespace(
+        backend="qwen",
+        model_name="qwen-max",
+        api_key_env="DASHSCOPE_API_KEY",
+        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        temperature=0.0,
+        max_retries=2,
+        timeout_seconds=180,
+    )
+
+    backend = build_backend(backend_name="qwen", config=config)
+
+    assert backend.model_name == "qwen-plus"
 
 
 def test_validate_model_output_normalizes_near_schema_labels(tmp_path: Path) -> None:

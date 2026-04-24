@@ -124,12 +124,13 @@ These properties should guide both implementation and evaluation.
 ---
 
 ### Outputs
-- All outputs must be written under backend-first hierarchical roots, for example:
-  - `outputs/qwen/runs/canonical_full/`
-  - `outputs/qwen/runs/canonical_weak/`
-  - `outputs/qwen/runs/append_only/`
-  - `outputs/qwen/runs/compact_prompt/`
-  - `outputs/qwen/comparisons/prompt_mode_compare/`
+- All outputs must be written under model-first hierarchical roots, for example:
+  - `outputs/qwen-max/canonical_full/`
+  - `outputs/qwen-max/canonical_weak/`
+  - `outputs/qwen-max/append_only/`
+  - `outputs/qwen-max/compact_prompt/`
+  - `outputs/gpt-5.2/canonical_full/`
+  - `outputs/gpt-5.2/comparisons/prompt_mode_compare/`
 - Each document must have its own folder.
 - Global artifacts must be clearly separated, e.g.:
   - canonical graph files
