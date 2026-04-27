@@ -30,7 +30,7 @@ CAPTION = (
 )
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True)
 class SummaryBundle:
     """Loaded summary for one model and condition."""
 
@@ -40,7 +40,7 @@ class SummaryBundle:
     payload: dict[str, object]
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True)
 class TableRow:
     """One publication-facing Table 1 row."""
 
@@ -282,7 +282,7 @@ def _write_csv(rows: list[TableRow], path: Path) -> None:
         "Final Edges",
         "Reused Nodes",
         "New Nodes",
-        "Reuse Ratio",
+        "Reuse Ratio (%)",
         "Node Reduction vs Append-only",
     ]
     with path.open("w", encoding="utf-8", newline="") as handle:
@@ -297,7 +297,7 @@ def _write_csv(rows: list[TableRow], path: Path) -> None:
                     "Final Edges": row.final_edges,
                     "Reused Nodes": row.reused_nodes,
                     "New Nodes": row.new_nodes,
-                    "Reuse Ratio": f"{row.reuse_ratio:.3f}",
+                    "Reuse Ratio (%)": f"{row.reuse_ratio * 100.0:.1f}",
                     "Node Reduction vs Append-only": row.node_reduction_vs_append_only,
                 }
             )
@@ -314,7 +314,7 @@ def _write_latex(rows: list[TableRow], path: Path) -> None:
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{llrrrrrr}",
         r"\toprule",
-        "Model & Condition & Final Nodes & Final Edges & Reused Nodes & New Nodes & Reuse Ratio & Node Reduction vs Append-only \\\\",
+        "Model & Condition & Final Nodes & Final Edges & Reused Nodes & New Nodes & Reuse Ratio (\\%) & Node Reduction vs Append-only \\\\",
         r"\midrule",
     ]
     previous_model: str | None = None
@@ -323,7 +323,7 @@ def _write_latex(rows: list[TableRow], path: Path) -> None:
             lines.append(r"\addlinespace")
         previous_model = row.model
         lines.append(
-            f"{_latex_escape(row.model)} & {_latex_escape(row.condition)} & {row.final_nodes} & {row.final_edges} & {row.reused_nodes} & {row.new_nodes} & {row.reuse_ratio:.3f} & {row.node_reduction_vs_append_only} \\\\"
+            f"{_latex_escape(row.model)} & {_latex_escape(row.condition)} & {row.final_nodes} & {row.final_edges} & {row.reused_nodes} & {row.new_nodes} & {row.reuse_ratio * 100.0:.1f} & {row.node_reduction_vs_append_only} \\\\"
         )
     lines.extend(
         [

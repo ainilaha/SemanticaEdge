@@ -45,6 +45,13 @@ LINESTYLES = {
     "canonical_weak": "--",
     "append_only": ":",
 }
+CONDITION_COLORS = {
+    "canonical_full": "#4C78A8",
+    "canonical_weak": "#F58518",
+    "append_only": "#9E9E9E",
+}
+ANNOTATION_FONTSIZE = 8
+ANNOTATION_PAD_FRAC = 0.025
 MODEL_PANEL_LABELS = {
     "gpt-4o": "(a) GPT-4o",
     "gpt-5.2": "(b) GPT-5.2",
@@ -253,7 +260,7 @@ def _metrics_to_rows(metrics: list[RunMetrics]) -> list[dict[str, object]]:
     for item in metrics:
         append_nodes = append_by_model[item.model].final_nodes
         node_savings = append_nodes - item.final_nodes if item.condition != "append_only" else 0
-        node_savings_pct = node_savings / append_nodes if append_nodes else 0.0
+        node_reduction_pct = _node_reduction_percent(item, append_by_model)
         rows.append(
             {
                 "model": item.model,
@@ -263,8 +270,10 @@ def _metrics_to_rows(metrics: list[RunMetrics]) -> list[dict[str, object]]:
                 "total_reused_nodes": item.total_reused_nodes,
                 "total_new_nodes": item.total_new_nodes,
                 "reuse_ratio": round(item.reuse_ratio, 6),
+                "reuse_ratio_pct": round(item.reuse_ratio * 100.0, 6),
                 "node_savings_vs_append": node_savings,
-                "node_savings_pct_vs_append": round(node_savings_pct, 6),
+                "node_reduction_pct": round(node_reduction_pct, 6),
+                "node_reduction_pct_display": _format_percent(node_reduction_pct),
                 "document_count": item.document_count,
                 "repeat": item.repeat,
                 "dataset": item.dataset,
@@ -292,17 +301,28 @@ def _plot_final_nodes(metrics: list[RunMetrics], output_dir: Path) -> Path:
     """Plot final node counts by model and condition."""
     path = output_dir / "cross_model_final_nodes.pdf"
     fig, ax = plt.subplots(figsize=FIGURE_SIZE)
-    _grouped_condition_bars(ax, metrics, value_getter=lambda item: item.final_nodes, ylabel="Final Nodes")
+    _grouped_condition_bars(
+        ax,
+        metrics,
+        value_getter=lambda item: item.final_nodes,
+        ylabel="Final Nodes",
+    )
     _save(fig, path)
     return path
 
 
 def _plot_reuse_ratio(metrics: list[RunMetrics], output_dir: Path) -> Path:
-    """Plot condition-level reuse ratio by model."""
+    """Plot condition-level reuse ratio by model as percentages."""
     path = output_dir / "cross_model_reuse_ratio.pdf"
     fig, ax = plt.subplots(figsize=FIGURE_SIZE)
-    _grouped_condition_bars(ax, metrics, value_getter=lambda item: item.reuse_ratio, ylabel="Reuse Ratio")
-    ax.set_ylim(0, 1)
+    _grouped_condition_bars(
+        ax,
+        metrics,
+        value_getter=lambda item: item.reuse_ratio * 100.0,
+        ylabel="Reuse Ratio (%)",
+    )
+    ax.set_ylim(0, 100)
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda value, _pos: f"{value:.0f}%"))
     _save(fig, path)
     return path
 
@@ -311,21 +331,34 @@ def _plot_node_savings(metrics: list[RunMetrics], output_dir: Path) -> Path:
     """Plot percent node savings relative to each model's append-only baseline."""
     path = output_dir / "cross_model_node_savings_vs_append.pdf"
     append_by_model = {item.model: item for item in metrics if item.condition == "append_only"}
-    plot_metrics = [item for item in metrics if item.condition != "append_only"]
+    canonical_metrics = [item for item in metrics if item.condition != "append_only"]
     fig, ax = plt.subplots(figsize=FIGURE_SIZE)
     _grouped_condition_bars(
         ax,
-        plot_metrics,
-        value_getter=lambda item: ((append_by_model[item.model].final_nodes - item.final_nodes) / append_by_model[item.model].final_nodes) if append_by_model[item.model].final_nodes else 0.0,
-        ylabel="Node Reduction vs Append-only",
+        canonical_metrics,
+        value_getter=lambda item: _node_reduction_percent(item, append_by_model),
+        ylabel="Node Reduction vs Append-only (%)",
+        label_getter=lambda item: _node_reduction_positive_label(item, append_by_model),
+    )
+    ax.axhline(0, color="0.35", linewidth=0.8, linestyle="--")
+    ax.text(
+        0.01,
+        0.03,
+        "Append-only baseline",
+        transform=ax.transAxes,
+        fontsize=ANNOTATION_FONTSIZE,
+        color="0.25",
+        ha="left",
+        va="bottom",
     )
     ax.set_ylim(bottom=0)
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda value, _pos: f"{value:.0f}%"))
     _save(fig, path)
     return path
 
 
 def _plot_group_reuse(rows: list[dict[str, object]], output_dir: Path) -> Path:
-    """Plot canonical-full group reuse across models."""
+    """Plot canonical-full group reuse across models as percentages."""
     path = output_dir / "cross_model_group_reuse_full.pdf"
     models = sorted({str(row["model"]) for row in rows})
     condition = "canonical_full"
@@ -334,11 +367,11 @@ def _plot_group_reuse(rows: list[dict[str, object]], output_dir: Path) -> Path:
     fig, ax = plt.subplots(figsize=FIGURE_SIZE)
     for index, model in enumerate(models):
         values = [
-            float(next((row["mean_reuse_ratio"] for row in rows if row["model"] == model and row["condition"] == condition and row["group"] == group), 0.0))
+            float(next((row["mean_reuse_ratio"] for row in rows if row["model"] == model and row["condition"] == condition and row["group"] == group), 0.0)) * 100.0
             for group in GROUP_ORDER
         ]
         offset = (index - (len(models) - 1) / 2) * width
-        ax.bar(
+        bars = ax.bar(
             [x + offset for x in x_positions],
             values,
             width=width,
@@ -347,10 +380,12 @@ def _plot_group_reuse(rows: list[dict[str, object]], output_dir: Path) -> Path:
             edgecolor="black",
             linewidth=0.7,
         )
+        _annotate_bars(ax, bars, [f"{value:.0f}%" for value in values])
     ax.set_xticks(x_positions)
     ax.set_xticklabels([GROUP_LABELS[group] for group in GROUP_ORDER])
-    ax.set_ylabel("Mean Reuse Ratio")
-    ax.set_ylim(0, 1)
+    ax.set_ylabel("Mean Reuse Ratio (%)")
+    ax.set_ylim(0, 100)
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda value, _pos: f"{value:.0f}%"))
     _style_axis(ax)
     ax.legend(fontsize=8, ncol=1, frameon=True)
     _save(fig, path)
@@ -466,7 +501,64 @@ def _ordered_models(models: list[str]) -> list[str]:
     return ordered
 
 
-def _grouped_condition_bars(ax: plt.Axes, metrics: list[RunMetrics], *, value_getter, ylabel: str) -> None:
+def _node_reduction_fraction(item: RunMetrics, append_by_model: dict[str, RunMetrics]) -> float:
+    """Return node reduction relative to the model's append-only baseline as a fraction."""
+    append_nodes = append_by_model[item.model].final_nodes
+    if item.condition == "append_only" or append_nodes <= 0:
+        return 0.0
+    return (append_nodes - item.final_nodes) / append_nodes
+
+
+def _node_reduction_percent(item: RunMetrics, append_by_model: dict[str, RunMetrics]) -> float:
+    """Return node reduction relative to append-only as a percentage."""
+    return _node_reduction_fraction(item, append_by_model) * 100.0
+
+
+def _node_reduction_label(item: RunMetrics, append_by_model: dict[str, RunMetrics]) -> str:
+    """Return signed node-reduction labels for final-node bars."""
+    if item.condition == "append_only":
+        return "0%"
+    return f"-{_format_percent(_node_reduction_percent(item, append_by_model))}"
+
+
+def _node_reduction_positive_label(item: RunMetrics, append_by_model: dict[str, RunMetrics]) -> str:
+    """Return unsigned percent labels for node-savings bars."""
+    return _format_percent(_node_reduction_percent(item, append_by_model))
+
+
+def _format_percent(value: float) -> str:
+    """Format a percentage consistently across plots and tables."""
+    return f"{value:.1f}%"
+
+
+def _annotate_bars(ax: plt.Axes, bars, labels: list[str]) -> None:
+    """Add compact labels above bars and pad the y-axis to keep labels readable."""
+    heights = [float(bar.get_height()) for bar in bars]
+    _, current_top = ax.get_ylim()
+    max_height = max(heights, default=0.0)
+    base_top = max(current_top, max_height, 1.0)
+    pad = base_top * ANNOTATION_PAD_FRAC
+    for bar, label, height in zip(bars, labels, heights, strict=True):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            height + pad,
+            label,
+            ha="center",
+            va="bottom",
+            fontsize=ANNOTATION_FONTSIZE,
+            rotation=0,
+        )
+    ax.set_ylim(top=max(current_top, max_height + pad * 4))
+
+
+def _grouped_condition_bars(
+    ax: plt.Axes,
+    metrics: list[RunMetrics],
+    *,
+    value_getter,
+    ylabel: str,
+    label_getter=None,
+) -> None:
     """Draw grouped bars with model groups and condition bars."""
     models = sorted({item.model for item in metrics})
     conditions = [condition for condition in CONDITIONS if any(item.condition == condition for item in metrics)]
@@ -474,17 +566,21 @@ def _grouped_condition_bars(ax: plt.Axes, metrics: list[RunMetrics], *, value_ge
     x_positions = list(range(len(models)))
     by_key = {(item.model, item.condition): item for item in metrics}
     for index, condition in enumerate(conditions):
-        values = [value_getter(by_key[(model, condition)]) for model in models]
+        condition_metrics = [by_key[(model, condition)] for model in models]
+        values = [value_getter(item) for item in condition_metrics]
         offset = (index - (len(conditions) - 1) / 2) * width
-        ax.bar(
+        bars = ax.bar(
             [x + offset for x in x_positions],
             values,
             width=width,
             label=CONDITION_LABELS[condition],
+            color=CONDITION_COLORS.get(condition),
             hatch=HATCHES[index % len(HATCHES)],
             edgecolor="black",
             linewidth=0.7,
         )
+        if label_getter is not None:
+            _annotate_bars(ax, bars, [str(label_getter(item)) for item in condition_metrics])
     ax.set_xticks(x_positions)
     ax.set_xticklabels(models, rotation=15, ha="right")
     ax.set_ylabel(ylabel)
