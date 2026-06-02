@@ -226,6 +226,37 @@ python3 scripts/plot_experiments.py \
 
 The plotting command writes fixed figure filenames. Use a separate `--output-dir` when you want to keep Qwen and GPT figures side by side.
 
+Run the query-side amortization workload for GPT after `append_only`, `canonical_weak`, and `canonical_full` substrate outputs exist:
+
+```bash
+python3 scripts/run_query_workload.py \
+  --backend gpt \
+  --substrate-dir outputs/gpt-5.2/canonical_full \
+  --append-substrate-dir outputs/gpt-5.2/append_only \
+  --weak-substrate-dir outputs/gpt-5.2/canonical_weak \
+  --workload data/raw/controlled_corpus/query_workload.json \
+  --output-dir outputs/query_workload \
+  --repeat-queries 100 \
+  --overwrite
+```
+
+Generate the default query-side figures:
+
+```bash
+python3 scripts/plot_query_amortization.py \
+  --results-csv outputs/query_workload/query_results.csv \
+  --summary-json outputs/query_workload/query_summary.json \
+  --output-dir outputs/figures/query_amortization \
+  --overwrite
+```
+
+The default query-side figure set is:
+- `outputs/figures/query_amortization/query_tokens_by_method.pdf`
+- `outputs/figures/query_amortization/cumulative_amortization_cost.pdf`
+- `outputs/figures/query_amortization/amortized_cost_per_query.pdf`
+
+Optional diagnostics are disabled by default. Add `--include-quality-plots` to generate `quality_bar.pdf`, or `--include-diagnostics` to generate non-main diagnostic plots such as `cumulative_token_cost.pdf` and `retrieved_items_by_method.pdf` when the retrieved-item counts differ.
+
 Generate cross-model comparison figures after all model conditions have completed:
 
 ```bash

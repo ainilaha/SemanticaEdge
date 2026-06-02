@@ -1,0 +1,58 @@
+[
+  {
+    "query_id": "q001",
+    "query": "What does a canonical semantic substrate store, and where should provenance be kept?",
+    "group": "core",
+    "required_terms": ["normalized propositions", "stable graph nodes", "provenance"],
+    "required_unit_ids": []
+  },
+  {
+    "query_id": "q002",
+    "query": "Why do explicit relation types and typed edges help semantic graph retrieval?",
+    "group": "core",
+    "required_terms": ["typed edges", "retrieval", "interpretable"],
+    "required_unit_ids": []
+  },
+  {
+    "query_id": "q003",
+    "query": "How does canonical text help reuse across paraphrased or equivalent mentions?",
+    "group": "paraphrase",
+    "required_terms": ["canonical text", "node reuse", "fragmentation"],
+    "required_unit_ids": []
+  },
+  {
+    "query_id": "q004",
+    "query": "Why are explicit contradiction edges useful for audit, validation, and graph review?",
+    "group": "paraphrase",
+    "required_terms": ["contradiction", "audit", "validation"],
+    "required_unit_ids": []
+  },
+  {
+    "query_id": "q005",
+    "query": "What graph metrics or additional update-run information helps evaluate graph reuse and provenance growth?",
+    "group": "updates",
+    "required_terms": ["graph metrics", "reuse", "provenance"],
+    "required_unit_ids": []
+  },
+  {
+    "query_id": "q006",
+    "query": "How should alias handling treat minor wording variants when meaning is preserved?",
+    "group": "updates",
+    "required_terms": ["alias handling", "canonical node", "meaning"],
+    "required_unit_ids": []
+  },
+  {
+    "query_id": "q007",
+    "query": "Why should validation and verification remain distinct in graph evaluation?",
+    "group": "boundary",
+    "required_terms": ["validation", "verification", "distinct"],
+    "required_unit_ids": []
+  },
+  {
+    "query_id": "q008",
+    "query": "What is the difference between evidence and provenance?",
+    "group": "boundary",
+    "required_terms": ["evidence", "provenance", "origin"],
+    "required_unit_ids": []
+  }
+]
